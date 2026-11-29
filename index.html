@@ -25,6 +25,8 @@ body{font-family:Aref,'Noto Naskh Arabic',serif;background:radial-gradient(circl
 .arch{margin:6px auto 16px;width:78%;aspect-ratio:3/4;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;border:4px solid var(--gold);box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--gold),0 12px 24px var(--shadow);position:relative;overflow:hidden;background:var(--card2)}
 .arch .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s;font-size:90px;color:var(--gold)}
 .arch .ph.on{opacity:1}
+.arch img.ph{object-fit:cover;width:100%;height:100%}
+video,audio,iframe{width:100%;border-radius:14px;border:2px solid var(--gold);background:#000}iframe{aspect-ratio:16/9}
 .arch .name{position:absolute;bottom:0;inset-inline:0;padding:26px 8px 12px;text-align:center;font-size:26px;color:#f3d98e;background:linear-gradient(transparent,rgba(5,12,35,.85))}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btn{background:linear-gradient(180deg,var(--card),var(--card2));color:var(--text);border:2px solid var(--gold);border-radius:18px 18px 18px 18px;padding:16px 8px;font-family:inherit;font-size:19px;cursor:pointer;box-shadow:0 5px 0 var(--shadow),inset 0 1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px}
@@ -62,7 +64,7 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 <div class="player" id="player"><div id="ptitle" style="text-align:center;font-size:18px"></div><div class="bar"><i></i></div>
 <div class="ctl"><button class="ib" onclick="step(1)">⏮</button><button class="ib" id="pp" onclick="tgl()">▶</button><button class="ib" onclick="step(-1)">⏭</button></div></div>
 <script>
-const NAME='القارئ محمد أحمد حسن';
+let NAME='القارئ محمد أحمد حسن';let D={photos:[],posts:[],sections:{}};
 const S=[
 ['surahs','سُوَرٌ كَامِلَة','♪'],['picks','تِلَاوَاتٌ مُخْتَارَة','▶'],['anasheed','تَرَانِيم','❖'],['azhar','الأَزْهَرُ الشَّرِيف','☪'],
 ['taraweeh','تَرَاوِيحُ رَمَضَان','☾'],['radio','تَسْجِيلَاتُ الإِذَاعَة','◉'],['posts','المَنْشُورَات','✎'],['streams','تَسْجِيلَاتُ البَثّ','●']];
@@ -77,7 +79,7 @@ function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
 function posts(){let p=JSON.parse(localStorage.posts||'[]');return p}
 const views={
-home(){return head(NAME)+`<div class="arch"><div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div><div class="name">${NAME}</div></div><div class="grid">${S.map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>`},
+home(){return head(NAME)+`<div class="arch">${D.photos.length?D.photos.map((p,i)=>`<img class="ph ${i?'':'on'}" src="${p}" alt="">`).join(''):'<div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div>'}<div class="name">${NAME}</div></div><div class="grid">${S.map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>`},
 surahs(){return head('سُوَرٌ كَامِلَة',1)+`<div class="list">${SURAHS.map((s,i)=>`<div class="row ${i==sel&&$('#player').classList.contains('show')?'sel':''}" onclick="play(${i})"><div class="n">${i+1}</div>سورة ${s}</div>`).join('')}</div><p class="note">الصوتيات هنا شكلها بس، وهتشتغل بعد ما تضيفي المحتوى.</p>`},
 picks(){return head('تِلَاوَاتٌ مُخْتَارَة',1)+vgrid('تلاوة',8)},
 anasheed(){const t=['الكل','أناشيد','ابتهالات','قصائد'];return head('تَرَانِيم',1)+`<div class="tabs">${t.map((x,i)=>`<button class="tab ${i==0?'on':''}">${x}</button>`).join('')}</div><div class="list">${[['▶','نشيد'],['♪','ابتهال'],['▶','قصيدة'],['♪','نشيد'],['▶','ابتهال']].map((r,i)=>`<div class="row"><div class="n">${r[0]}</div>${r[1]} ${i+1}</div>`).join('')}</div>`},
@@ -85,19 +87,27 @@ azhar(){return head('الأَزْهَرُ الشَّرِيف',1)+`<div class="vi
 taraweeh(){return head('تَرَاوِيحُ رَمَضَان',1)+vgrid('ليلة',8)},
 radio(){return head('تَسْجِيلَاتُ الإِذَاعَة',1)+`<div class="list">${Array.from({length:6},(_,i)=>`<div class="row" onclick="vid('تسجيل ${i+1}')"><div class="n">▶</div>تسجيل إذاعة ${i+1}</div>`).join('')}</div>`},
 streams(){return head('تَسْجِيلَاتُ البَثّ',1)+`<div class="list">${['١٠ رمضان','٥ رجب','٢٠ شعبان','١ محرم'].map(d=>`<div class="row" onclick="vid('بث ${d}')"><div class="n">●</div>بث ${d}</div>`).join('')}</div>`},
-posts(){const m=posts();return head('المَنْشُورَات',1)+
-`<div class="post"><div class="who"><span>${NAME} <span class="badge">المالك</span></span><button class="flag" onclick="rep()">⚑</button></div><p>بث جديد الليلة بعد العشاء، أهلًا بكم.</p></div>`+
-m.map(x=>`<div class="post"><div class="who"><span>عضو</span><button class="flag" onclick="rep()">⚑</button></div><p>${x.replace(/</g,'&lt;')}</p></div>`).join('')+
-`<textarea id="pt" placeholder="منشور جديد..."></textarea><p class="hint">منشورات الأعضاء تظهر بعد موافقة المالك. استخدمي ⚑ للإبلاغ.</p><button class="btn" style="width:100%;min-height:56px;flex-direction:row;justify-content:center" onclick="sendp()">نشر</button>`}
+posts(){const L=[...D.posts].reverse();return head('المَنْشُورَات',1)+(L.length?L:[{text:'بث جديد الليلة بعد العشاء، أهلًا بكم.',date:''}]).map(x=>`<div class="post"><div class="who"><span>${NAME} <span class="badge">المالك</span></span><button class="flag" onclick="rep()">⚑</button></div><p>${esc(x.text)}</p>${x.date?`<div class="hint">${esc(x.date)}</div>`:''}</div>`).join('')+`<p class="hint">المنشورات من المالك. استخدمي ⚑ للإبلاغ عن أي محتوى.</p>`}
 };
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function sendp(){const v=$('#pt').value.trim();if(!v)return;alert('تم الإرسال، وسيظهر بعد موافقة المالك.');$('#pt').value=''}
 function rep(){alert('تم إرسال البلاغ، شكرًا لك.')}
+function realView(k,t){const a=D.sections[k];if(!a||!a.length)return null;return head(t,1)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
+function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
+ const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+ if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
+ else if(/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(u))m=`<audio controls autoplay src="${esc(u)}"></audio>`;
+ else if(/\.(mp4|webm|mov)(\?|$)/i.test(u))m=`<video controls autoplay playsinline src="${esc(u)}"></video>`;
+ else m=`<p class="note"><a style="color:var(--gold2)" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></p>`;
+ app.innerHTML=head(x.title,1)+m;history.replaceState(0,'','#'+k)}
+S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])||o()});
 function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle()}
 let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...document.querySelectorAll('.ph')];if(!a.length)return;a[ci%a.length].classList.remove('on');ci++;a[ci%a.length].classList.add('on')},2500)}
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
 function tgl(){playing=!playing;$('#pp').textContent=playing?'⏸':'▶'}
 function step(d){play((sel+d+SURAHS.length)%SURAHS.length)}
 addEventListener('hashchange',()=>{$('#player').classList.remove('show');draw()});
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=Object.assign(D,j);if(j.name){NAME=j.name;document.title=NAME}draw()}).catch(()=>{});
 draw();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
