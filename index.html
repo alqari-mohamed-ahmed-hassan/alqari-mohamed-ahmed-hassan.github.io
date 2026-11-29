@@ -82,6 +82,10 @@ function head(t,back,key){const th=`<button class="ib" onclick="tt()">${theme=='
  const left=(back&&key&&OWN())?`<div style="display:flex;gap:6px">${PLUS(key)}${GEAR('admin.html#s='+key)}${th}</div>`:th;
  return `<div class="top">${right}<h2${back?'':' onclick="secret()"'}>${t}</h2>${left}</div>`}
 let taps=0,tpt;function secret(){taps++;clearTimeout(tpt);tpt=setTimeout(()=>taps=0,2500);if(taps>=5)location.href='admin.html'}
+const NS='qari-mah-8x2k7q9f',AB='https://abacus.jasoncameron.dev/hit/';
+function h32(s){let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)}
+function hit(k){try{if(OWN()||!/github\.io$/.test(location.hostname))return;fetch(AB+NS+'/'+k,{keepalive:true}).catch(()=>{})}catch(e){}}
+setTimeout(()=>{try{if(sessionStorage.vs)return;sessionStorage.vs=1;const d=new Date().toISOString().slice(0,10);hit('v-all');hit('d-'+d);if(!localStorage.seenv){localStorage.seenv=1;hit('u-all');hit('ud-'+d)}}catch(e){}},1500);
 let sel=0,playing=false;
 function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i)=>`<div class="vc" onclick="vid('${prefix} ${i+1}')"><div class="th">▶</div><div class="t">${prefix} ${i+1}</div></div>`).join('')}</div><p class="note">الفيديوهات هنا أمثلة، وهتتبدل بفيديوهاتك الحقيقية.</p>`}
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
@@ -100,8 +104,8 @@ posts(){const L=[...D.posts].reverse();return head(S.find(x=>x[0]=='posts')[1],1
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function sendp(){const v=$('#pt').value.trim();if(!v)return;alert('تم الإرسال، وسيظهر بعد موافقة المالك.');$('#pt').value=''}
 function rep(){alert('تم إرسال البلاغ، شكرًا لك.')}
-function realView(k,t){const a=D.sections[k]||[];return head(t,1,k)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
-function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
+function realView(k,t){const a=D.sections[k]||[];if(k=='quranradio')return head(t,1,k)+`<div class="list">${qrRows(k,a)}</div>`;return head(t,1,k)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
+function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;hit('p-'+h32(u));
  if(x.parts>1){app.innerHTML=head(x.title,1)+'<p class="note" id="ld">0%</p><div id="pl2"></div>';history.replaceState(0,'','#'+k);
   (async()=>{try{const bs=[];for(let p=0;p<x.parts;p++){const r=await fetch(u+'.p'+p);bs.push(await r.blob());const e=$('#ld');if(e)e.textContent=Math.round((p+1)/x.parts*100)+'%'}
    const vd=/\.(mp4|m4v|webm|mov)$/i.test(u),b=new Blob(bs,{type:x.mime||(vd?'video/mp4':'audio/mpeg')}),src=URL.createObjectURL(b);
@@ -113,13 +117,18 @@ function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
  else m=`<p class="note"><a style="color:var(--gold2)" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></p>`;
  app.innerHTML=head(x.title,1)+m;history.replaceState(0,'','#'+k)}
 S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])});
+let QA=null,QI=-1,QK='',QE=-1;
+function qrRows(k,a){return a.map((x,i)=>`<div class="row qrr" data-k="${k}" data-i="${i}" onclick="qrPlay(${i},'${k}')"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}
+function qrSync(){document.querySelectorAll('.qrr').forEach(r=>{const on=r.dataset.k==QK&&+r.dataset.i==QI;r.classList.toggle('sel',on);r.querySelector('.n').textContent=on?(QE==QI?'✖':(QA&&!QA.paused?'⏸':'▶')):'▶'})}
+function qrPlay(i,k){k=k||'quranradio';const x=D.sections[k][i];if(QA&&QI==i&&QK==k&&QE!=i){QA.paused?QA.play().catch(()=>{}):QA.pause();qrSync();return}
+ if(QA){QA.pause();QA.removeAttribute('src');QA.load()}
+ QA=new Audio(x.url);QI=i;QK=k;QE=-1;hit('p-'+h32(x.url));QA.onplay=qrSync;QA.onpause=qrSync;QA.onerror=()=>{QE=i;qrSync()};QA.play().catch(()=>{});qrSync()}
 function qrCard(){const a=(D.sections&&D.sections.quranradio)||[];if(!a.length&&!OWN())return '';if((D.hidden||[]).includes('quranradio'))return '';
-return `<div class="post" id="qr" style="border-color:var(--gold2)"><div class="who"><span style="font-size:18px">◎ ${S.find(x=>x[0]=='quranradio')[1]}</span>${OWN()?`<span style="display:flex;gap:6px">${PLUS('quranradio')}${GEAR('admin.html#s=quranradio')}</span>`:''}</div><div class="list" style="margin:0">${a.map((x,i)=>`<div class="row" id="qr${i}" onclick="qrPlay(${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div><div id="qrp"></div></div>`}
-function qrPlay(i){const x=D.sections.quranradio[i];document.querySelectorAll('#qr .row').forEach((r,j)=>r.classList.toggle('sel',j==i));$('#qrp').innerHTML=`<p class="hint" style="text-align:center;margin:8px 0 2px">${esc(x.title)} · بث مباشر</p><audio controls autoplay src="${esc(x.url)}" style="width:100%"></audio>`}
+return `<div class="post" id="qr" style="border-color:var(--gold2)"><div class="who"><span style="font-size:18px">◎ ${S.find(x=>x[0]=='quranradio')[1]}</span>${OWN()?`<span style="display:flex;gap:6px">${PLUS('quranradio')}${GEAR('admin.html#s=quranradio')}</span>`:''}</div><div class="list" style="margin:0">${qrRows('quranradio',a)}</div></div>`}
 let ot;function tickOcc(){clearInterval(ot);const f=()=>document.querySelectorAll('.occ').forEach(c=>{const s=Math.max(0,Math.floor((new Date(c.dataset.d)-new Date())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;c.querySelector('.cd').innerHTML=[[d,'يوم'],[h,'ساعة'],[m,'دقيقة'],[sc,'ثانية']].map(x=>`<div><b>${x[0]}</b><div style="font-size:13px">${x[1]}</div></div>`).join('')});f();if(document.querySelector('.occ'))ot=setInterval(f,1000)}
 const nxt=e=>{if(!e.yearly)return e.date;const t0=new Date(new Date().toDateString()),[y,m,d]=e.date.split('-');let Y=t0.getFullYear();const f=Y=>`${Y}-${m}-${d}`;if(new Date(f(Y)+'T00:00:00')<t0)Y++;return f(Y)};
 views.occasions=()=>{const t0=new Date(new Date().toDateString()),E=(D.events||[]).map(e=>({...e,nd:nxt(e)})).filter(e=>new Date(e.nd+'T00:00:00')>=t0).sort((a,b)=>a.nd<b.nd?-1:1);return head(S.find(x=>x[0]=='occasions')[1],1,'occasions')+E.map(e=>{const n=e.yearly?(+e.nd.slice(0,4))-(+e.date.slice(0,4)):0;return `<div class="post occ" data-d="${e.nd}T00:00:00"><div class="who"><span>${esc(e.title)}</span><span>${new Date(e.nd+'T12:00:00').toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}</span></div>${e.yearly?`<div class="hint" style="margin-bottom:6px">الذكرى ${n.toLocaleString('ar-EG')} · ${e.uncertain?'التاريخ غير مؤكد · ':''}تتكرر كل سنة</div>`:''}<div class="cd" style="display:flex;justify-content:space-around;text-align:center;font-size:22px;color:var(--gold2)"></div></div>`}).join('')};
-function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle();tickOcc()}
+let lastH=null;function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle();tickOcc();qrSync();if(h!==lastH){lastH=h;if(S.some(x=>x[0]==h))hit('s-'+h)}}
 let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...document.querySelectorAll('.ph')];if(!a.length)return;a[ci%a.length].classList.remove('on');ci++;a[ci%a.length].classList.add('on')},2500)}
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
 function tgl(){playing=!playing;$('#pp').textContent=playing?'⏸':'▶'}
