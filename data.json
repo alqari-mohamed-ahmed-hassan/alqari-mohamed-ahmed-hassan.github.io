@@ -5,7 +5,14 @@
  ],
  "posts": [],
  "sections": {
-  "picks": []
+  "picks": [
+   {
+    "title": "ملف كبير تجربة",
+    "url": "media/1795935342930.wav",
+    "parts": 3,
+    "mime": "audio/wav"
+   }
+  ]
  },
  "theme": {
   "dark": {
