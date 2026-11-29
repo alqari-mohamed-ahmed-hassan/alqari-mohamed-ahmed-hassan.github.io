@@ -4,7 +4,14 @@
   "photos/1795934111859717.jpg"
  ],
  "posts": [],
- "sections": {},
+ "sections": {
+  "picks": [
+   {
+    "title": "تجربة رفع",
+    "url": "media/1795934222690.wav"
+   }
+  ]
+ },
  "theme": {},
  "titles": {},
  "hidden": []
