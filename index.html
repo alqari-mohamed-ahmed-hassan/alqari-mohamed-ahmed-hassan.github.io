@@ -100,6 +100,10 @@ function sendp(){const v=$('#pt').value.trim();if(!v)return;alert('تم الإر
 function rep(){alert('تم إرسال البلاغ، شكرًا لك.')}
 function realView(k,t){const a=D.sections[k]||[];return head(t,1,k)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
 function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
+ if(x.parts>1){app.innerHTML=head(x.title,1)+'<p class="note" id="ld">0%</p><div id="pl2"></div>';history.replaceState(0,'','#'+k);
+  (async()=>{try{const bs=[];for(let p=0;p<x.parts;p++){const r=await fetch(u+'.p'+p);bs.push(await r.blob());const e=$('#ld');if(e)e.textContent=Math.round((p+1)/x.parts*100)+'%'}
+   const vd=/\.(mp4|m4v|webm|mov)$/i.test(u),b=new Blob(bs,{type:x.mime||(vd?'video/mp4':'audio/mpeg')}),src=URL.createObjectURL(b);
+   const e=$('#pl2');if(e){$('#ld').remove();e.innerHTML=vd?`<video controls autoplay playsinline src="${src}"></video>`:`<audio controls autoplay src="${src}"></audio>`}}catch(_){const e=$('#ld');if(e)e.textContent='تعذر التحميل'}})();return}
  const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
  if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
  else if(/\.(mp3|m4a|aac|opus|ogg|wav)(\?|$)/i.test(u))m=`<audio controls autoplay src="${esc(u)}"></audio>`;
