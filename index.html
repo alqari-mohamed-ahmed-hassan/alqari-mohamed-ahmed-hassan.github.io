@@ -67,7 +67,7 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 let NAME='القارئ محمد أحمد حسن';let D={photos:[],posts:[],sections:{}};
 const S=[
 ['surahs','سُوَرٌ كَامِلَة','♪'],['picks','تِلَاوَاتٌ مُخْتَارَة','▶'],['anasheed','تَرَانِيم','❖'],['azhar','الأَزْهَرُ الشَّرِيف','☪'],
-['taraweeh','تَرَاوِيحُ رَمَضَان','☾'],['radio','تَسْجِيلَاتُ الإِذَاعَة','◉'],['posts','المَنْشُورَات','✎'],['streams','تَسْجِيلَاتُ البَثّ','●']];
+['taraweeh','تَرَاوِيحُ رَمَضَان','☾'],['radio','تَسْجِيلَاتُ الإِذَاعَة','◉'],['posts','المَنْشُورَات','✎'],['streams','تَسْجِيلَاتُ البَثّ','●'],['quranradio','إِذَاعَةُ القُرْآنِ الكَرِيم','◎'],['occasions','المُنَاسَبَات','✦']];
 const SURAHS=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل'];
 const $=s=>document.querySelector(s),app=$('#app');
 let theme=location.search.includes('light')?'light':(localStorage.theme||'dark');apply();
@@ -85,7 +85,7 @@ function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
 function posts(){let p=JSON.parse(localStorage.posts||'[]');return p}
 const views={
-home(){return head(NAME)+`<div class="arch">${D.photos.length?D.photos.map((p,i)=>`<img class="ph ${i?'':'on'}" src="${p}" alt="">`).join(''):'<div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div>'}<div class="name">${D.headline||NAME}</div></div><div class="grid">${S.filter(s=>!(D.hidden||[]).includes(s[0])).map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>${D.note?`<p class="note">${esc(D.note)}</p>`:''}`},
+home(){return head(NAME)+`<div class="arch">${D.photos.length?D.photos.map((p,i)=>`<img class="ph ${i?'':'on'}" src="${p}" alt="">`).join(''):'<div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div>'}<div class="name">${D.headline||NAME}</div></div>${D.bio?`<div class="post"><p>${esc(D.bio)}</p></div>`:''}<div class="grid">${S.filter(s=>!(D.hidden||[]).includes(s[0])).map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>${D.note?`<p class="note">${esc(D.note)}</p>`:''}`},
 surahs(){return head('سُوَرٌ كَامِلَة',1)+`<div class="list">${SURAHS.map((s,i)=>`<div class="row ${i==sel&&$('#player').classList.contains('show')?'sel':''}" onclick="play(${i})"><div class="n">${i+1}</div>سورة ${s}</div>`).join('')}</div><p class="note">الصوتيات هنا شكلها بس، وهتشتغل بعد ما تضيفي المحتوى.</p>`},
 picks(){return head('تِلَاوَاتٌ مُخْتَارَة',1)+vgrid('تلاوة',8)},
 anasheed(){const t=['الكل','أناشيد','ابتهالات','قصائد'];return head('تَرَانِيم',1)+`<div class="tabs">${t.map((x,i)=>`<button class="tab ${i==0?'on':''}">${x}</button>`).join('')}</div><div class="list">${[['▶','نشيد'],['♪','ابتهال'],['▶','قصيدة'],['♪','نشيد'],['▶','ابتهال']].map((r,i)=>`<div class="row"><div class="n">${r[0]}</div>${r[1]} ${i+1}</div>`).join('')}</div>`},
@@ -105,13 +105,15 @@ function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
    const vd=/\.(mp4|m4v|webm|mov)$/i.test(u),b=new Blob(bs,{type:x.mime||(vd?'video/mp4':'audio/mpeg')}),src=URL.createObjectURL(b);
    const e=$('#pl2');if(e){$('#ld').remove();e.innerHTML=vd?`<video controls autoplay playsinline src="${src}"></video>`:`<audio controls autoplay src="${src}"></audio>`}}catch(_){const e=$('#ld');if(e)e.textContent='تعذر التحميل'}})();return}
  const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
- if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
+ if(x.live)m=`<audio controls autoplay src="${esc(u)}"></audio>`;else if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
  else if(/\.(mp3|m4a|aac|opus|ogg|wav)(\?|$)/i.test(u))m=`<audio controls autoplay src="${esc(u)}"></audio>`;
  else if(/\.(mp4|m4v|webm|mov)(\?|$)/i.test(u))m=`<video controls autoplay playsinline src="${esc(u)}"></video>`;
  else m=`<p class="note"><a style="color:var(--gold2)" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></p>`;
  app.innerHTML=head(x.title,1)+m;history.replaceState(0,'','#'+k)}
 S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])});
-function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle()}
+let ot;function tickOcc(){clearInterval(ot);const f=()=>document.querySelectorAll('.occ').forEach(c=>{const s=Math.max(0,Math.floor((new Date(c.dataset.d)-new Date())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;c.querySelector('.cd').innerHTML=[[d,'يوم'],[h,'ساعة'],[m,'دقيقة'],[sc,'ثانية']].map(x=>`<div><b>${x[0]}</b><div style="font-size:13px">${x[1]}</div></div>`).join('')});f();if(document.querySelector('.occ'))ot=setInterval(f,1000)}
+views.occasions=()=>{const t0=new Date(new Date().toDateString()),E=(D.events||[]).filter(e=>new Date(e.date+'T00:00:00')>=t0).sort((a,b)=>a.date<b.date?-1:1);return head(S.find(x=>x[0]=='occasions')[1],1,'occasions')+E.map(e=>`<div class="post occ" data-d="${e.date}T00:00:00"><div class="who"><span>${esc(e.title)}</span><span>${new Date(e.date+'T12:00:00').toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}</span></div><div class="cd" style="display:flex;justify-content:space-around;text-align:center;font-size:22px;color:var(--gold2)"></div></div>`).join('')};
+function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle();tickOcc()}
 let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...document.querySelectorAll('.ph')];if(!a.length)return;a[ci%a.length].classList.remove('on');ci++;a[ci%a.length].classList.add('on')},2500)}
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
 function tgl(){playing=!playing;$('#pp').textContent=playing?'⏸':'▶'}
