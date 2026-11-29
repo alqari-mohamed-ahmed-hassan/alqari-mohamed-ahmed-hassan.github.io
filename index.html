@@ -73,7 +73,8 @@ const $=s=>document.querySelector(s),app=$('#app');
 let theme=location.search.includes('light')?'light':(localStorage.theme||'dark');apply();
 function apply(){document.body.classList.toggle('light',theme=='light')}
 function tt(){theme=theme=='dark'?'light':'dark';localStorage.theme=theme;apply();$('meta[name=theme-color]').content=theme=='dark'?'#0b1d4a':'#f2e6cb';draw()}
-const OWN=()=>localStorage.owner=='1';
+function ownerSet(on){try{on?localStorage.owner='1':localStorage.removeItem('owner')}catch(e){}document.cookie='owner='+(on?'1; max-age=63072000':'x; max-age=0')+'; path=/; SameSite=Lax';try{const r=indexedDB.open('qa',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{const t=r.result.transaction('k','readwrite');on?t.objectStore('k').put(1,'owner'):t.objectStore('k').delete('owner')}}catch(e){}if(on&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+const OWN=()=>{try{if(localStorage.owner=='1')return true}catch(e){}return /(^|; )owner=1/.test(document.cookie)};
 const PLUS=k=>`<a class="ib" href="admin.html#s=${k}" onclick="sessionStorage.addf=1" aria-label="إضافة" style="display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:26px">＋</a>`;
 const GEAR=h=>`<a class="ib" href="${h}" aria-label="الإعدادات" style="display:flex;align-items:center;justify-content:center;text-decoration:none">⚙</a>`;
 function head(t,back,key){const th=`<button class="ib" onclick="tt()">${theme=='dark'?'☀':'☾'}</button>`;
@@ -123,6 +124,7 @@ let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...d
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
 function tgl(){playing=!playing;$('#pp').textContent=playing?'⏸':'▶'}
 function step(d){play((sel+d+SURAHS.length)%SURAHS.length)}
+if(OWN())ownerSet(true);else try{const r=indexedDB.open('qa',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{const q=r.result.transaction('k').objectStore('k').get('owner');q.onsuccess=()=>{if(q.result==1){ownerSet(true);draw()}}}}catch(e){}
 addEventListener('hashchange',()=>{$('#player').classList.remove('show');draw()});
 function applyData(){const t=D.theme||{};const css=o=>Object.entries(o||{}).filter(([k,v])=>/^#[0-9a-f]{6}$/i.test(v)).map(([k,v])=>`--${k}:${v}`).join(';');
 let st=document.getElementById('ts');if(!st){st=document.createElement('style');st.id='ts';document.head.appendChild(st)}
