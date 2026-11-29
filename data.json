@@ -8,29 +8,7 @@
   }
  ],
  "sections": {},
- "theme": {
-  "dark": {
-   "bg": "#06281c",
-   "bg2": "#0d4030",
-   "card": "#12573f",
-   "card2": "#0a3a2a",
-   "gold": "#d9b25f",
-   "gold2": "#f3d98e",
-   "text": "#f7f1de",
-   "muted": "#b8d8c8"
-  },
-  "light": {
-   "bg": "#f2e6cb",
-   "bg2": "#e6d3a8",
-   "card": "#f9f0da",
-   "card2": "#e9d6aa",
-   "gold": "#a8782a",
-   "gold2": "#c79a45",
-   "text": "#3b2a10",
-   "muted": "#7a6340"
-  }
- },
+ "theme": {},
  "titles": {},
- "hidden": [],
- "defaultTheme": ""
+ "hidden": []
 }
