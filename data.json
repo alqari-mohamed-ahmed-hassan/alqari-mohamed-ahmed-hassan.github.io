@@ -1,1 +1,138 @@
-{"name": "القارئ محمد أحمد حسن", "photos": ["photos/1795956699854897.jpg", "photos/1795956504462521.jpg", "photos/1795956660741205.jpg", "photos/1795956634395941.jpg", "photos/1795956604557938.jpg", "photos/1795956566857689.jpg", "photos/1795956526102608.jpg", "photos/1795956114926460.jpg", "photos/1795934111859717.jpg"], "posts": [], "sections": {"picks": [], "quranradio": [{"title": "إذاعة القرآن الكريم من القاهرة", "live": true, "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"}, {"title": "إذاعة القرآن الكريم من السعودية", "live": true, "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"}, {"title": "تلاوات منوعة على مدار الساعة", "live": true, "url": "https://backup.qurango.net/radio/mix"}]}, "theme": {"dark": {"bg": "#0a0a0a", "bg2": "#1a1a1a", "card": "#2a2a2a", "card2": "#141414", "gold": "#d9b25f", "gold2": "#f3d98e", "text": "#f7f1de", "muted": "#b5b5b5"}, "light": {"bg": "#e3ebdf", "bg2": "#d3dfcf", "card": "#f2f6ef", "card2": "#dfe8da", "gold": "#5f7f5a", "gold2": "#3f5d3b", "text": "#24331f", "muted": "#61735c"}}, "titles": {}, "hidden": ["posts", "quranradio"], "defaultTheme": "", "events": [{"title": "رمضان 1448 (متوقع)", "date": "2027-02-08"}, {"title": "ذكرى وفاة الشيخ عبد الباسط عبد الصمد", "date": "1988-11-30", "yearly": true}, {"title": "ذكرى وفاة الشيخ محمود خليل الحصري", "date": "1980-11-24", "yearly": true}, {"title": "ذكرى وفاة الشيخ محمد صديق المنشاوي", "date": "1969-06-20", "yearly": true}, {"title": "ذكرى وفاة الشيخ مصطفى إسماعيل", "date": "1978-12-26", "yearly": true}, {"title": "ذكرى وفاة الشيخ محمود علي البنا", "date": "1985-07-20", "yearly": true}, {"title": "ذكرى وفاة الشيخ محمد رفعت", "date": "1950-05-09", "yearly": true}, {"title": "ذكرى وفاة الشيخ أبو العينين شعيشع", "date": "2011-06-23", "yearly": true}, {"title": "ذكرى وفاة الشيخ محمد محمود الطبلاوي", "date": "2020-05-05", "yearly": true}, {"title": "ذكرى وفاة الشيخ عبد الفتاح الشعشاعي", "date": "1962-11-11", "yearly": true}, {"title": "ذكرى وفاة الشيخ كامل يوسف البهتيمي", "date": "1969-02-06", "yearly": true}, {"title": "ذكرى وفاة الشيخ راغب مصطفى غلوش", "date": "2016-02-04", "yearly": true}, {"title": "ذكرى وفاة الشيخ الشحات محمد أنور", "date": "2008-01-13", "yearly": true}], "headline": "القارئ محمد أحمد حسن", "note": "", "bio": ""}
+{
+ "name": "القارئ محمد أحمد حسن",
+ "photos": [
+  "photos/1795956699854897.jpg",
+  "photos/1795956504462521.jpg",
+  "photos/1795956660741205.jpg",
+  "photos/1795956634395941.jpg",
+  "photos/1795956604557938.jpg",
+  "photos/1795956566857689.jpg",
+  "photos/1795956526102608.jpg",
+  "photos/1795956114926460.jpg",
+  "photos/1795934111859717.jpg"
+ ],
+ "posts": [],
+ "sections": {
+  "picks": [],
+  "quranradio": [
+   {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "live": true,
+    "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
+   },
+   {
+    "title": "إذاعة القرآن الكريم من السعودية",
+    "live": true,
+    "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
+   }
+  ],
+  "surahs": [
+   {
+    "title": "TEST-UPLOAD",
+    "url": "media/1795960697217.mp4"
+   }
+  ]
+ },
+ "theme": {
+  "dark": {
+   "bg": "#0a0a0a",
+   "bg2": "#1a1a1a",
+   "card": "#2a2a2a",
+   "card2": "#141414",
+   "gold": "#d9b25f",
+   "gold2": "#f3d98e",
+   "text": "#f7f1de",
+   "muted": "#b5b5b5"
+  },
+  "light": {
+   "bg": "#e3ebdf",
+   "bg2": "#d3dfcf",
+   "card": "#f2f6ef",
+   "card2": "#dfe8da",
+   "gold": "#5f7f5a",
+   "gold2": "#3f5d3b",
+   "text": "#24331f",
+   "muted": "#61735c"
+  }
+ },
+ "titles": {},
+ "hidden": [
+  "posts",
+  "quranradio"
+ ],
+ "defaultTheme": "",
+ "events": [
+  {
+   "title": "رمضان 1448 (متوقع)",
+   "date": "2027-02-08"
+  },
+  {
+   "title": "ذكرى وفاة الشيخ عبد الباسط عبد الصمد",
+   "date": "1988-11-30",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ محمود خليل الحصري",
+   "date": "1980-11-24",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ محمد صديق المنشاوي",
+   "date": "1969-06-20",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ مصطفى إسماعيل",
+   "date": "1978-12-26",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ محمود علي البنا",
+   "date": "1985-07-20",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ محمد رفعت",
+   "date": "1950-05-09",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ أبو العينين شعيشع",
+   "date": "2011-06-23",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ محمد محمود الطبلاوي",
+   "date": "2020-05-05",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ عبد الفتاح الشعشاعي",
+   "date": "1962-11-11",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ كامل يوسف البهتيمي",
+   "date": "1969-02-06",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ راغب مصطفى غلوش",
+   "date": "2016-02-04",
+   "yearly": true
+  },
+  {
+   "title": "ذكرى وفاة الشيخ الشحات محمد أنور",
+   "date": "2008-01-13",
+   "yearly": true
+  }
+ ],
+ "headline": "القارئ محمد أحمد حسن",
+ "note": "",
+ "bio": ""
+}
