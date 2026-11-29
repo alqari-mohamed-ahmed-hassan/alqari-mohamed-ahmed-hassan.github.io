@@ -39,6 +39,23 @@ const CN={bg:'الخلفية',bg2:'الخلفية الثانية',card:'الأز
 const DEF={dark:{bg:'#0b1d4a',bg2:'#12306e',card:'#173a85',card2:'#0e2a66',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b9c4e4'},light:{bg:'#f2e6cb',bg2:'#e6d3a8',card:'#f9f0da',card2:'#e9d6aa',gold:'#a8782a',gold2:'#c79a45',text:'#3b2a10',muted:'#7a6340'}};
 const PRE={'ملكي أزرق':DEF.dark,'أخضر':{bg:'#06281c',bg2:'#0d4030',card:'#12573f',card2:'#0a3a2a',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b8d8c8'},'أسود وذهبي':{bg:'#0a0a0a',bg2:'#1a1a1a',card:'#2a2a2a',card2:'#141414',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b5b5b5'},'بني':{bg:'#2a1608',bg2:'#4a2a12',card:'#5e3a1a',card2:'#3d2210',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#d8c2a4'},'بنفسجي':{bg:'#1f0f3d',bg2:'#34195f',card:'#4a2688',card2:'#2d1658',gold:'#e0b45f',gold2:'#f6dc98',text:'#f7f1de',muted:'#cdbfe6'}};
 function ownerSet(on){try{on?localStorage.owner='1':localStorage.removeItem('owner')}catch(e){}document.cookie='owner='+(on?'1; max-age=63072000':'x; max-age=0')+'; path=/; SameSite=Lax';try{const r=indexedDB.open('qa',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{const t=r.result.transaction('k','readwrite');on?t.objectStore('k').put(1,'owner'):t.objectStore('k').delete('owner')}}catch(e){}if(on&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+const NS='qari-mah-8x2k7q9f',ABG='https://abacus.jasoncameron.dev/get/';
+function h32(s){let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)}
+async function gv(k){try{const r=await fetch(ABG+NS+'/'+k,{cache:'no-store'});if(r.status==404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
+async function loadStats(){const el=$('#st');el.innerHTML='<p class="sm">جاري التحميل...</p>';
+ const days=[...Array(14)].map((_,i)=>new Date(Date.now()-i*864e5).toISOString().slice(0,10));
+ const secs=Object.keys(TITLES),items=[];Object.entries(DATA.sections||{}).forEach(([k,a])=>(a||[]).forEach(x=>{if(x.url)items.push({t:x.title,k,h:h32(x.url)})}));
+ const [v,u,dv,du,sv,pv]=await Promise.all([gv('v-all'),gv('u-all'),Promise.all(days.map(d=>gv('d-'+d))),Promise.all(days.map(d=>gv('ud-'+d))),Promise.all(secs.map(k=>gv('s-'+k))),Promise.all(items.map(x=>gv('p-'+x.h)))]);
+ if(v===null&&u===null){el.innerHTML='<p class="sm">تعذر الاتصال بعدّاد الإحصائيات، جربي بعد شوية.</p>';return}
+ const card=(n,l)=>`<div style="flex:1;text-align:center;border:1.5px solid var(--ac,#d4a017);border-radius:12px;padding:8px"><b style="font-size:26px">${n??0}</b><div class="sm">${l}</div></div>`;
+ const mx=Math.max(1,...dv.map(x=>x||0));
+ const rows=(arr)=>arr.length?arr.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join(''):'<p class="sm">لسه مفيش بيانات.</p>';
+ const sr=secs.map((k,i)=>[TITLES[k],sv[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+ const pr=items.map((x,i)=>[x.t+' ('+(TITLES[x.k]||x.k)+')',pv[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,15);
+ el.innerHTML=`<div style="display:flex;gap:8px;margin:8px 0">${card(v,'إجمالي الزيارات')}${card(u,'زوار مختلفين (أجهزة)')}</div>
+ <h4>آخر 14 يوم (زيارات / زوار جدد)</h4>${days.map((d,i)=>`<div class="it" style="gap:8px"><span style="min-width:90px" dir="ltr">${d.slice(5)}</span><span style="flex:1;background:#d4a01744;border-radius:6px;height:12px"><span style="display:block;height:12px;border-radius:6px;background:#d4a017;width:${Math.round((dv[i]||0)/mx*100)}%"></span></span><b>${dv[i]||0} / ${du[i]||0}</b></div>`).join('')}
+ <h4>أكتر الأقسام فتحًا</h4>${rows(sr)}<h4>أكتر الإذاعات والتلاوات تشغيلًا</h4>${rows(pr)}
+ <p class="sm">العدّ بيبدأ من تحديث النسخة 10. "زوار مختلفين" بيتحسب مرة لكل جهاز ومتصفح، فلو نفس الشخص دخل من موبايل ومتصفح تاني بيتعد مرتين.</p>`}
 let TOKEN=sessionStorage.t||'',DATA=null,SHA=null;
 let sayT;function say(t,e,p){const m=$('#m');m.textContent=t;m.className='msg'+(e?' e':'');m.style.display='block';clearTimeout(sayT);if(!e&&!p)sayT=setTimeout(()=>m.style.display='none',4000)}
 const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
@@ -70,7 +87,8 @@ $('#c').innerHTML=`
 <div class="box"><h3>الألوان والمظهر</h3><p class="sm">ألوان جاهزة (للوضع الداكن):</p><div id="pre"></div><p class="sm">الوضع الداكن</p><div id="cd" class="cg"></div><p class="sm">الوضع الفاتح</p><div id="cl" class="cg"></div>
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
-<p class="sm" style="text-align:center">نسخة لوحة التحكم 9</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI()}
+<div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="st"></div></div>
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 10</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();if(+(sessionStorage.tab||0)==6)loadStats()}
 const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',radio:'#d6477f',streams:'#7a8f1e',posts:'#2ea36b',quranradio:'#3b82f6',occasions:'#d4a017'};
 function secPanel(k){if(!TITLES[k]){location.hash='';return}const isP=k=='posts',isO=k=='occasions',isR=k=='quranradio';
  $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:${SC[k]||'#2ea36b'};text-decoration:none;text-align:center;display:block;padding:10px" href="index.html#${k}">⬅ رجوع للموقع</a><a class="tb" style="--ac:#888;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="admin.html" onclick="location.hash='';return false">كل الإعدادات</a></div>
@@ -89,11 +107,11 @@ function saveSec(k){wrap(async()=>{const v=$('#stl').value.trim();if(v&&v!=TITLE
 function logout(){sessionStorage.clear();ownerSet(false);location.href='index.html'}
 async function refresh(){try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}location.reload()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TABS=[['المنشورات','#2ea36b',[0]],['فيديو وصوت','#e0524d',[2]],['الصورة والاسم','#e08a2b',[1,3]],['الألوان','#9b5de5',[4]],['أسماء الأزرار','#1fa7b8',[5]]];
+const TABS=[['المنشورات','#2ea36b',[0]],['فيديو وصوت','#e0524d',[2]],['الصورة والاسم','#e08a2b',[1,3]],['الألوان','#9b5de5',[4]],['أسماء الأزرار','#1fa7b8',[5]],['الإحصائيات','#d4a017',[6]]];
 function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelectorAll('#c > .box')];
  TABS.forEach((t,i)=>t[2].forEach(j=>{bx[j].style.setProperty('--ac',t[1]);bx[j].dataset.tab=i}));
  let bar=document.getElementById('tabs');if(!bar){bar=document.createElement('div');bar.id='tabs';$('#c').prepend(bar)}
- bar.innerHTML=TABS.map((t,i)=>`<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0)">${t[0]}</button>`).join('');
+ bar.innerHTML=TABS.map((t,i)=>`<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0);${i==6?'loadStats()':''}">${t[0]}</button>`).join('');
  bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
