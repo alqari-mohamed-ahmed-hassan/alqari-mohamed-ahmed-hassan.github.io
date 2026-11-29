@@ -5,7 +5,12 @@
  ],
  "posts": [],
  "sections": {
-  "picks": []
+  "picks": [
+   {
+    "title": "اختبار 20",
+    "url": "media/1795935085130.wav"
+   }
+  ]
  },
  "theme": {
   "dark": {
