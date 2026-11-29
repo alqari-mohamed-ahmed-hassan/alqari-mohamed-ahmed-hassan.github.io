@@ -69,7 +69,7 @@ $('#c').innerHTML=`
 <div class="box"><h3>الألوان والمظهر</h3><p class="sm">ألوان جاهزة (للوضع الداكن):</p><div id="pre"></div><p class="sm">الوضع الداكن</p><div id="cd" class="cg"></div><p class="sm">الوضع الفاتح</p><div id="cl" class="cg"></div>
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
-<p class="sm" style="text-align:center">نسخة لوحة التحكم 5</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI()}
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 6</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI()}
 const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',radio:'#d6477f',streams:'#7a8f1e',posts:'#2ea36b'};
 function secPanel(k){if(!TITLES[k]){location.hash='';return}const isP=k=='posts';
  $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:${SC[k]||'#2ea36b'};text-decoration:none;text-align:center;display:block;padding:10px" href="index.html#${k}">⬅ رجوع للموقع</a><a class="tb" style="--ac:#888;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="admin.html" onclick="location.hash='';return false">كل الإعدادات</a></div>
@@ -121,11 +121,13 @@ async function addItem(){const t=$('#tt').value.trim(),k=$('#sc').value,f=$('#fl
  if(!t)return say('اكتبي العنوان',1);if(!f&&!u)return say('اختاري ملف أو الصقي رابط',1);
  if(f){const ext=(f.name.split('.').pop()||'').toLowerCase();if(!EXT.includes(ext))return say('نوع الملف غير مدعوم. المدعوم: '+EXT.join(' '),1);
   if(f.size>MAX)return say('الملف أكبر من 100 ميجا. استخدمي رابط يوتيوب.',1);
-  try{const n='media/'+Date.now()+'.'+ext;await putFile(n,f);
-   (DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:n});await save('add item');$('#tt').value='';$('#fl').value='';$('#fn').textContent='';CUR()
+  try{const n='media/'+Date.now()+'.'+ext,PS=30*1000*1000,np=Math.ceil(f.size/PS);let it={title:t,url:n};
+   if(np>1){for(let p=0;p<np;p++){say('رفع الجزء '+(p+1)+' من '+np+' ...',0,1);await putFile(n+'.p'+p,f.slice(p*PS,(p+1)*PS))}it.parts=np;it.mime=f.type||''}else await putFile(n,f);
+   (DATA.sections[k]=DATA.sections[k]||[]).push(it);await save('add item');$('#tt').value='';$('#fl').value='';$('#fn').textContent='';CUR()
   }catch(e){say('حصل خطأ في الرفع: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{})}return}
  wrap(async()=>{(DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:u});$('#tt').value='';$('#ur').value=''},'add item')}
-const delItem=(k,i)=>wrap(async()=>{const x=DATA.sections[k][i];DATA.sections[k].splice(i,1);if(x&&/^media\//.test(x.url||'')){try{const j=await gh(x.url+'?ref=main');await gh(x.url,{method:'DELETE',body:JSON.stringify({message:'rm media',sha:j.sha,branch:'main'})})}catch(e){}}},'delete item');
+const rmFile=async p=>{try{const j=await gh(p+'?ref=main');await gh(p,{method:'DELETE',body:JSON.stringify({message:'rm media',sha:j.sha,branch:'main'})})}catch(e){}};
+const delItem=(k,i)=>wrap(async()=>{const x=DATA.sections[k][i];DATA.sections[k].splice(i,1);if(x&&/^media\//.test(x.url||'')){if(x.parts>1){for(let p=0;p<x.parts;p++)await rmFile(x.url+'.p'+p)}else await rmFile(x.url)}},'delete item');
 const mainPhoto=i=>wrap(async()=>{DATA.photos.unshift(DATA.photos.splice(i,1)[0])},'main photo');
 const delPhoto=i=>wrap(async()=>{DATA.photos.splice(i,1)},'delete photo');
 function shrink(f){return new Promise((res,rej)=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b.arrayBuffer().then(a=>res(new Uint8Array(a))),'image/jpeg',.82)};im.onerror=rej;im.src=u})}
