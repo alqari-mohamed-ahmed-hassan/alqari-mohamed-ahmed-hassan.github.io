@@ -124,6 +124,12 @@
     "parts": 3,
     "mime": "audio/mpeg",
     "pin": true
+   },
+   {
+    "title": "سورة النجم (رواية خلف عن حمزة)",
+    "url": "media/1795964789265.mp3",
+    "parts": 2,
+    "mime": "audio/mpeg"
    }
   ]
  },
