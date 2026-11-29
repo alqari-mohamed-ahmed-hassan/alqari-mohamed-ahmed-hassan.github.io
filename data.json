@@ -39,7 +39,14 @@
     "url": "https://backup.qurango.net/radio/mix"
    }
   ],
-  "surahs": []
+  "surahs": [
+   {
+    "title": "سورة إبراهيم",
+    "url": "media/1795963709294.mp3",
+    "parts": 4,
+    "mime": "audio/mpeg"
+   }
+  ]
  },
  "theme": {
   "dark": {
