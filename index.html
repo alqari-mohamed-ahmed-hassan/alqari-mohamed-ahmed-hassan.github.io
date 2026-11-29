@@ -79,7 +79,7 @@ function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
 function posts(){let p=JSON.parse(localStorage.posts||'[]');return p}
 const views={
-home(){return head(NAME)+`<div class="arch">${D.photos.length?D.photos.map((p,i)=>`<img class="ph ${i?'':'on'}" src="${p}" alt="">`).join(''):'<div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div>'}<div class="name">${NAME}</div></div><div class="grid">${S.map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>`},
+home(){return head(NAME)+`<div class="arch">${D.photos.length?D.photos.map((p,i)=>`<img class="ph ${i?'':'on'}" src="${p}" alt="">`).join(''):'<div class="ph on" id="p0">✦</div><div class="ph" id="p1">☪</div><div class="ph" id="p2">❂</div>'}<div class="name">${D.headline||NAME}</div></div><div class="grid">${S.filter(s=>!(D.hidden||[]).includes(s[0])).map(s=>`<button class="btn" onclick="location.hash='${s[0]}'"><span>${s[2]}</span>${s[1]}</button>`).join('')}</div>${D.note?`<p class="note">${esc(D.note)}</p>`:''}`},
 surahs(){return head('سُوَرٌ كَامِلَة',1)+`<div class="list">${SURAHS.map((s,i)=>`<div class="row ${i==sel&&$('#player').classList.contains('show')?'sel':''}" onclick="play(${i})"><div class="n">${i+1}</div>سورة ${s}</div>`).join('')}</div><p class="note">الصوتيات هنا شكلها بس، وهتشتغل بعد ما تضيفي المحتوى.</p>`},
 picks(){return head('تِلَاوَاتٌ مُخْتَارَة',1)+vgrid('تلاوة',8)},
 anasheed(){const t=['الكل','أناشيد','ابتهالات','قصائد'];return head('تَرَانِيم',1)+`<div class="tabs">${t.map((x,i)=>`<button class="tab ${i==0?'on':''}">${x}</button>`).join('')}</div><div class="list">${[['▶','نشيد'],['♪','ابتهال'],['▶','قصيدة'],['♪','نشيد'],['▶','ابتهال']].map((r,i)=>`<div class="row"><div class="n">${r[0]}</div>${r[1]} ${i+1}</div>`).join('')}</div>`},
@@ -107,7 +107,12 @@ function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textConte
 function tgl(){playing=!playing;$('#pp').textContent=playing?'⏸':'▶'}
 function step(d){play((sel+d+SURAHS.length)%SURAHS.length)}
 addEventListener('hashchange',()=>{$('#player').classList.remove('show');draw()});
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=Object.assign(D,j);if(j.name){NAME=j.name;document.title=NAME}draw()}).catch(()=>{});
+function applyData(){const t=D.theme||{};const css=o=>Object.entries(o||{}).filter(([k,v])=>/^#[0-9a-f]{6}$/i.test(v)).map(([k,v])=>`--${k}:${v}`).join(';');
+let st=document.getElementById('ts');if(!st){st=document.createElement('style');st.id='ts';document.head.appendChild(st)}
+st.textContent=`:root{${css(t.dark)}}body.light{${css(t.light)}}`;
+if(D.titles)S.forEach(x=>{if(D.titles[x[0]])x[1]=D.titles[x[0]]});
+if(D.defaultTheme&&!localStorage.theme&&!location.search.includes('light')){theme=D.defaultTheme;apply()}}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=Object.assign(D,j);if(j.name){NAME=j.name;document.title=NAME}applyData();draw()}).catch(()=>{});
 draw();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
