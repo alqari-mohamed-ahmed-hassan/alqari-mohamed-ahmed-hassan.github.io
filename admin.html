@@ -42,7 +42,7 @@ function ownerSet(on){try{on?localStorage.owner='1':localStorage.removeItem('own
 const NS='qari-mah-8x2k7q9f',ABG='https://abacus.jasoncameron.dev/get/';
 function h32(s){let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)}
 async function gv(k){try{const r=await fetch(ABG+NS+'/'+k,{cache:'no-store'});if(r.status==404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
-async function loadStats(){const el=$('#st');el.innerHTML='<p class="sm">جاري التحميل...</p>';
+async function loadStats(){const el=$('#stt');el.innerHTML='<p class="sm">جاري التحميل...</p>';
  const days=[...Array(14)].map((_,i)=>new Date(Date.now()-i*864e5).toISOString().slice(0,10));
  const secs=Object.keys(TITLES),items=[];Object.entries(DATA.sections||{}).forEach(([k,a])=>(a||[]).forEach(x=>{if(x.url)items.push({t:x.title,k,h:h32(x.url)})}));
  const [v,u,dv,du,sv,pv]=await Promise.all([gv('v-all'),gv('u-all'),Promise.all(days.map(d=>gv('d-'+d))),Promise.all(days.map(d=>gv('ud-'+d))),Promise.all(secs.map(k=>gv('s-'+k))),Promise.all(items.map(x=>gv('p-'+x.h)))]);
@@ -87,8 +87,8 @@ $('#c').innerHTML=`
 <div class="box"><h3>الألوان والمظهر</h3><p class="sm">ألوان جاهزة (للوضع الداكن):</p><div id="pre"></div><p class="sm">الوضع الداكن</p><div id="cd" class="cg"></div><p class="sm">الوضع الفاتح</p><div id="cl" class="cg"></div>
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
-<div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="st"></div></div>
-<p class="sm" style="text-align:center">نسخة لوحة التحكم 10</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();if(+(sessionStorage.tab||0)==6)loadStats()}
+<div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="stt"></div></div>
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 11</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();if(+(sessionStorage.tab||0)==6)loadStats()}
 const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',radio:'#d6477f',streams:'#7a8f1e',posts:'#2ea36b',quranradio:'#3b82f6',occasions:'#d4a017'};
 function secPanel(k){if(!TITLES[k]){location.hash='';return}const isP=k=='posts',isO=k=='occasions',isR=k=='quranradio';
  $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:${SC[k]||'#2ea36b'};text-decoration:none;text-align:center;display:block;padding:10px" href="index.html#${k}">⬅ رجوع للموقع</a><a class="tb" style="--ac:#888;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="admin.html" onclick="location.hash='';return false">كل الإعدادات</a></div>
