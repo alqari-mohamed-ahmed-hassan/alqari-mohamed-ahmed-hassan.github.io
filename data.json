@@ -31,12 +31,7 @@
     "url": "https://backup.qurango.net/radio/mix"
    }
   ],
-  "surahs": [
-   {
-    "title": "TEST-UPLOAD",
-    "url": "media/1795960697217.mp4"
-   }
-  ]
+  "surahs": []
  },
  "theme": {
   "dark": {
