@@ -56,13 +56,13 @@ $('#c').innerHTML=`
 <div id="pl"></div></div>
 <div class="box"><h3>اسم القارئ وصوره</h3><input id="nm" value="${(DATA.name||'').replace(/"/g,'&quot;')}"><button onclick="setName()">حفظ الاسم</button>
 <input id="ph" type="file" accept="image/*" multiple><button onclick="addPhotos()">إضافة الصور</button><div id="phl"></div></div>
-<div class="box"><h3>إضافة فيديو أو صوت</h3><select id="sc">${sec}</select><input id="tt" placeholder="العنوان"><input id="ur" dir="ltr" placeholder="رابط يوتيوب أو ملف mp4 / mp3"><button onclick="addItem()">إضافة</button><div id="il"></div></div>
+<div class="box"><h3>إضافة فيديو أو صوت</h3><select id="sc">${sec}</select><input id="tt" placeholder="العنوان"><p class="sm">اختاري ملف صوت أو فيديو من جهازك (حتى 50 ميجا):</p><input id="fl" type="file" accept="audio/*,video/*"><p class="sm">أو الصقي رابط (يوتيوب أو mp4 / mp3):</p><input id="ur" dir="ltr" placeholder="الرابط"><button onclick="addItem()">إضافة</button><div id="il"></div></div>
 <div class="box"><h3>الصورة الرئيسية والعنوان</h3><input id="hl" placeholder="الكلمة أسفل الصورة الرئيسية" value="${esc(DATA.headline||'')}"><input id="nt" placeholder="جملة أسفل الأزرار (اختياري)" value="${esc(DATA.note||'')}"><button onclick="setTexts()">حفظ</button>
 <p class="sm">أول صورة في القائمة فوق هي الرئيسية. ارفعي صورة جديدة كرئيسية من هنا:</p><input id="mp" type="file" accept="image/*"><button onclick="addPhotos(1)">رفع كصورة رئيسية</button></div>
 <div class="box"><h3>الألوان والمظهر</h3><p class="sm">ألوان جاهزة (للوضع الداكن):</p><div id="pre"></div><p class="sm">الوضع الداكن</p><div id="cd" class="cg"></div><p class="sm">الوضع الفاتح</p><div id="cl" class="cg"></div>
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
-<button onclick="sessionStorage.clear();location.reload()">خروج</button>`;lists();colorUI()}
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 3</p><button onclick="sessionStorage.clear();location.reload()">خروج</button>`;lists();colorUI()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
@@ -80,8 +80,18 @@ async function wrap(f,m){try{await f();await save(m);lists()}catch(e){say('حص�
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
 const delPost=i=>wrap(async()=>{DATA.posts.splice(i,1)},'delete post');
 const setName=()=>wrap(async()=>{DATA.name=$('#nm').value.trim()||DATA.name},'name');
-const addItem=()=>{const t=$('#tt').value.trim(),u=$('#ur').value.trim(),k=$('#sc').value;if(!t||!u)return say('اكتبي العنوان والرابط',1);wrap(async()=>{(DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:u});$('#tt').value='';$('#ur').value=''},'add item')};
-const delItem=(k,i)=>wrap(async()=>{DATA.sections[k].splice(i,1)},'delete item');
+const EXT=['mp3','m4a','aac','opus','ogg','wav','mp4','m4v','webm','mov'];
+const toB64=f=>new Promise((res,rej)=>{const r=new FileReader;r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+async function addItem(){const t=$('#tt').value.trim(),k=$('#sc').value,f=$('#fl').files[0];let u=$('#ur').value.trim();
+ if(!t)return say('اكتبي العنوان',1);if(!f&&!u)return say('اختاري ملف أو الصقي رابط',1);
+ if(f){const ext=(f.name.split('.').pop()||'').toLowerCase();if(!EXT.includes(ext))return say('نوع الملف غير مدعوم. المدعوم: '+EXT.join(' '),1);
+  if(f.size>50*1024*1024)return say('الملف أكبر من 50 ميجا. صغّريه أو استخدمي رابط يوتيوب.',1);
+  try{say('جاري رفع الملف... استني ولا تقفلي الصفحة',0);const n='media/'+Date.now()+'.'+ext;
+   const r=await gh(n,{method:'PUT',body:JSON.stringify({message:'media',content:await toB64(f),branch:'main'})});u=n;
+   (DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:u});await save('add item');$('#tt').value='';$('#fl').value='';lists()
+  }catch(e){say('حصل خطأ في الرفع: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{})}return}
+ wrap(async()=>{(DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:u});$('#tt').value='';$('#ur').value=''},'add item')}
+const delItem=(k,i)=>wrap(async()=>{const x=DATA.sections[k][i];DATA.sections[k].splice(i,1);if(x&&/^media\//.test(x.url||'')){try{const j=await gh(x.url+'?ref=main');await gh(x.url,{method:'DELETE',body:JSON.stringify({message:'rm media',sha:j.sha,branch:'main'})})}catch(e){}}},'delete item');
 const mainPhoto=i=>wrap(async()=>{DATA.photos.unshift(DATA.photos.splice(i,1)[0])},'main photo');
 const delPhoto=i=>wrap(async()=>{DATA.photos.splice(i,1)},'delete photo');
 function shrink(f){return new Promise((res,rej)=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b.arrayBuffer().then(a=>res(new Uint8Array(a))),'image/jpeg',.82)};im.onerror=rej;im.src=u})}
@@ -92,5 +102,6 @@ async function addPhotos(front){const fs=[...$(front?'#mp':'#ph').files];if(!fs.
 // one-time setup (run by the site owner's helper): admin.html#setup
 async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr"></textarea></div>`}
 async function mk(){const t=window.name;if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
 if(location.hash=='#setup')setup();else if(TOKEN){load().then(panel).catch(()=>{sessionStorage.clear();login()})}else login();
 </script></body></html>
