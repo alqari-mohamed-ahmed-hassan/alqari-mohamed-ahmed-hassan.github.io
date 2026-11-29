@@ -16,6 +16,7 @@ button.x{width:auto;padding:4px 10px;font-size:15px;margin:0}
 .msg{padding:8px;border-radius:10px;margin:8px 0;background:#0a3;color:#fff;display:none}.msg.e{background:#a22}
 .hint{color:var(--muted);font-size:14px}
 img.t{width:56px;height:56px;object-fit:cover;border-radius:8px}
+input[type=checkbox]{width:auto;margin:0 4px}.it input[data-t]{width:70%}button.pr{width:auto;display:inline-block;margin:3px;padding:6px 12px;font-size:15px}.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px}label.cl{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:6px}label.cl input{width:46px;height:34px;padding:0;margin:0}.sm{font-size:14px;color:var(--muted)}.it input[data-t]{margin:0}
 </style></head><body><div id="w">
 <h2>لوحة التحكم</h2><div id="m" class="msg"></div><div id="c"></div>
 </div>
@@ -26,6 +27,10 @@ const seg=location.pathname.split('/').filter(x=>x&&!x.includes('.'))[0];
 const REPO=(seg&&host.endsWith('github.io'))?seg:host;
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const SECS={surahs:'سور كاملة',picks:'تلاوات مختارة',anasheed:'ترانيم',azhar:'الأزهر الشريف',taraweeh:'تراويح رمضان',radio:'تسجيلات الإذاعة',streams:'تسجيلات البث'};
+const TITLES={surahs:'سور كاملة',picks:'تلاوات مختارة',anasheed:'ترانيم',azhar:'الأزهر الشريف',taraweeh:'تراويح رمضان',radio:'تسجيلات الإذاعة',posts:'المنشورات',streams:'تسجيلات البث'};
+const CN={bg:'الخلفية',bg2:'الخلفية الثانية',card:'الأزرار والبطاقات',card2:'الأزرار (الظل)',gold:'لون الإطار',gold2:'لون العناوين',text:'لون الكتابة',muted:'كتابة ثانوية'};
+const DEF={dark:{bg:'#0b1d4a',bg2:'#12306e',card:'#173a85',card2:'#0e2a66',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b9c4e4'},light:{bg:'#f2e6cb',bg2:'#e6d3a8',card:'#f9f0da',card2:'#e9d6aa',gold:'#a8782a',gold2:'#c79a45',text:'#3b2a10',muted:'#7a6340'}};
+const PRE={'ملكي أزرق':DEF.dark,'أخضر':{bg:'#06281c',bg2:'#0d4030',card:'#12573f',card2:'#0a3a2a',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b8d8c8'},'أسود وذهبي':{bg:'#0a0a0a',bg2:'#1a1a1a',card:'#2a2a2a',card2:'#141414',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b5b5b5'},'بني':{bg:'#2a1608',bg2:'#4a2a12',card:'#5e3a1a',card2:'#3d2210',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#d8c2a4'},'بنفسجي':{bg:'#1f0f3d',bg2:'#34195f',card:'#4a2688',card2:'#2d1658',gold:'#e0b45f',gold2:'#f6dc98',text:'#f7f1de',muted:'#cdbfe6'}};
 let TOKEN=sessionStorage.t||'',DATA=null,SHA=null;
 function say(t,e){const m=$('#m');m.textContent=t;m.className='msg'+(e?' e':'');m.style.display='block';if(!e)setTimeout(()=>m.style.display='none',4000)}
 const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
@@ -39,7 +44,7 @@ async function dec(pw,o){const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
  if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
 async function load(){try{const j=await gh('data.json?ref=main&t='+Date.now());SHA=j.sha;DATA=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,''))))}catch(e){if(String(e).includes('404')){DATA={name:'القارئ محمد أحمد حسن',photos:[],posts:[],sections:{}};SHA=null}else throw e}
- DATA.photos=DATA.photos||[];DATA.posts=DATA.posts||[];DATA.sections=DATA.sections||{}}
+ DATA.photos=DATA.photos||[];DATA.posts=DATA.posts||[];DATA.sections=DATA.sections||{};DATA.theme=DATA.theme||{};DATA.titles=DATA.titles||{};DATA.hidden=DATA.hidden||[]}
 async function save(msg){const body={message:msg,content:b64(new TextEncoder().encode(JSON.stringify(DATA,null,1))),branch:'main'};if(SHA)body.sha=SHA;
  const r=await gh('data.json',{method:'PUT',body:JSON.stringify(body)});SHA=r.content.sha;say('تم الحفظ. يظهر في الموقع خلال دقيقة تقريبًا.')}
 function login(){$('#c').innerHTML=`<div class="box"><p>اكتبي كلمة السر</p><input id="pw" type="password" autocomplete="current-password"><button onclick="go()">دخول</button></div>`}
@@ -52,9 +57,24 @@ $('#c').innerHTML=`
 <div class="box"><h3>اسم القارئ وصوره</h3><input id="nm" value="${(DATA.name||'').replace(/"/g,'&quot;')}"><button onclick="setName()">حفظ الاسم</button>
 <input id="ph" type="file" accept="image/*" multiple><button onclick="addPhotos()">إضافة الصور</button><div id="phl"></div></div>
 <div class="box"><h3>إضافة فيديو أو صوت</h3><select id="sc">${sec}</select><input id="tt" placeholder="العنوان"><input id="ur" dir="ltr" placeholder="رابط يوتيوب أو ملف mp4 / mp3"><button onclick="addItem()">إضافة</button><div id="il"></div></div>
-<button onclick="sessionStorage.clear();location.reload()">خروج</button>`;lists()}
+<div class="box"><h3>الصورة الرئيسية والعنوان</h3><input id="hl" placeholder="الكلمة أسفل الصورة الرئيسية" value="${esc(DATA.headline||'')}"><input id="nt" placeholder="جملة أسفل الأزرار (اختياري)" value="${esc(DATA.note||'')}"><button onclick="setTexts()">حفظ</button>
+<p class="sm">أول صورة في القائمة فوق هي الرئيسية. ارفعي صورة جديدة كرئيسية من هنا:</p><input id="mp" type="file" accept="image/*"><button onclick="addPhotos(1)">رفع كصورة رئيسية</button></div>
+<div class="box"><h3>الألوان والمظهر</h3><p class="sm">ألوان جاهزة (للوضع الداكن):</p><div id="pre"></div><p class="sm">الوضع الداكن</p><div id="cd" class="cg"></div><p class="sm">الوضع الفاتح</p><div id="cl" class="cg"></div>
+<select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
+<div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
+<button onclick="sessionStorage.clear();location.reload()">خروج</button>`;lists();colorUI()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
+ $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
+ $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button class="pr" onclick="usePre('${n}')">${n}</button>`).join('');
+ $('#tl').innerHTML=Object.keys(TITLES).map(k=>`<div class="it"><input data-t="${k}" value="${esc(DATA.titles[k]||TITLES[k])}"><label class="sm"><input type="checkbox" data-h="${k}" ${DATA.hidden.includes(k)?'':'checked'}> يظهر</label></div>`).join('')}
+function usePre(n){document.querySelectorAll('[data-m=dark]').forEach(i=>i.value=PRE[n][i.dataset.k])}
+function saveColors(){wrap(async()=>{const t={dark:{},light:{}};document.querySelectorAll('[data-m]').forEach(i=>t[i.dataset.m][i.dataset.k]=i.value);DATA.theme=t;DATA.defaultTheme=$('#dm').value},'colors')}
+function resetColors(){wrap(async()=>{DATA.theme={};delete DATA.defaultTheme},'reset colors').then(colorUI)}
+function saveTitles(){wrap(async()=>{const T={};document.querySelectorAll('[data-t]').forEach(i=>{const v=i.value.trim();if(v&&v!=TITLES[i.dataset.t])T[i.dataset.t]=v});DATA.titles=T;DATA.hidden=[...document.querySelectorAll('[data-h]')].filter(i=>!i.checked).map(i=>i.dataset.h)},'titles')}
+function setTexts(){wrap(async()=>{DATA.headline=$('#hl').value.trim();DATA.note=$('#nt').value.trim()},'texts')}
 function lists(){$('#pl').innerHTML=DATA.posts.map((p,i)=>`<div class="it"><span>${p.text.slice(0,40)}</span><button class="x" onclick="delPost(${i})">حذف</button></div>`).join('');
- $('#phl').innerHTML=DATA.photos.map((p,i)=>`<div class="it"><img class="t" src="${p}"><button class="x" onclick="delPhoto(${i})">حذف</button></div>`).join('');
+ $('#phl').innerHTML=DATA.photos.map((p,i)=>`<div class="it"><img class="t" src="${p}">${i?`<button class="x" onclick="mainPhoto(${i})">رئيسية</button>`:'<span class="sm">الرئيسية</span>'}<button class="x" onclick="delPhoto(${i})">حذف</button></div>`).join('');
  $('#il').innerHTML=Object.entries(DATA.sections).flatMap(([k,a])=>a.map((x,i)=>`<div class="it"><span>${SECS[k]}: ${x.title}</span><button class="x" onclick="delItem('${k}',${i})">حذف</button></div>`)).join('')}
 async function wrap(f,m){try{await f();await save(m);lists()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});lists()}}
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
@@ -62,12 +82,13 @@ const delPost=i=>wrap(async()=>{DATA.posts.splice(i,1)},'delete post');
 const setName=()=>wrap(async()=>{DATA.name=$('#nm').value.trim()||DATA.name},'name');
 const addItem=()=>{const t=$('#tt').value.trim(),u=$('#ur').value.trim(),k=$('#sc').value;if(!t||!u)return say('اكتبي العنوان والرابط',1);wrap(async()=>{(DATA.sections[k]=DATA.sections[k]||[]).push({title:t,url:u});$('#tt').value='';$('#ur').value=''},'add item')};
 const delItem=(k,i)=>wrap(async()=>{DATA.sections[k].splice(i,1)},'delete item');
+const mainPhoto=i=>wrap(async()=>{DATA.photos.unshift(DATA.photos.splice(i,1)[0])},'main photo');
 const delPhoto=i=>wrap(async()=>{DATA.photos.splice(i,1)},'delete photo');
 function shrink(f){return new Promise((res,rej)=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b.arrayBuffer().then(a=>res(new Uint8Array(a))),'image/jpeg',.82)};im.onerror=rej;im.src=u})}
-async function addPhotos(){const fs=[...$('#ph').files];if(!fs.length)return say('اختاري صور',1);
+async function addPhotos(front){const fs=[...$(front?'#mp':'#ph').files];if(!fs.length)return say('اختاري صور',1);
  try{for(const f of fs){const d=await shrink(f),n='photos/'+Date.now()+Math.floor(Math.random()*999)+'.jpg';
-  await gh(n,{method:'PUT',body:JSON.stringify({message:'photo',content:b64(d),branch:'main'})});DATA.photos.push(n)}
-  await save('photos');$('#ph').value='';lists()}catch(e){say('حصل خطأ: '+e.message,1)}}
+  await gh(n,{method:'PUT',body:JSON.stringify({message:'photo',content:b64(d),branch:'main'})});front?DATA.photos.unshift(n):DATA.photos.push(n)}
+  await save('photos');$('#ph').value='';$('#mp').value='';lists()}catch(e){say('حصل خطأ: '+e.message,1)}}
 // one-time setup (run by the site owner's helper): admin.html#setup
 async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr"></textarea></div>`}
 async function mk(){const t=window.name;if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
