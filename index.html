@@ -96,8 +96,8 @@ function realView(k,t){const a=D.sections[k];if(!a||!a.length)return null;return
 function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
  const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
  if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
- else if(/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(u))m=`<audio controls autoplay src="${esc(u)}"></audio>`;
- else if(/\.(mp4|webm|mov)(\?|$)/i.test(u))m=`<video controls autoplay playsinline src="${esc(u)}"></video>`;
+ else if(/\.(mp3|m4a|aac|opus|ogg|wav)(\?|$)/i.test(u))m=`<audio controls autoplay src="${esc(u)}"></audio>`;
+ else if(/\.(mp4|m4v|webm|mov)(\?|$)/i.test(u))m=`<video controls autoplay playsinline src="${esc(u)}"></video>`;
  else m=`<p class="note"><a style="color:var(--gold2)" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></p>`;
  app.innerHTML=head(x.title,1)+m;history.replaceState(0,'','#'+k)}
 S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])||o()});
@@ -114,6 +114,6 @@ if(D.titles)S.forEach(x=>{if(D.titles[x[0]])x[1]=D.titles[x[0]]});
 if(D.defaultTheme&&!localStorage.theme&&!location.search.includes('light')){theme=D.defaultTheme;apply()}}
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(j=>{D=Object.assign(D,j);if(j.name){NAME=j.name;document.title=NAME}applyData();draw()}).catch(()=>{});
 draw();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
 </script>
 </body></html>
