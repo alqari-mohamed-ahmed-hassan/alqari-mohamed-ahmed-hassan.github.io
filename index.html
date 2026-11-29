@@ -73,7 +73,7 @@ const $=s=>document.querySelector(s),app=$('#app');
 let theme=location.search.includes('light')?'light':(localStorage.theme||'dark');apply();
 function apply(){document.body.classList.toggle('light',theme=='light')}
 function tt(){theme=theme=='dark'?'light':'dark';localStorage.theme=theme;apply();$('meta[name=theme-color]').content=theme=='dark'?'#0b1d4a':'#f2e6cb';draw()}
-function head(t,back){return `<div class="top">${back?'<button class="ib" onclick="location.hash=\'\'">➜</button>':'<span style="width:44px"></span>'}<h2>${t}</h2><button class="ib" onclick="tt()">${theme=='dark'?'☀':'☾'}</button></div>`}
+function head(t,back){return `<div class="top">${back?'<button class="ib" onclick="location.hash=\'\'">➜</button>':'<a class="ib" href="admin.html" aria-label="الإعدادات" style="display:flex;align-items:center;justify-content:center;text-decoration:none">⚙</a>'}<h2>${t}</h2><button class="ib" onclick="tt()">${theme=='dark'?'☀':'☾'}</button></div>`}
 let sel=0,playing=false;
 function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i)=>`<div class="vc" onclick="vid('${prefix} ${i+1}')"><div class="th">▶</div><div class="t">${prefix} ${i+1}</div></div>`).join('')}</div><p class="note">الفيديوهات هنا أمثلة، وهتتبدل بفيديوهاتك الحقيقية.</p>`}
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
