@@ -48,7 +48,10 @@
   }
  },
  "titles": {},
- "hidden": [],
+ "hidden": [
+  "posts",
+  "quranradio"
+ ],
  "defaultTheme": "",
  "events": [
   {
