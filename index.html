@@ -150,8 +150,8 @@ async function dkey(pw,salt){const k=await crypto.subtle.importKey('raw',new Tex
 async function ddec(pw,o){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.i)},await dkey(pw,unb64(o.s)),unb64(o.c)))}
 async function ghx(path,opt={}){const r=await fetch(GAPI+path,{...opt,headers:{Authorization:'Bearer '+TK,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok){if(r.status==401){TK='';sessionStorage.removeItem('t')}throw new Error('GitHub '+r.status)}return r.json()}
 async function ldD(){const j=await ghx('data.json?ref=main&t='+Date.now());SH=j.sha;DS=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,''))));DS.photos=DS.photos||[];DS.posts=DS.posts||[];DS.events=DS.events||[];DS.sections=DS.sections||{}}
-async function svD(m){const r=await ghx('data.json',{method:'PUT',body:JSON.stringify({message:m,content:b64(new TextEncoder().encode(JSON.stringify(DS,null,1))),branch:'main'})});SH=r.content.sha;D=Object.assign(D,DS)}
-const adm=t=>{const e=document.getElementById('adm');if(e)e.textContent=t};
+async function svD(m){const r=await ghx('data.json',{method:'PUT',body:JSON.stringify({message:m,sha:SH,content:b64(new TextEncoder().encode(JSON.stringify(DS,null,1))),branch:'main'})});SH=r.content.sha;D=Object.assign(D,DS)}
+const adm=(t,s)=>{const e=document.getElementById('adm');if(!e)return;e.textContent=t;e.style.cssText=s=='ok'?'background:#0a7a33;color:#fff;padding:10px;border-radius:10px;margin:8px 0;font-size:16px':s=='err'?'background:#b3261e;color:#fff;padding:10px;border-radius:10px;margin:8px 0;font-size:16px':'margin:8px 0'};
 function adX(){if(window.UPL&&!confirm('الرفع شغال، لو قفلتي هيتوقف. تقفلي؟'))return;const e=document.getElementById('ad');if(e)e.remove()}
 function adM(h){let e=document.getElementById('ad');if(!e){e=document.createElement('div');e.id='ad';e.className='ov';e.onclick=ev=>{if(ev.target==e)adX()};document.body.appendChild(e)}e.innerHTML=`<div class="mb">${h}<div id="adm" class="hint"></div><button class="bw" onclick="adX()">إغلاق</button></div>`}
 function addUI(k){const T=(S.find(x=>x[0]==k)||[0,''])[1];if(!TK){adM(`<h3>${T}: إضافة</h3><p class="hint">اكتبي كلمة سر لوحة التحكم مرة واحدة.</p><input id="apw" type="password" autocomplete="current-password"><button class="bw" onclick="adUnlock('${k}')">فتح</button>`);return}
@@ -160,7 +160,7 @@ function addUI(k){const T=(S.find(x=>x[0]==k)||[0,''])[1];if(!TK){adM(`<h3>${T}:
  else if(k=='quranradio')f=`<input id="a1" placeholder="اسم الإذاعة"><input id="a2" dir="ltr" placeholder="رابط البث المباشر (mp3 أو stream)">`;
  else f=`<input id="a1" placeholder="العنوان"><p class="hint">اختاري ملف صوت أو فيديو (حتى 100 ميجا) واتركي الصفحة مفتوحة لحد ما يخلص:</p><input id="a4" type="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.mp4,.mov,.webm,.ogg,.opus,.m4v"><p class="hint">أو الصقي رابط (يوتيوب أو mp4 / mp3):</p><input id="a2" dir="ltr" placeholder="الرابط">`;
  adM(`<h3>${T}: إضافة</h3>${f}<button class="bw" onclick="adGo('${k}')">إضافة</button>`)}
-async function adUnlock(k){try{const o=await (await fetch('admin.json?'+Date.now())).json();TK=await ddec(document.getElementById('apw').value,o);sessionStorage.t=TK;addUI(k)}catch(e){TK='';adm('كلمة السر غلط')}}
+async function adUnlock(k){try{const o=await (await fetch('admin.json?'+Date.now())).json();TK=await ddec(document.getElementById('apw').value,o);sessionStorage.t=TK;addUI(k)}catch(e){TK='';adm('كلمة السر غلط','err')}}
 const EXT=['mp3','m4a','aac','opus','ogg','wav','mp4','m4v','webm','mov'],MAXB=100*1000*1000,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const toB64=f=>new Promise((res,rej)=>{const r=new FileReader;r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
 async function putFile(path,file){const parts=['{"message":"media","branch":"main","content":"'],CH=3*1024*1024;for(let o=0;o<file.size;o+=CH)parts.push(await toB64(file.slice(o,o+CH)));parts.push('"}');const body=new Blob(parts);
@@ -171,11 +171,11 @@ let WL=null;async function wl(on){try{if(on&&navigator.wakeLock)WL=await navigat
 const upq=()=>{try{return JSON.parse(localStorage.upq||'{}')}catch(e){return {}}},upSet=o=>{try{localStorage.upq=JSON.stringify(o)}catch(e){}};
 async function adGo(k){const v=i=>((document.getElementById(i)||{}).value||'').trim();
  try{let it=null,qk=null;
-  if(k=='posts'){if(!v('a1'))return adm('اكتبي المنشور')}
-  else if(k=='occasions'){if(!v('a1')||!v('a2'))return adm('اكتبي الاسم واختاري التاريخ')}
-  else if(k=='quranradio'){if(!v('a1')||!/^https?:\/\//.test(v('a2')))return adm('اكتبي الاسم ورابط البث')}
-  else{const t=v('a1'),u=v('a2'),f=(document.getElementById('a4')||{files:[]}).files[0];if(!t)return adm('اكتبي العنوان');if(!f&&!u)return adm('اختاري ملف أو الصقي رابط');
-   if(f){const ext=(f.name.split('.').pop()||'').toLowerCase();if(!EXT.includes(ext))return adm('نوع الملف غير مدعوم. المدعوم: '+EXT.join(' '));if(f.size>MAXB)return adm('الملف أكبر من 100 ميجا. استخدمي رابط يوتيوب.');
+  if(k=='posts'){if(!v('a1'))return adm('اكتبي المنشور','err')}
+  else if(k=='occasions'){if(!v('a1')||!v('a2'))return adm('اكتبي الاسم واختاري التاريخ','err')}
+  else if(k=='quranradio'){if(!v('a1')||!/^https?:\/\//.test(v('a2')))return adm('اكتبي الاسم ورابط البث','err')}
+  else{const t=v('a1'),u=v('a2'),f=(document.getElementById('a4')||{files:[]}).files[0];if(!t)return adm('اكتبي العنوان','err');if(!f&&!u)return adm('اختاري ملف أو الصقي رابط','err');
+   if(f){const ext=(f.name.split('.').pop()||'').toLowerCase();if(!EXT.includes(ext))return adm('نوع الملف غير مدعوم. المدعوم: '+EXT.join(' '),'err');if(f.size>MAXB)return adm('الملف أكبر من 100 ميجا. استخدمي رابط يوتيوب.','err');
     window.UPL=1;await wl(true);qk=f.name+'|'+f.size+'|'+f.lastModified;const Q=upq(),PS=30*1000*1000,np=Math.ceil(f.size/PS),rec=Q[qk]&&Q[qk].np==np?Q[qk]:{n:'media/'+Date.now()+'.'+ext,np,done:[]};Q[qk]=rec;upSet(Q);it={title:t,url:rec.n};
     if(np>1){for(let p=0;p<np;p++){if(rec.done.includes(p))continue;adm('رفع الجزء '+(p+1)+' من '+np+' ... لا تخرجي من الصفحة');await putRetry(rec.n+'.p'+p,f.slice(p*PS,(p+1)*PS),'الجزء '+(p+1));rec.done.push(p);upSet(Q)}it.parts=np;it.mime=f.type||''}else await putRetry(rec.n,f,'الملف')}
    else it={title:t,url:u}}
@@ -184,8 +184,8 @@ async function adGo(k){const v=i=>((document.getElementById(i)||{}).value||'').t
   else if(k=='occasions')DS.events.push({title:v('a1'),date:v('a2'),...(document.getElementById('a3').checked?{yearly:true}:{})});
   else if(k=='quranradio')(DS.sections.quranradio=DS.sections.quranradio||[]).push({title:v('a1'),url:v('a2'),live:true});
   else (DS.sections[k]=DS.sections[k]||[]).push(it);
-  await svD('add '+k);if(qk){const Q2=upq();delete Q2[qk];upSet(Q2)}window.UPL=0;await wl(false);adm('تمت الإضافة ✔');setTimeout(()=>{const e=document.getElementById('ad');if(e)e.remove();draw()},800)
- }catch(e){window.UPL=0;await wl(false);adm('حصل خطأ: '+e.message+(TK?'. لو الرفع وقف اختاري نفس الملف تاني وهيكمل.':'. افتحي + تاني واكتبي كلمة السر.'))}}
+  await svD('add '+k);if(qk){const Q2=upq();delete Q2[qk];upSet(Q2)}window.UPL=0;await wl(false);adm('تمت الإضافة بنجاح ✔','ok');setTimeout(()=>{const e=document.getElementById('ad');if(e)e.remove();draw()},800)
+ }catch(e){window.UPL=0;await wl(false);adm('فشلت الإضافة: '+({'GitHub 401':'كلمة السر أو الجلسة انتهت','GitHub 403':'مفيش صلاحية أو تجاوز الحد','GitHub 404':'الملف أو المسار مش موجود','GitHub 413':'الملف كبير','GitHub 422':'GitHub رفض الطلب'}[e.message]||e.message)+'. لو الرفع وقف اختاري نفس الملف تاني وهيكمل.','err')}}
 let lastH=null;function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle();tickOcc();qrSync();if(h!==lastH){lastH=h;if(S.some(x=>x[0]==h))hit('s-'+h)}}
 let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...document.querySelectorAll('.ph')];if(!a.length)return;a[ci%a.length].classList.remove('on');ci++;a[ci%a.length].classList.add('on')},2500)}
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
