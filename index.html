@@ -73,7 +73,13 @@ const $=s=>document.querySelector(s),app=$('#app');
 let theme=location.search.includes('light')?'light':(localStorage.theme||'dark');apply();
 function apply(){document.body.classList.toggle('light',theme=='light')}
 function tt(){theme=theme=='dark'?'light':'dark';localStorage.theme=theme;apply();$('meta[name=theme-color]').content=theme=='dark'?'#0b1d4a':'#f2e6cb';draw()}
-function head(t,back){return `<div class="top">${back?'<button class="ib" onclick="location.hash=\'\'">➜</button>':'<a class="ib" href="admin.html" aria-label="الإعدادات" style="display:flex;align-items:center;justify-content:center;text-decoration:none">⚙</a>'}<h2>${t}</h2><button class="ib" onclick="tt()">${theme=='dark'?'☀':'☾'}</button></div>`}
+const OWN=()=>localStorage.owner=='1';
+const GEAR=h=>`<a class="ib" href="${h}" aria-label="الإعدادات" style="display:flex;align-items:center;justify-content:center;text-decoration:none">⚙</a>`;
+function head(t,back,key){const th=`<button class="ib" onclick="tt()">${theme=='dark'?'☀':'☾'}</button>`;
+ const right=back?'<button class="ib" onclick="location.hash=\'\'">➜</button>':(OWN()?GEAR('admin.html'):'<span style="width:44px"></span>');
+ const left=(back&&key&&OWN())?`<div style="display:flex;gap:6px">${GEAR('admin.html#s='+key)}${th}</div>`:th;
+ return `<div class="top">${right}<h2${back?'':' onclick="secret()"'}>${t}</h2>${left}</div>`}
+let taps=0,tpt;function secret(){taps++;clearTimeout(tpt);tpt=setTimeout(()=>taps=0,2500);if(taps>=5)location.href='admin.html'}
 let sel=0,playing=false;
 function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i)=>`<div class="vc" onclick="vid('${prefix} ${i+1}')"><div class="th">▶</div><div class="t">${prefix} ${i+1}</div></div>`).join('')}</div><p class="note">الفيديوهات هنا أمثلة، وهتتبدل بفيديوهاتك الحقيقية.</p>`}
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
@@ -87,12 +93,12 @@ azhar(){return head('الأَزْهَرُ الشَّرِيف',1)+`<div class="vi
 taraweeh(){return head('تَرَاوِيحُ رَمَضَان',1)+vgrid('ليلة',8)},
 radio(){return head('تَسْجِيلَاتُ الإِذَاعَة',1)+`<div class="list">${Array.from({length:6},(_,i)=>`<div class="row" onclick="vid('تسجيل ${i+1}')"><div class="n">▶</div>تسجيل إذاعة ${i+1}</div>`).join('')}</div>`},
 streams(){return head('تَسْجِيلَاتُ البَثّ',1)+`<div class="list">${['١٠ رمضان','٥ رجب','٢٠ شعبان','١ محرم'].map(d=>`<div class="row" onclick="vid('بث ${d}')"><div class="n">●</div>بث ${d}</div>`).join('')}</div>`},
-posts(){const L=[...D.posts].reverse();return head('المَنْشُورَات',1)+(L.length?L:[{text:'بث جديد الليلة بعد العشاء، أهلًا بكم.',date:''}]).map(x=>`<div class="post"><div class="who"><span>${NAME} <span class="badge">المالك</span></span><button class="flag" onclick="rep()">⚑</button></div><p>${esc(x.text)}</p>${x.date?`<div class="hint">${esc(x.date)}</div>`:''}</div>`).join('')+`<p class="hint">المنشورات من المالك. استخدمي ⚑ للإبلاغ عن أي محتوى.</p>`}
+posts(){const L=[...D.posts].reverse();return head(S.find(x=>x[0]=='posts')[1],1,'posts')+L.map(x=>`<div class="post"><div class="who"><span>${NAME} <span class="badge">المالك</span></span></div><p>${esc(x.text)}</p>${x.date?`<div class="hint">${esc(x.date)}</div>`:''}</div>`).join('')},
 };
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function sendp(){const v=$('#pt').value.trim();if(!v)return;alert('تم الإرسال، وسيظهر بعد موافقة المالك.');$('#pt').value=''}
 function rep(){alert('تم إرسال البلاغ، شكرًا لك.')}
-function realView(k,t){const a=D.sections[k];if(!a||!a.length)return null;return head(t,1)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
+function realView(k,t){const a=D.sections[k]||[];return head(t,1,k)+`<div class="list">${a.map((x,i)=>`<div class="row" onclick="open2('${k}',${i})"><div class="n">▶</div>${esc(x.title)}</div>`).join('')}</div>`}
 function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
  const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
  if(y)m=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen></iframe>`;
@@ -100,7 +106,7 @@ function open2(k,i){const x=D.sections[k][i],u=x.url||'';let m;
  else if(/\.(mp4|m4v|webm|mov)(\?|$)/i.test(u))m=`<video controls autoplay playsinline src="${esc(u)}"></video>`;
  else m=`<p class="note"><a style="color:var(--gold2)" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></p>`;
  app.innerHTML=head(x.title,1)+m;history.replaceState(0,'','#'+k)}
-S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])||o()});
+S.forEach(s=>{const o=views[s[0]];if(s[0]!='posts')views[s[0]]=()=>realView(s[0],s[1])});
 function draw(){const h=location.hash.slice(1);app.innerHTML=(views[h]||views.home)();if(!views[h])cycle()}
 let ci=0,ct;function cycle(){clearInterval(ct);ct=setInterval(()=>{const a=[...document.querySelectorAll('.ph')];if(!a.length)return;a[ci%a.length].classList.remove('on');ci++;a[ci%a.length].classList.add('on')},2500)}
 function play(i){sel=i;$('#player').classList.add('show');$('#ptitle').textContent='سورة '+SURAHS[i];playing=true;$('#pp').textContent='⏸';draw()}
