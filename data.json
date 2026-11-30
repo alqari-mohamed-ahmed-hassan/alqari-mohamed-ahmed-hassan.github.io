@@ -229,6 +229,14 @@
     "url": "media/1795975465157.mp4",
     "th": "media/1795975465157.jpg"
    }
+  ],
+  "azhar": [
+   {
+    "title": "سورة النجم",
+    "url": "media/1796048426221.opus",
+    "parts": 19,
+    "mime": "audio/ogg"
+   }
   ]
  },
  "theme": {
