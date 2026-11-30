@@ -157,7 +157,8 @@
     "title": "سورة الأنعام من بداية السورة إلى الآية 94 (إذاعة القرآن الكريم)",
     "url": "media/1796058380973.mp3",
     "parts": 36,
-    "mime": "audio/mpeg"
+    "mime": "audio/mpeg",
+    "pin": true
    }
   ],
   "studio": [
