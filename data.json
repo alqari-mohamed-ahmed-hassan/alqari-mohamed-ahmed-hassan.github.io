@@ -122,6 +122,12 @@
     "url": "media/1796048084995.opus",
     "parts": 11,
     "mime": "audio/ogg"
+   },
+   {
+    "title": "سورة النجم",
+    "url": "media/1796048426221.opus",
+    "parts": 19,
+    "mime": "audio/ogg"
    }
   ],
   "studio": [
@@ -230,14 +236,7 @@
     "th": "media/1795975465157.jpg"
    }
   ],
-  "azhar": [
-   {
-    "title": "سورة النجم",
-    "url": "media/1796048426221.opus",
-    "parts": 19,
-    "mime": "audio/ogg"
-   }
-  ]
+  "azhar": []
  },
  "theme": {
   "dark": {
