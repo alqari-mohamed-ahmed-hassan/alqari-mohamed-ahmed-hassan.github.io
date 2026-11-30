@@ -260,7 +260,15 @@
     "th": "media/1795975465157.jpg"
    }
   ],
-  "azhar": []
+  "azhar": [
+   {
+    "title": "ما تيسر من سورة عبس",
+    "url": "media/1796057868952.mp4",
+    "parts": 3,
+    "mime": "video/mp4",
+    "th": "media/1796057868952.jpg"
+   }
+  ]
  },
  "theme": {
   "dark": {
