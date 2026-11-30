@@ -159,6 +159,12 @@
     "parts": 36,
     "mime": "audio/mpeg",
     "pin": true
+   },
+   {
+    "title": "سورة المزمل برواية ابن كثير المكي",
+    "url": "media/1796070381914.opus",
+    "parts": 8,
+    "mime": "audio/ogg"
    }
   ],
   "studio": [
