@@ -44,6 +44,12 @@
     "parts": 10,
     "mime": "video/mp4",
     "th": "media/1796055989256.jpg"
+   },
+   {
+    "title": "اختبار رفع (هيتمسح)",
+    "url": "media1/media/1796072317398.mp3",
+    "parts": 2,
+    "mime": "audio/mpeg"
    }
   ],
   "quranradio": [
