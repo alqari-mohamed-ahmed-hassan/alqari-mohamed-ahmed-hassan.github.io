@@ -165,6 +165,12 @@
     "url": "media/1796070381914.opus",
     "parts": 8,
     "mime": "audio/ogg"
+   },
+   {
+    "title": "سورة القيامة",
+    "url": "media/1796070557973.mp3",
+    "parts": 7,
+    "mime": "audio/mpeg"
    }
   ],
   "studio": [
