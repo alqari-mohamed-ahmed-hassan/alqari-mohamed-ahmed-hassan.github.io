@@ -300,13 +300,7 @@
     "th": "media/1796067850386.jpg"
    }
   ],
-  "gallery": [
-   {
-    "title": "صورة اختبار",
-    "url": "media/1796099381924_0.jpg",
-    "th": "media/1796099381924_0_t.jpg"
-   }
-  ]
+  "gallery": []
  },
  "theme": {
   "dark": {
