@@ -326,7 +326,9 @@
  },
  "titles": {},
  "hidden": [
+  "taraweeh",
   "posts",
+  "streams",
   "quranradio"
  ],
  "defaultTheme": "",
