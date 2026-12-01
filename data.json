@@ -300,13 +300,7 @@
     "th": "media/1796067850386.jpg"
    }
   ],
-  "gallery": [
-   {
-    "title": "صورة على media1",
-    "url": "media1/media/1796096328148_0.jpg",
-    "th": "media1/media/1796096328148_0_t.jpg"
-   }
-  ]
+  "gallery": []
  },
  "theme": {
   "dark": {
