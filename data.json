@@ -299,6 +299,13 @@
     "mime": "video/mp4",
     "th": "media/1796067850386.jpg"
    }
+  ],
+  "gallery": [
+   {
+    "title": "اختبار صور 1",
+    "url": "media/1796096311520_0.jpg",
+    "th": "media/1796096311520_0_t.jpg"
+   }
   ]
  },
  "theme": {
