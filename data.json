@@ -445,5 +445,8 @@
  ],
  "headline": "القارئ محمد أحمد حسن",
  "note": "",
- "bio": ""
+ "bio": "",
+ "design": {
+  "tpl": "marble"
+ }
 }
