@@ -448,5 +448,9 @@
  "bio": "",
  "design": {
   "tpl": "marble"
+ },
+ "studio": {
+  "hn": "1",
+  "tight": "1"
  }
 }
