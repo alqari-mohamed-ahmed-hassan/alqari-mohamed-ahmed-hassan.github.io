@@ -232,7 +232,7 @@ function tileUI(){const t=DATA.tiles||{};$('#tc').value=t.cols||'2';$('#ts').val
 function tileSave(){wrap(async()=>{DATA.tiles={cols:$('#tc').value,size:$('#ts').value,rad:$('#tr').value,ic:$('#ti').value}},'tiles').then(()=>say('تم الحفظ. يظهر في الموقع خلال دقيقة تقريبًا.'))}
 function tileReset(){wrap(async()=>{delete DATA.tiles},'tiles').then(()=>{tileUI();say('رجعت للشكل الأصلي')})}
 
-const DZN=[object Object];
+const DZN={"orig":"الأصلي","list":"قائمة","circle":"دوائر","black":"أسود فاخر","emerald":"زمردي","burgundy":"عنابي","light":"فاتح","hero":"الغلاف الكامل","rows":"الشرائح الأفقية","mosaic":"الفسيفساء","pills":"الأزرار الحبوب","dash":"اللوحة الجانبية","mihrab":"المحراب","feed":"الشريط الطويل","rail":"الشريط الجانبي","bubbles":"الفقاعات","cards2":"البطاقات الكبيرة","index":"الفهرس","mushaf":"صفحة المصحف","stack":"الأوراق المتراكبة","hex":"خلية النحل","apps":"شاشة التطبيقات"};
 const DSFONTS=["Cairo", "Tajawal", "Almarai", "Amiri", "Noto Naskh Arabic", "Noto Kufi Arabic", "Scheherazade New", "Aref Ruqaa", "Reem Kufi", "El Messiri", "Changa", "Lalezar", "Markazi Text", "Mada", "Harmattan", "Lateef", "IBM Plex Sans Arabic", "Vazirmatn", "Rakkas", "Katibeh"];
 const DSP=[['خطوط','h'],['fh','خط العناوين','font'],['fb','خط الكلام العادي','font'],['fbt','خط الأزرار','font'],
 ['أحجام','h'],['sh','حجم العناوين','range',16,48],['sb','حجم الكلام (٪)','range',80,140],['sbt','حجم كلام الأزرار','range',12,32],['gap','المسافات بين العناصر','range',4,32],['rad','استدارة الأزرار','range',0,40],['bw','سمك إطار الأزرار','range',0,6],
