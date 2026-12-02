@@ -1,13 +1,16 @@
-const C='qari-v11';
+const C='qari-v12';
 const SZ=new Map();
-async function szs(f,n){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);const h=async p=>{const r=await fetch(f+'.p'+p,{method:'HEAD'});if(!r.ok)throw 0;return +r.headers.get('content-length')};const a=await Promise.all([h(0),n>1?h(n-1):Promise.resolve(0)]);const v={cs:a[0],total:a[0]*(n-1)+a[1]};SZ.set(k,v);return v}
+async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
+ if(!a){a=await Promise.all(Array.from({length:n},(_,p)=>fetch(f+'.p'+p,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;return +r.headers.get('content-length')})))}
+ const o=[0];a.forEach(x=>o.push(o[o.length-1]+x));const v={a,o,total:o[o.length-1]};SZ.set(k,v);return v}
 async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=q.get('m')||'application/octet-stream';
  if(!/^media[12]?\/[\w.\-]+$/.test(f)||!(n>0))return new Response('',{status:400});
- const z=await szs(f,n),cs=z.cs,total=z.total;let s=0,e=total-1;const rg=r.headers.get('range'),m=/bytes=(\d*)-(\d*)/.exec(rg||'');
+ const z=await szs(f,n,q.get('s')),o=z.o,total=z.total;let s=0,e=total-1;const rg=r.headers.get('range'),m=/bytes=(\d*)-(\d*)/.exec(rg||'');
  if(m){if(m[1]!=='')s=+m[1];if(m[2]!=='')e=Math.min(+m[2],total-1);if(m[1]===''&&m[2]!==''){s=Math.max(0,total-(+m[2]));e=total-1}}
  if(s>e||s>=total)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+total}});
- const p0=Math.floor(s/cs),last=Math.floor(e/cs);let p=p0;const get=i=>fetch(f+'.p'+i).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()});let nx=get(p);
- const st=new ReadableStream({async pull(c){if(p>last){c.close();return}const cur=nx;nx=p<last?get(p+1):null;const b=new Uint8Array(await cur);const a=p==p0?s-p*cs:0,z2=p==last?e-p*cs+1:b.length;c.enqueue(b.subarray(a,z2));p++;if(p>last)c.close()},cancel(){nx=null}});
+ const idx=b=>{let lo=0,hi=n-1;while(lo<hi){const mid=(lo+hi+1)>>1;if(o[mid]<=b)lo=mid;else hi=mid-1}return lo};
+ const p0=idx(s),last=idx(e);let p=p0;const get=i=>fetch(f+'.p'+i).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()});let nx=get(p);
+ const st=new ReadableStream({async pull(c){if(p>last){c.close();return}const cur=nx;nx=p<last?get(p+1):null;const b=new Uint8Array(await cur);const a=p==p0?s-o[p]:0,z2=p==last?e-o[p]+1:b.length;c.enqueue(b.subarray(a,z2));p++;if(p>last)c.close()},cancel(){nx=null}});
  const h={'Content-Type':mt,'Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)h['Content-Range']='bytes '+s+'-'+e+'/'+total;
  return new Response(st,{status:m?206:200,headers:h})}
 self.addEventListener('install',e=>self.skipWaiting());
