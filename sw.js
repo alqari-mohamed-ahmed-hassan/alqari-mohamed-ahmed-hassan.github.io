@@ -1,7 +1,7 @@
-const C='qari-v12';
+const C='qari-v13';
 const SZ=new Map();
 async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
- if(!a){a=await Promise.all(Array.from({length:n},(_,p)=>fetch(f+'.p'+p,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;return +r.headers.get('content-length')})))}
+ if(!a)throw 0;
  const o=[0];a.forEach(x=>o.push(o[o.length-1]+x));const v={a,o,total:o[o.length-1]};SZ.set(k,v);return v}
 async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=q.get('m')||'application/octet-stream';
  if(!/^media[12]?\/[\w.\-]+$/.test(f)||!(n>0))return new Response('',{status:400});
@@ -10,7 +10,7 @@ async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=
  if(s>e||s>=total)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+total}});
  const idx=b=>{let lo=0,hi=n-1;while(lo<hi){const mid=(lo+hi+1)>>1;if(o[mid]<=b)lo=mid;else hi=mid-1}return lo};
  const p0=idx(s),last=idx(e);let p=p0;const get=i=>fetch(f+'.p'+i).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()});let nx=get(p);
- const st=new ReadableStream({async pull(c){if(p>last){c.close();return}const cur=nx;nx=p<last?get(p+1):null;const b=new Uint8Array(await cur);const a=p==p0?s-o[p]:0,z2=p==last?e-o[p]+1:b.length;c.enqueue(b.subarray(a,z2));p++;if(p>last)c.close()},cancel(){nx=null}});
+ const st=new ReadableStream({async pull(c){if(p>last){c.close();return}const cur=nx;nx=p<last?get(p+1):null;const b=new Uint8Array(await cur);if(b.length!=o[p+1]-o[p])throw new Error('size');const a=p==p0?s-o[p]:0,z2=p==last?e-o[p]+1:b.length;c.enqueue(b.subarray(a,z2));p++;if(p>last)c.close()},cancel(){nx=null}});
  const h={'Content-Type':mt,'Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)h['Content-Range']='bytes '+s+'-'+e+'/'+total;
  return new Response(st,{status:m?206:200,headers:h})}
 self.addEventListener('install',e=>self.skipWaiting());
