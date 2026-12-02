@@ -94,7 +94,7 @@ $('#c').innerHTML=`
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
 <div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="stt"></div><button onclick="loadGov()">المستخدمين حسب المحافظة</button><div id="gvt"></div></div>
-<p class="sm" style="text-align:center">نسخة لوحة التحكم 20</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();if(+(sessionStorage.tab||0)==5)loadStats()}
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 21</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();if(+(sessionStorage.tab||0)==5)loadStats()}
 const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',studio:'#c2185b',streams:'#7a8f1e',posts:'#2ea36b',quranradio:'#3b82f6',occasions:'#d4a017'};
 function secPanel(k){if(!TITLES[k]){location.hash='';return}const isP=k=='posts',isO=k=='occasions',isR=k=='quranradio';
  $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:${SC[k]||'#2ea36b'};text-decoration:none;text-align:center;display:block;padding:10px" href="index.html#${k}">⬅ رجوع للموقع</a><a class="tb" style="--ac:#888;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="admin.html" onclick="location.hash='';return false">كل الإعدادات</a></div>
@@ -232,7 +232,7 @@ function tileUI(){const t=DATA.tiles||{};$('#tc').value=t.cols||'2';$('#ts').val
 function tileSave(){wrap(async()=>{DATA.tiles={cols:$('#tc').value,size:$('#ts').value,rad:$('#tr').value,ic:$('#ti').value}},'tiles').then(()=>say('تم الحفظ. يظهر في الموقع خلال دقيقة تقريبًا.'))}
 function tileReset(){wrap(async()=>{delete DATA.tiles},'tiles').then(()=>{tileUI();say('رجعت للشكل الأصلي')})}
 
-const DZN={"orig": "الأصلي (أسود وذهبي)", "list": "القائمة الذهبية", "circle": "الدوائر الصغيرة", "black": "الأسود الفاخر", "emerald": "الزمردي", "burgundy": "العنابي", "light": "الأبيض والذهبي"};
+const DZN=[object Object];
 const DSFONTS=["Cairo", "Tajawal", "Almarai", "Amiri", "Noto Naskh Arabic", "Noto Kufi Arabic", "Scheherazade New", "Aref Ruqaa", "Reem Kufi", "El Messiri", "Changa", "Lalezar", "Markazi Text", "Mada", "Harmattan", "Lateef", "IBM Plex Sans Arabic", "Vazirmatn", "Rakkas", "Katibeh"];
 const DSP=[['خطوط','h'],['fh','خط العناوين','font'],['fb','خط الكلام العادي','font'],['fbt','خط الأزرار','font'],
 ['أحجام','h'],['sh','حجم العناوين','range',16,48],['sb','حجم الكلام (٪)','range',80,140],['sbt','حجم كلام الأزرار','range',12,32],['gap','المسافات بين العناصر','range',4,32],['rad','استدارة الأزرار','range',0,40],['bw','سمك إطار الأزرار','range',0,6],
