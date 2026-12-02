@@ -1,6 +1,18 @@
-const C='qari-v10';
+const C='qari-v11';
+const SZ=new Map();
+async function szs(f,n){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);const h=async p=>{const r=await fetch(f+'.p'+p,{method:'HEAD'});if(!r.ok)throw 0;return +r.headers.get('content-length')};const a=await Promise.all([h(0),n>1?h(n-1):Promise.resolve(0)]);const v={cs:a[0],total:a[0]*(n-1)+a[1]};SZ.set(k,v);return v}
+async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=q.get('m')||'application/octet-stream';
+ if(!/^media[12]?\/[\w.\-]+$/.test(f)||!(n>0))return new Response('',{status:400});
+ const z=await szs(f,n),cs=z.cs,total=z.total;let s=0,e=total-1;const rg=r.headers.get('range'),m=/bytes=(\d*)-(\d*)/.exec(rg||'');
+ if(m){if(m[1]!=='')s=+m[1];if(m[2]!=='')e=Math.min(+m[2],total-1);if(m[1]===''&&m[2]!==''){s=Math.max(0,total-(+m[2]));e=total-1}}
+ if(s>e||s>=total)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+total}});
+ const p0=Math.floor(s/cs),last=Math.floor(e/cs);let p=p0;const get=i=>fetch(f+'.p'+i).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()});let nx=get(p);
+ const st=new ReadableStream({async pull(c){if(p>last){c.close();return}const cur=nx;nx=p<last?get(p+1):null;const b=new Uint8Array(await cur);const a=p==p0?s-p*cs:0,z2=p==last?e-p*cs+1:b.length;c.enqueue(b.subarray(a,z2));p++;if(p>last)c.close()},cancel(){nx=null}});
+ const h={'Content-Type':mt,'Accept-Ranges':'bytes','Content-Length':String(e-s+1),'Cache-Control':'no-store'};if(m)h['Content-Range']='bytes '+s+'-'+e+'/'+total;
+ return new Response(st,{status:m?206:200,headers:h})}
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+ if(u.origin==location.origin&&u.pathname=='/__stitch'){e.respondWith(stitch(r,u).catch(()=>new Response('',{status:502})));return}
  if(r.method!='GET'||u.origin!=location.origin||r.headers.has('range')||u.pathname.includes('/media/'))return;
  e.respondWith(fetch(r,{cache:'no-store'}).then(x=>{if(x.ok&&!/admin/.test(u.pathname)&&!/data\.json/.test(u.pathname)){const c=x.clone();caches.open(C).then(y=>y.put(r,c))}return x}).catch(()=>caches.match(r)))});
