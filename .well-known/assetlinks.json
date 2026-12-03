@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.mohamedahmedhassan.alqari",
+   "sha256_cert_fingerprints": [
+    "9F:A9:D6:6D:68:FD:92:05:9B:18:A6:53:79:27:11:84:D4:B2:57:99:2E:F6:17:5C:5E:11:1B:CB:56:FF:80:48"
+   ]
+  }
+ }
+]
