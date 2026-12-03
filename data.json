@@ -1038,7 +1038,13 @@
     ]
    }
   ],
-  "gallery": []
+  "gallery": [
+   {
+    "title": "",
+    "url": "media/1796327196747_0.jpg",
+    "th": "media/1796327196747_0_t.jpg"
+   }
+  ]
  },
  "theme": {
   "dark": {
