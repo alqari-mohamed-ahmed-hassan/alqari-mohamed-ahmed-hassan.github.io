@@ -729,6 +729,12 @@
     "url": "media/1796324863050.mp3",
     "parts": 45,
     "mime": "audio/mpeg"
+   },
+   {
+    "title": "سورة الدخان",
+    "url": "media/1796325503971.opus",
+    "parts": 14,
+    "mime": "audio/ogg"
    }
   ],
   "studio": [
