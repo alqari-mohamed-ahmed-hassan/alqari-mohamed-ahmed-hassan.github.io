@@ -735,6 +735,12 @@
     "url": "media/1796325503971.opus",
     "parts": 14,
     "mime": "audio/ogg"
+   },
+   {
+    "title": "سورة الحجرات",
+    "url": "media/1796325777156.mp3",
+    "parts": 11,
+    "mime": "audio/mpeg"
    }
   ],
   "studio": [
