@@ -287,8 +287,8 @@ function txShow(){txRead();const q=($('#tsq').value||'').trim(),ks=Object.keys(T
 async function txSave(){try{txRead();say('جاري الحفظ...',0,1);await putFile2('texts.json',JSON.stringify(TXM,null,1),'save texts');say('تم الحفظ ('+Object.keys(TXM).length+' نص متغيّر). يظهر في الموقع خلال دقيقة تقريبًا.')}catch(e){say('حصل خطأ: '+e.message,1)}}
 
 // one-time setup (run by the site owner's helper): admin.html#setup
-async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr"></textarea></div>`}
-async function mk(){const t=window.name;if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
+async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><p class="sm">الصقي التوكن (بيبدأ بـ github_pat_) واكتبي كلمة السر الجديدة، وبعدين انسخي الناتج وحطيه في ملف admin.json في المستودع.</p><input id="tk" dir="ltr" placeholder="github_pat_..."><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr" rows="6"></textarea></div>`}
+async function mk(){const t=((document.getElementById('tk')||{}).value||window.name||'').trim();if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
 if(location.hash=='#setup')setup();else if(TOKEN){load().then(()=>{ownerSet(true);route()}).catch(()=>{sessionStorage.clear();try{localStorage.removeItem('t')}catch(e){}login()})}else login();
 </script></body></html>
