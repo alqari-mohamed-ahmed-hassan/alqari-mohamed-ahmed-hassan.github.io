@@ -1,7 +1,7 @@
-const C='qari-v13';
-const SZ=new Map();
+const C='qari-v14';
+const SZ=new Map();async function hl(f,i){try{const r=await fetch(f+'.p'+i,{method:'HEAD'});return r.ok?+r.headers.get('content-length'):0}catch(e){return 0}}async function rsz(f,n){const a=[];for(let s=0;s<n;s+=8){const ch=await Promise.all(Array.from({length:Math.min(8,n-s)},function(_,j){return hl(f,s+j)}));a.push.apply(a,ch)}if(!a.every(function(x){return x>0}))throw 0;return a}
 async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
- if(!a)throw 0;
+ if(a){const h0=await hl(f,0);if(!h0||h0!=a[0])a=null}if(!a)a=await rsz(f,n);
  const o=[0];a.forEach(x=>o.push(o[o.length-1]+x));const v={a,o,total:o[o.length-1]};SZ.set(k,v);return v}
 async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=q.get('m')||'application/octet-stream';
  if(!/^media[12]?\/[\w.\-]+$/.test(f)||!(n>0))return new Response('',{status:400});
