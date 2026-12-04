@@ -94,7 +94,7 @@ $('#c').innerHTML=`
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
 <div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="stt"></div><button onclick="loadGov()">المستخدمين حسب المحافظة</button><div id="gvt"></div></div>
-<p class="sm" style="text-align:center">نسخة لوحة التحكم 27</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();azLoad();if(+(sessionStorage.tab||0)==5)loadStats()}
+<p class="sm" style="text-align:center">نسخة لوحة التحكم 28</p><button onclick="logout()">خروج</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();azLoad();if(+(sessionStorage.tab||0)==5)loadStats()}
 let AZK=null;
 async function azLoad(){var el=document.getElementById('azl');if(!el){azLoad.n=(azLoad.n||0)+1;if(azLoad.n<25)setTimeout(azLoad,300);return}azLoad.n=0;el.innerHTML='<p class="sm">جاري التحميل...</p>';try{var r=await fetch('azkar.json?x='+Date.now(),{cache:'no-store'});var j=await r.json();if(!Array.isArray(j))throw new Error('bad');AZK=j;azDraw()}catch(e){el.innerHTML='<p class="sm">مش قادر أقرأ ملف الأذكار دلوقتي. اضغطي "تحديث الصفحة" وجربي تاني.</p>'}}
 function azDraw(){var el=document.getElementById('azl');if(!el)return;if(!AZK||!AZK.length){el.innerHTML='<p class="sm">مفيش أذكار دلوقتي. اكتبي ذكر تحت واضغطي إضافة.</p>';return}el.innerHTML=AZK.map(function(x,i){return '<div class="it" style="flex-wrap:wrap"><input value="'+esc(x.t||'')+'" style="flex:1 1 100%" onchange="azEdit('+i+',this.value)"><input type="number" min="1" max="60" step="0.5" value="'+(+x.s||5)+'" style="flex:0 0 90px" onchange="azSecs('+i+',this.value)"><button class="x" onclick="azMove('+i+',-1)">▲</button><button class="x" onclick="azMove('+i+',1)">▼</button><button class="x" onclick="azDel('+i+')">حذف</button></div>'}).join('')}
@@ -131,7 +131,7 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  TABS.forEach((t,i)=>t[2].forEach(j=>{bx[j].style.setProperty('--ac',t[1]);bx[j].dataset.tab=i}));
  let bar=document.getElementById('tabs');if(!bar){bar=document.createElement('div');bar.id='tabs';$('#c').prepend(bar)}
  bar.innerHTML=TABS.map((t,i)=>`<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0);${i==5?'loadStats()':''}">${t[0]}</button>`).join('');
- bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#a855f7;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#design">🖼 تصميمات جاهزة</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
+ bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#a855f7;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#design">🖼 تصميمات جاهزة</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
  $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button class="pr" onclick="usePre('${n}')">${n}</button>`).join('');
@@ -144,7 +144,7 @@ function setTexts(){wrap(async()=>{DATA.headline=$('#hl').value.trim();DATA.note
 function lists(){$('#pl').innerHTML=DATA.posts.map((p,i)=>`<div class="it"><span>${p.text.slice(0,40)}</span><button class="x" onclick="delPost(${i})">حذف</button></div>`).join('');
  $('#phl').innerHTML=DATA.photos.map((p,i)=>`<div class="it"><img class="t" src="${p}">${i?`<button class="x" onclick="mainPhoto(${i})">رئيسية</button>`:'<span class="sm">الرئيسية</span>'}<button class="x" onclick="delPhoto(${i})">حذف</button></div>`).join('');
  $('#il').innerHTML=Object.entries(DATA.sections).flatMap(([k,a])=>a.map((x,i)=>`<div class="it"><span>${SECS[k]}: ${x.title}</span><button class="x" onclick="delItem('${k}',${i})">حذف</button></div>`)).join('')}
-let CUR=lists;const route=()=>{if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
+let CUR=lists;const route=()=>{if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
 async function wrap(f,m){try{await f();await save(m);CUR()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});CUR()}}
 addEventListener('hashchange',()=>{if(TOKEN&&DATA)route()});
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
@@ -289,6 +289,65 @@ async function txSave(){try{txRead();say('جاري الحفظ...',0,1);await put
 // one-time setup (run by the site owner's helper): admin.html#setup
 async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><p class="sm">الصقي التوكن (بيبدأ بـ github_pat_) واكتبي كلمة السر الجديدة، وبعدين انسخي الناتج وحطيه في ملف admin.json في المستودع.</p><input id="tk" dir="ltr" placeholder="github_pat_..."><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr" rows="6"></textarea></div>`}
 async function mk(){const t=((document.getElementById('tk')||{}).value||window.name||'').trim();if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
+const GRIDK=['surahs','picks','anasheed','azhar','studio','gallery','occasions'];
+function he(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function hcfg(){const H=DATA.home=DATA.home||{};H.splash=H.splash||{};H.qr=H.qr||{};H.occ=H.occ||{};H.grid=H.grid||{};H.hide=H.hide||{};return H}
+let HQ=[];
+function qrDraw(){const st=DATA.sections.quranradio||[];const hid=st.map((x,i)=>i).filter(i=>HQ.indexOf(i)<0);
+ document.getElementById('qrl').innerHTML=HQ.map(function(i,n){return '<div class="it"><span>'+he(st[i].title)+'</span><button class="x" onclick="qrMv('+n+',-1)">▲</button><button class="x" onclick="qrMv('+n+',1)">▼</button><button class="x" onclick="qrRm('+n+')">إخفاء</button></div>'}).join('')+hid.map(function(i){return '<div class="it"><span style="opacity:.5">'+he(st[i].title)+'</span><button class="x" onclick="qrAdd('+i+')">إظهار</button></div>'}).join('')}
+function qrMv(n,d){const j=n+d;if(j<0||j>=HQ.length)return;const t=HQ[n];HQ[n]=HQ[j];HQ[j]=t;qrDraw()}
+function qrRm(n){HQ.splice(n,1);qrDraw()}
+function qrAdd(i){if(HQ.indexOf(i)<0)HQ.push(i);qrDraw()}
+function gMv(k,d){const box=document.getElementById('go');const el=box.querySelector('.it[data-k="'+k+'"]');if(!el)return;const sib=d<0?el.previousElementSibling:el.nextElementSibling;if(!sib)return;if(d<0)box.insertBefore(el,sib);else box.insertBefore(sib,el)}
+function spPrev(){const img=document.getElementById('spi').value||hcfg().splash.img||(DATA.photos||[])[0]||'';const t=document.getElementById('spt').value,s=document.getElementById('sps').value;
+ document.getElementById('spp').innerHTML='<div style="background:#0a0a0a;padding:18px;border-radius:14px;text-align:center"><div style="width:140px;aspect-ratio:3/4;margin:0 auto;border:4px solid #d9b25f;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;overflow:hidden">'+(img?'<img src="'+he(img)+'" style="width:100%;height:100%;object-fit:cover">':'')+'</div><div style="color:#f3d98e;font-size:20px;margin-top:14px">'+he(t)+'</div><div style="color:#d9b25f;letter-spacing:6px;margin-top:6px">'+he(s)+'</div></div>'}
+async function spUp(){const f=(document.getElementById('spf').files||[])[0];if(!f)return say('اختاري صورة الأول',1);say('جاري رفع الصورة ...',0,1);
+ try{const d=await toB64(f);const n='photos/splash'+Date.now()+'.jpg';await gh(n,{method:'PUT',body:JSON.stringify({message:'splash image',content:d,branch:'main'})});hcfg().splash.img=n;await save('splash image');say('اترفعت ✔');homePanel()}catch(e){say('حصل خطأ: '+e.message,1)}}
+function evAdd(){const t=document.getElementById('evt').value.trim(),d=document.getElementById('evd').value,y=document.getElementById('evy').checked;if(!t||!d)return say('اكتبي العنوان والتاريخ',1);
+ wrap(async()=>{(DATA.events=DATA.events||[]).push({title:t,date:d,yearly:y})},'events')}
+function evDel(i){wrap(async()=>{DATA.events.splice(i,1)},'events')}
+function homeSave(){wrap(async()=>{const H=hcfg(),g=document.getElementById('go');
+ H.splash={img:(document.getElementById('spi').value||H.splash.img||''),text:document.getElementById('spt').value.trim(),sub:document.getElementById('sps').value.trim(),sec:(+document.getElementById('spd').value||1.6),off:document.getElementById('spoff').checked?1:0};
+ H.hide.arch=document.getElementById('hArch').checked?0:1;
+ H.hide.bio=document.getElementById('hBio').checked?0:1;
+ H.hide.qr=document.getElementById('hQr').checked?0:1;
+ H.hide.occ=document.getElementById('hOc').checked?0:1;
+ H.hide.tiktok=document.getElementById('hTk').checked?0:1;
+ DATA.bio=document.getElementById('hbio').value.trim();
+ H.qr={title:document.getElementById('qrt').value.trim(),order:HQ.map(function(i){return (DATA.sections.quranradio||[])[i]}).filter(Boolean).map(function(x){return x.url})};
+ H.occ={cd:document.getElementById('occd').checked?1:0};
+ H.grid={order:[].map.call(g.querySelectorAll('.it'),function(e){return e.dataset.k}),hidden:[].filter.call(g.querySelectorAll('.it'),function(e){return !e.querySelector('input').checked}).map(function(e){return e.dataset.k})};
+ const nt=document.getElementById('hnt').value.trim();H.note=document.getElementById('hntv').checked?nt:'';H.tiktok=document.getElementById('htt').value.trim();
+},'home')}
+function homePanel(){CUR=homePanel;const H=hcfg(),SP=H.splash,QR=H.qr,OC=H.occ,GR=H.grid,HI=H.hide;
+ const ph=DATA.photos||[],st=DATA.sections.quranradio||[],ev=DATA.events||[];
+ let ord=(GR.order&&GR.order.length)?GR.order.slice():GRIDK.slice();GRIDK.forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
+ const hid=GR.hidden||DATA.hidden||[];
+ HQ=(QR.order&&QR.order.length)?QR.order.map(function(u){return st.map(function(x){return x.url}).indexOf(u)}).filter(function(i){return i>=0}):st.map(function(x,i){return i});
+ const sel=ph.map(function(p){return '<option value="'+he(p)+'"'+(SP.img===p?' selected':'')+'>'+he(p.split('/').pop())+'</option>'}).join('');
+ let h='<div class="box"><h3>🌅 شاشة البداية</h3><p class="sm">الصورة والنص اللي بيظهروا أول ما الموقع يفتح.</p>'
+ +'<p class="sm">الصورة</p><select id="spi"><option value="">زي ما هي دلوقتي</option>'+sel+'</select>'
+ +'<input id="spf" type="file" accept="image/*"><button onclick="spUp()">ارفعي صورة جديدة</button>'
+ +'<p class="sm">النص الكبير</p><input id="spt" value="'+he(SP.text||'القارئ محمد أحمد حسن')+'">'
+ +'<p class="sm">السطر الصغير (سيبه فاضي لو مش عايزاه)</p><input id="sps" value="'+he(SP.sub!=null?SP.sub:'❖ ✦ ❖')+'">'
+ +'<p class="sm">مدة الظهور بالثواني</p><input id="spd" type="number" min="0.5" max="10" step="0.5" value="'+(SP.sec||1.6)+'">'
+ +'<label class="sm"><input id="spoff" type="checkbox" '+(SP.off?'checked':'')+'> مقفلة (من غير شاشة بداية)</label>'
+ +'<button onclick="spPrev()">معاينة</button><div id="spp" style="margin-top:10px"></div></div>';
+ h+='<div class="box"><h3>🖼 إطار الصورة والاسم</h3><label class="sm"><input id="hArch" type="checkbox" '+(HI.arch?'':'checked')+'> يظهر</label><p class="sm">الصور والاسم بيتعدلوا من «الصورة والاسم».</p></div>';
+ h+='<div class="box"><h3>📝 مربع التعريف</h3><label class="sm"><input id="hBio" type="checkbox" '+(HI.bio?'':'checked')+'> يظهر</label><textarea id="hbio">'+he(DATA.bio||'')+'</textarea></div>';
+ h+='<div class="box"><h3>📻 بطاقة الإذاعة</h3><label class="sm"><input id="hQr" type="checkbox" '+(HI.qr?'':'checked')+'> تظهر</label>'
+ +'<p class="sm">عنوان البطاقة (سيبه فاضي زي ما هو)</p><input id="qrt" value="'+he(QR.title||'')+'">'
+ +'<p class="sm">المحطات وترتيبها</p><div id="qrl"></div></div>';
+ h+='<div class="box"><h3>❖ بطاقة المناسبات</h3><label class="sm"><input id="hOc" type="checkbox" '+(HI.occ?'':'checked')+'> تظهر</label>'
+ +'<label class="sm"><input id="occd" type="checkbox" '+((OC.cd===0)?'':'checked')+'> العد التنازلي يظهر</label>'
+ +'<p class="sm">المناسبات اللي أضفتيها</p><div id="evl">'+ev.map(function(e,i){return '<div class="it"><span>'+he(e.title)+' · '+he(e.date)+(e.yearly?' · كل سنة':'')+'</span><button class="x" onclick="evDel('+i+')">حذف</button></div>'}).join('')+'</div>'
+ +'<p class="sm">إضافة مناسبة</p><input id="evt" placeholder="الاسم"><input id="evd" type="date"><label class="sm"><input id="evy" type="checkbox"> تتكرر كل سنة</label><button onclick="evAdd()">إضافة</button></div>';
+ h+='<div class="box"><h3>🔲 أزرار الأقسام</h3><p class="sm">العلم الأخضر = تظهر. رتّبي بالأسهم.</p><div id="go">'+ord.map(function(k){return '<div class="it" data-k="'+k+'"><span>'+he(SECS[k]||k)+'</span><input type="checkbox" '+(hid.indexOf(k)<0?'checked':'')+'><button class="x" onclick="gMv(\''+k+'\',-1)">▲</button><button class="x" onclick="gMv(\''+k+'\',1)">▼</button></div>'}).join('')+'</div></div>';
+ h+='<div class="box"><h3>✎ سطر الملاحظة</h3><label class="sm"><input id="hntv" type="checkbox" '+(H.note?'checked':'')+'> يظهر</label><input id="hnt" value="'+he(H.note||DATA.note||'')+'"></div>';
+ h+='<div class="box"><h3>♪ رابط تيك توك</h3><label class="sm"><input id="hTk" type="checkbox" '+(HI.tiktok?'':'checked')+'> يظهر</label><input id="htt" dir="ltr" value="'+he(H.tiktok||'https://www.tiktok.com/@mohamed51127')+'"></div>';
+ h+='<div class="box"><button onclick="homeSave()">💾 حفظ كل حاجة</button><p class="sm">التغييرات تظهر على الموقع خلال دقيقة.</p></div>';
+ $('#c').innerHTML=h;qrDraw()}
+
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
 if(location.hash=='#setup')setup();else if(TOKEN){load().then(()=>{ownerSet(true);route()}).catch(()=>{sessionStorage.clear();try{localStorage.removeItem('t')}catch(e){}login()})}else login();
 </script></body></html>
