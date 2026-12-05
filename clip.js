@@ -63,7 +63,7 @@ function clipResolve(el){try{
  var card=el.closest?el.closest('.vcard'):null;
  if(card){var k=card.getAttribute('data-k'),i=+card.getAttribute('data-i');var x=(window.D&&D.sections[k]||[])[i];return x||null}
  if(el.closest&&el.closest('#pl2')){return (typeof GX!=='undefined')?GX:null}
- if(el.tagName==='AUDIO'){retuon (typeof GX!=='undefined')?GX:null}
+ if(el.tagName==='AUDIO'){return (typeof GX!=='undefined')?GX:null}
 }catch(e){}return null}
 function clipWatch(){if(!window.MutationObserver)return;
  try{new MutationObserver(function(muts){muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes||[],function(n){
