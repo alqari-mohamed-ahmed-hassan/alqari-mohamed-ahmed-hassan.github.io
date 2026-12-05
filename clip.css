@@ -1,0 +1,9 @@
+.clw{margin:10px 0;padding:10px;border:1px solid var(--gold,#d9b25f);border-radius:12px;background:rgba(0,0,0,.35)}
+.clw video{width:100%;max-height:240px;border-radius:8px;background:#000;display:block}
+.clfr{display:flex;gap:6px;overflow:auto;margin:8px 0}
+.clfr canvas,.clfr img{width:64px;height:auto;border-radius:6px;border:2px solid transparent;cursor:pointer;flex:0 0 auto}
+.clfr .sel{border-color:var(--gold,#d9b25f)}
+.clrow{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;margin:6px 0}
+.clrow input[type=range]{flex:1}
+.clh{color:var(--gold,#d9b25f);font-size:13px;margin:6px 0}
+.clb{background:none;border:1px solid var(--gold,#d9b25f);color:var(--gold,#d9b25f);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
