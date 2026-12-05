@@ -284,7 +284,7 @@ function geo(){try{if(!D.geo||localStorage.seeng||OWN()||!/github\.io$/.test(loc
 function dayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function showOcc(){try{if(document.getElementById('sp')||document.getElementById('oc')||localStorage.occd==dayStr())return;const t0=new Date(new Date().toDateString());const L=occAll().map(e=>({e,nd:e.nd})).map(x=>({...x,df:Math.round((new Date(x.nd+'T00:00:00')-t0)/864e5)})).filter(x=>x.df>=0&&x.df<=2).sort((a,b)=>a.df-b.df);if(!L.length)return;localStorage.occd=dayStr();const W=['اليوم','غدًا','بعد غد'];const h=L.map(x=>{const n=x.e.n||0;return `<p class="ot"><b>${W[x.df]}</b><br>${esc(x.e.title)}${n>0?`<br><span class="os">الذكرى ${n.toLocaleString('ar-EG')}</span>`:''}</p>`}).join('');const o=document.createElement('div');o.id='oc';o.className='ov';o.onclick=()=>o.remove();o.innerHTML=`<div class="ocd"><div class="orn">❖ ✦ ❖</div>${h}<div class="orn">❖ ✦ ❖</div></div>`;document.body.appendChild(o)}catch(e){}}
 (function(){const s=document.getElementById('sp');if(!s)return;if(sessionStorage.sp){s.remove();return}sessionStorage.sp=1;let c=null;try{c=JSON.parse(localStorage.spl||'null')}catch(_){}const d=(c&&+c.sec>0)?+c.sec*1000:1600;setTimeout(()=>{s.style.opacity=0;setTimeout(()=>{s.remove();showOcc()},500)},d)})();
-const VER=121;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
+const VER=122;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
 const GAPI=`https://api.github.com/repos/${location.hostname.split('.')[0]}/${location.hostname}/contents/`;
 const RT=p=>{const m=/^(media[12])\/(.*)$/s.exec(p);return m?GAPI.replace(/repos\/([^/]+)\/[^/]+\/contents\//,(a,o)=>'repos/'+o+'/'+m[1]+'/contents/')+m[2]:GAPI+p};const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)},unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
@@ -446,8 +446,8 @@ async function stFill(){var e=document.getElementById('stl');if(!e)return;var o=
  h+=stRow('الصوت',mbs(m.au)+' ميجا','#e0b45f');
  h+=stRow('الفيديو',mbs(m.vi)+' ميجا','#3fbfa0');
  h+=stRow('الصور وباقي الموقع',mbs((m.im||0)+(m.pa||0))+' ميجا','#8a6fd0');
- h+=stRow('إجمالي اللي على GitHub',mbs(m.tot)+' ميجا','#c9a24a');
- h+=stRow('الفاضي في مخزن الموقع (١٠٠٠ ميجا)',mbs(1048576000-m.tot)+' ميجا','#5a5a5a');
+ h+=stRow('حجم الموقع المنشور (ملفات الموقع)',mbs(m.tot)+' ميجا','#c9a24a');
+ h+=stRow('الفاضي من حد الـ١٠٠٠ ميجا للموقع المنشور',mbs(1048576000-m.tot)+' ميجا','#5a5a5a');
  h+=stRow('المستخدم على الجهاز',mbs(used)+' ميجا','#5a5a5a');
  h+=stRow('المتاح للمتصفح على الجهاز',mbs(q)+' ميجا','#5a5a5a');
  var dl=[];try{dl=(await dbq('f','readonly',function(s){return s.getAll()}))||[]}catch(x){}
@@ -462,27 +462,27 @@ async function stFill(){var e=document.getElementById('stl');if(!e)return;var o=
  var cb=document.getElementById('stclr');if(cb)cb.onclick=stRmAll}
 views.storage=()=>{setTimeout(stFill,0);return head('المساحة',1)+'<div class="list" id="stl"><p class="note">جاري الحساب ...</p></div>'};
 function dgRow(ok,txt,extra){return '<div class="it"><span>'+(ok===0?'⚠️':(ok===2?'ℹ️':'✅'))+' '+txt+'</span>'+(extra?'<b style="font-size:12px;max-width:58%;text-align:left">'+extra+'</b>':'')+'</div>'}
-async function dgMedia(){var urls={};try{(D.photos||[]).forEach(function(p){if(p&&p.url)urls[p.url]=1});Object.keys(D.sections||{}).forEach(function(k){(D.sections[k]||[]).forEach(function(x){if(x&&x.url)urls[x.url]=1})});(D.streams||[]).forEach(function(x){if(x&&x.url)urls[x.url]=1})}catch(e){}
- var all=Object.keys(urls),list=all.slice(0,60),bad=[],unk=[];
- async function prb(u){try{var r=await fetch(u,{method:'GET',headers:{Range:'bytes=0-1'},cache:'no-store'});if(r.ok||r.status===206)return 'ok';if(r.status===404||r.status===410)return 'bad';return 'unk'}catch(e){return 'unk'}}
+async function dgMedia(){var M={};function addM(u,p,t){if(!u||M[u])return;M[u]={p:p||0,t:t||''}}try{(D.photos||[]).forEach(function(p){addM(typeof p=='string'?p:(p&&p.url),0,'')});Object.keys(D.sections||{}).forEach(function(k){(D.sections[k]||[]).forEach(function(x){if(x&&x.url)addM(x.url,x.parts||0,x.title||'')})});(D.streams||[]).forEach(function(x){if(x&&x.url)addM(x.url,0,x.title||'')})}catch(e){}
+ var all=Object.keys(M),list=all,bad=[],unk=[];
+ async function prb(u){var tg=(M[u]&&M[u].p>1)?(u+'.p0'):u;try{var r=await fetch(tg,{method:'GET',headers:{Range:'bytes=0-1'},cache:'no-store'});if(r.ok||r.status===206)return 'ok';if(r.status===404||r.status===410)return 'bad';return 'unk'}catch(e){return 'unk'}}
  for(var i=0;i<list.length;i+=5){var ch=list.slice(i,i+5);
   var res=await Promise.all(ch.map(async function(u){return {u:u,s:await prb(u)}}));
   res.forEach(function(r){if(r.s==='bad')bad.push(r.u);else if(r.s==='unk')unk.push(r.u)})}
- return {checked:list.length,total:all.length,bad:bad,unk:unk}}
+ return {checked:list.length,total:all.length,bad:bad.map(function(u){return {u:u,t:(M[u]&&M[u].t)||''}}),unk:unk}}
 async function dgRun(){var out=[],fixed=[];
  var dj=null,dok=false;
  try{var r=await fetch('data.json?c='+Date.now(),{cache:'no-store'});dok=r.ok;if(dok){dj=await r.json()}}catch(e){}
  var shape=!!(dj&&typeof dj==='object'&&Array.isArray(dj.photos)&&dj.sections&&typeof dj.sections==='object');
  out.push({ok:dok&&shape,t:'ملف البيانات',d:dok?(shape?'سليم':'شكله مش مظبوط'):'مش راضي يتحمّل'});
  var mm=null;try{mm=await dgMedia()}catch(e){}
- if(mm)out.push({ok:mm.bad.length?0:(mm.unk.length?2:1),t:'الصور والصوت والفيديو',d:mm.bad.length?('فيه '+mm.bad.length+' ملف مش موجود من '+mm.checked):(mm.unk.length?('اتأكدنا من '+(mm.checked-mm.unk.length)+'، و'+mm.unk.length+' ملف السيرفر مش راضي يرد عليه'):('كل اللي اتفحص موجود ('+mm.checked+' من '+mm.total+')'))});
+ if(mm)out.push({ok:mm.bad.length?0:(mm.unk.length?2:1),t:'الصور والصوت والفيديو',d:mm.bad.length?('فيه '+mm.bad.length+' عنصر مش موجود من '+mm.checked+(mm.bad[0]&&mm.bad[0].t?(' — '+mm.bad.slice(0,3).map(function(z){return z.t}).join('، ')):'')):(mm.unk.length?('اتأكدنا من '+(mm.checked-mm.unk.length)+'، و'+mm.unk.length+' ملف السيرفر مش راضي يرد عليه'):('كل اللي اتفحص موجود ('+mm.checked+' من '+mm.total+')'))});
  var sw=null,ctl=false,cn=0;
  try{sw=await navigator.serviceWorker.getRegistration();ctl=!!navigator.serviceWorker.controller;cn=(await caches.keys()).length}catch(e){}
  if(!sw){try{sw=await navigator.serviceWorker.register('sw.js');fixed.push('شغّلت الحفظ أوفلاين')}catch(e){}}
  out.push({ok:!!sw&&ctl,t:'الحفظ أوفلاين',d:sw?(ctl?'شغال':'اتسجل ومحتاج تحديث للصفحة'):'مش شغال'});
  out.push({ok:cn>0,t:'ذاكرة الموقع على الجهاز',d:cn?('فيه '+cn+' نسخة محفوظة'):'فاضية'});
  var szm=null;try{var rr=await fetch('https://api.github.com/repos/alqari-mohamed-ahmed-hassan/alqari-mohamed-ahmed-hassan.github.io',{cache:'no-store'});if(rr.ok){var jj=await rr.json();if(jj&&jj.size)szm=jj.size*1024}}catch(e){}
- if(szm){out.push({ok:szm<1000*1048576?1:0,t:'مساحة المخزن على GitHub',d:'المستودع كله '+mbs(szm)+' ميجا من حد جيجا'})}
+ if(szm){out.push({ok:szm<1000*1048576?1:0,t:'مساحة المخزن على GitHub',d:'المستودع بحوالي تاريخه '+mbs(szm)+' ميجا — حد الجيجا بيتحسب على الموقع المنشور (حوالي ٧٥٦ ميجا) مش على المستودع'})}
  else out.push({ok:2,t:'مساحة المخزن على GitHub',d:'مش عرفت أقراها دلوقتي'});
  if(TK){var tok=false;try{var tr=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+TK,cache:'no-store'}});tok=tr.ok}catch(e){}
   out.push({ok:tok,t:'التوكن',d:tok?'شغال':'مش شغال — امسحيه والصقي واحد جديد'})}
