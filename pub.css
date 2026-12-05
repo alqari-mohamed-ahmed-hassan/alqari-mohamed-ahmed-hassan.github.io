@@ -12,7 +12,8 @@
 .qprbar i{display:block;height:100%;width:2%;background:var(--gold,#d9b25f);transition:width .35s ease}
 .qprbar.err i{background:#b3261e}
 .qprpct{text-align:center;font-size:14px;color:var(--gold2,#f3d98e);margin:0 0 4px}
-.qprnote{display:none;margin:8px 0 0;padding:10px;border-radius:10px;background:#b3261e;color:#fff;font-size:14px;line-height:1.6}
+.qprnote{display:none;margin:8px 0;padding:10px;border-radius:10px;background:rgba(217,178,95,.14);border:1px solid var(--gold,#d9b25f);color:var(--gold2,#f3d98e);font-size:14px;line-height:1.6}
+.qprnote.qprerr{background:#b3261e;border-color:#b3261e;color:#fff}
 #qprcover .clw{margin:8px 0;border-color:var(--gold,#d9b25f)}
 .qprd{border:1.5px solid var(--gold,#d9b25f);border-radius:12px;padding:10px;margin:8px 0;background:var(--card2,#1a1a1a)}
 .qprdt{font-size:16px;color:var(--text,#eee);margin:0 0 4px;font-weight:700}
