@@ -120,7 +120,7 @@ const GEAR=h=>`<a class="ib" href="${h}" aria-label="الإعدادات" style="
 function head(t,back,key){const th=`<button class="ib" onclick="tt()" aria-label="الألوان">🎨</button>`;
  const right=`<div style="display:flex;gap:6px">${back?'<button class="ib" onclick="location.hash=\'\'">➜</button>':(OWN()?GEAR('admin.html'):'')}</div>`;
  const left=(back&&key&&OWN())?`<div style="display:flex;gap:6px">${PLUS(key)}${GEAR('admin.html#s='+key)}${th}</div>`:th;
- return `<div class="top">${right}${SB()}<h2${back?'':' onclick="secret()"'}>${t}</h2>${left}</div>`}
+ return `<div class="top">${right}${typeof SB==='function'?SB():''}<h2${back?'':' onclick="secret()"'}>${t}</h2>${left}</div>`}
 let taps=0,tpt;function goPanel(){location.href='admin.html'}
 function secret(){taps++;clearTimeout(tpt);tpt=setTimeout(()=>taps=0,2500);if(taps>=5)location.href='admin.html'}
 const NS='qari-mah-8x2k7q9f',AB='https://abacus.jasoncameron.dev/hit/';
