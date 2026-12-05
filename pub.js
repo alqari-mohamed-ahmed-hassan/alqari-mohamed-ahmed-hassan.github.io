@@ -23,12 +23,13 @@ function pbProg(t){
   else if(/الصورة المصغرة/.test(t))p=92;
   else if(/التحقق من الجلسة/.test(t))p=4;
   else{var m=/تم (\d+)%/.exec(t);if(m)p=Math.max(5,Math.min(90,5+(+m[1])*0.85))}
-  if(p!==null){
+  if(p!==null&&pbProg._p!==p){
+    pbProg._p=p;
     bar.classList.remove('err');
     bar.firstChild.style.width=p+'%';
     pct.textContent=p+'%';
   }
-  if(/فشلت/.test(t)){bar.classList.add('err');pct.textContent='وقف';pbNote(t)}
+  if(/فشلت/.test(t)&&pbProg._e!==t){pbProg._e=t;bar.classList.add('err');pct.textContent='وقف';pbNote(t)}
 }
 function pbHook(){
   var mb=document.querySelector('#ad .mb');
@@ -144,16 +145,22 @@ function pbHook(){
     var bar=document.getElementById('qprbar');
     bar.style.display='block';bar.firstChild.style.width='2%';
     document.getElementById('qprpct').textContent='0%';
+    pbProg._p=0;pbProg._e=null;
     pbNote('');
     qprSaveDraft(sel.value||cur);
     try{adGo(sel.value||cur)}catch(e){pbNote('حصل خطأ: '+e)}
   };
 
+  var busy=false;
   var ob=new MutationObserver(function(){
-    var cl=mb.querySelector('.clw'),host=document.getElementById('qprcover');
-    if(cl&&host&&cl.parentNode!==host)host.appendChild(cl);
-    var at=document.getElementById('adm');
-    if(at){pbProg(at.textContent||'');qprAfter(at.textContent||'')}
+    if(busy)return;
+    busy=true;
+    try{
+      var cl=mb.querySelector('.clw'),host=document.getElementById('qprcover');
+      if(cl&&host&&cl.parentNode!==host)host.appendChild(cl);
+      var at=document.getElementById('adm');
+      if(at){pbProg(at.textContent||'');qprAfter(at.textContent||'')}
+    }finally{busy=false}
   });
   ob.observe(mb,{childList:true,subtree:true,characterData:true});
 }
@@ -200,7 +207,7 @@ function qprSettings(){
     if(!l)return;
     var n=qprDR().length,d=document.getElementById('qprdrafts');
     var hint=n?('عندك '+n+' مسودة ناقصة، تكمّليها أو تمسحيها'):'مفيش مسودات دلوقتي';
-    if(d){var s=d.querySelector('.hint');if(s)s.textContent=hint;return}
+    if(d){var s=d.querySelector('.hint');if(s&&s.textContent!==hint)s.textContent=hint;return}
     d=document.createElement('div');
     d.className='row';d.id='qprdrafts';
     d.innerHTML='<div class="n">📤</div>المسودات<span class="hint">'+hint+'</span>';
@@ -243,7 +250,11 @@ function qprGo(id){
   try{adX()}catch(e){}
   setTimeout(function(){try{addUI(d.sec)}catch(e){}},150);
 }
-function pbTick(){pbHook();qprSettings()}
+function pbTick(){
+  if(pbTick._b)return;
+  pbTick._b=1;
+  try{pbHook();qprSettings()}finally{pbTick._b=0}
+}
 function pbInit(){
   if(!window.MutationObserver)return;
   try{new MutationObserver(pbTick).observe(document.body,{childList:true,subtree:true})}catch(e){}
