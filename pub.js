@@ -91,10 +91,31 @@ function pbHook(){
   function hasFile(){return !!(a4.files||[])[0]}
   function linkOK(){return /^https?:\/\//.test((a2.value||'').trim())}
 
+  var resume=null;
+  if(QPR_PEND&&QPR_PEND.sec===cur){
+    resume=QPR_PEND;QPR_PEND=null;
+    if(resume.title)a1.value=resume.title;
+    if(resume.s!=null&&resume.e!=null)window.SQSE={s:resume.s,e:resume.e};
+    if(resume.th){try{fetch(resume.th).then(function(r){return r.blob()}).then(function(b){window.SQCOVER=b}).catch(function(){})}catch(e){}}
+    pbNote('كمّلي المسودة: اختاري نفس الملف '+(resume.name||'')+(resume.size?(' ('+qprFmt(resume.size)+')'):'')+' والرفع هيكمل من آخر جزء وقف عنده');
+  }
+
   document.getElementById('qprpick').onclick=function(){pbNote('');a4.click()};
   a4.addEventListener('change',function(){
     if(!hasFile())return;
     pbNote('');
+    if(resume&&resume.s!=null&&resume.e!=null){
+      var rr=resume,t0=setInterval(function(){
+        var host=document.getElementById('qprcover');
+        var rs=host?host.querySelectorAll('input[type=range]'):[];
+        if(rs.length===2&&+rs[0].max>0){
+          rs[0].value=rr.s;rs[0].dispatchEvent(new Event('input'));
+          rs[1].value=rr.e;rs[1].dispatchEvent(new Event('input'));
+          clearInterval(t0);
+        }
+      },300);
+      setTimeout(function(){clearInterval(t0)},6000);
+    }
     pbStep(fileVid()?2:3);
   });
   a2.addEventListener('input',function(){if(linkOK())pbNote('')});
@@ -124,6 +145,7 @@ function pbHook(){
     bar.style.display='block';bar.firstChild.style.width='2%';
     document.getElementById('qprpct').textContent='0%';
     pbNote('');
+    qprSaveDraft(sel.value||cur);
     try{adGo(sel.value||cur)}catch(e){pbNote('حصل خطأ: '+e)}
   };
 
@@ -131,15 +153,102 @@ function pbHook(){
     var cl=mb.querySelector('.clw'),host=document.getElementById('qprcover');
     if(cl&&host&&cl.parentNode!==host)host.appendChild(cl);
     var at=document.getElementById('adm');
-    if(at)pbProg(at.textContent||'');
+    if(at){pbProg(at.textContent||'');qprAfter(at.textContent||'')}
   });
   ob.observe(mb,{childList:true,subtree:true,characterData:true});
 }
+/* ---------- المسودات ---------- */
+var QPR_PEND=null,QPR_CUR=null;
+function qprDR(){try{var a=JSON.parse(localStorage.getItem('qdrafts')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function qprDS(a){try{localStorage.setItem('qdrafts',JSON.stringify(a.slice(0,20)))}catch(e){}}
+function qprBlobURL(b){return new Promise(function(res){try{var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=function(){res(null)};r.readAsDataURL(b)}catch(e){res(null)}})}
+function qprFmt(b){b=b||0;return b>1048576?(b/1048576).toFixed(1)+' ميجا':Math.round(b/1024)+' ك.ب'}
+function qprSecName(k){try{var x=S.filter(function(y){return y[0]===k})[0];return x?(x[2]+' '+x[1]):k}catch(e){return k}}
+function qprSaveDraft(sec){
+  try{
+    var a1=document.getElementById('a1'),a4=document.getElementById('a4'),a2=document.getElementById('a2');
+    var f=((a4&&a4.files)||[])[0];
+    var rec={id:'d'+Date.now(),ts:Date.now(),sec:sec,title:(a1&&a1.value||'').trim(),
+      name:f?f.name:((a2&&a2.value||'').trim()?'رابط':''),size:f?f.size:0,lm:f?f.lastModified:0,
+      link:(a2&&a2.value||'').trim(),s:null,e:null,th:null};
+    if(window.SQSE){rec.s=window.SQSE.s;rec.e=window.SQSE.e}
+    QPR_CUR=rec.id;
+    var arr=qprDR().filter(function(x){return !(x.name===rec.name&&x.size===rec.size&&x.lm===rec.lm&&x.sec===rec.sec)});
+    arr.unshift(rec);qprDS(arr);
+    if(window.SQCOVER&&window.SQCOVER.size){
+      qprBlobURL(window.SQCOVER).then(function(u){
+        if(!u)return;
+        var b=qprDR();
+        for(var i=0;i<b.length;i++){if(b[i].id===rec.id){b[i].th=u;break}}
+        qprDS(b);
+      });
+    }
+  }catch(e){}
+}
+function qprAfter(t){
+  try{
+    if(/تمت الإضافة بنجاح/.test(t)&&QPR_CUR){
+      qprDS(qprDR().filter(function(x){return x.id!==QPR_CUR}));
+      QPR_CUR=null;
+      qprSettings();
+    }
+  }catch(e){}
+}
+function qprSettings(){
+  try{
+    var l=document.querySelector('#app .list');
+    if(!l)return;
+    var n=qprDR().length,d=document.getElementById('qprdrafts');
+    var hint=n?('عندك '+n+' مسودة ناقصة، تكمّليها أو تمسحيها'):'مفيش مسودات دلوقتي';
+    if(d){var s=d.querySelector('.hint');if(s)s.textContent=hint;return}
+    d=document.createElement('div');
+    d.className='row';d.id='qprdrafts';
+    d.innerHTML='<div class="n">📤</div>المسودات<span class="hint">'+hint+'</span>';
+    d.onclick=qprDrafts;
+    l.insertBefore(d,l.firstChild);
+  }catch(e){}
+}
+function qprDrafts(){
+  var a=qprDR(),h='<h3>المسودات</h3>';
+  if(!a.length)h+='<p class="hint">مفيش مسودات. أي رفع تبدأيه وتقفليه هيظهر هنا.</p>';
+  else{
+    h+='<p class="hint">لو بدأتي رفع وسيبتي الصفحة، كمّلي من هنا. الملف نفسه لازم تختاريه تاني، والرفع بيكمل من آخر جزء وقف عنده.</p>';
+    for(var i=0;i<a.length;i++){
+      var d=a[i];
+      h+='<div class="qprd"><div class="qprdt">'+((d.title||'بدون عنوان'))+'</div><div class="qprdm">'+qprSecName(d.sec)+' • '+(d.name||'')+' • '+qprFmt(d.size)+(d.s!=null?(' • مقصوص '+d.s+'–'+d.e+' ث'):'')+'</div><div class="qprdb"><button class="qprnext" onclick="qprGo(\''+d.id+'\')">كمّل</button><button class="qprnext qprdel" onclick="qprDel(\''+d.id+'\')">امسح</button></div></div>';
+    }
+  }
+  h+='<button class="bw" onclick="adX()">إغلاق</button>';
+  adM(h);
+}
+function qprDel(id){
+  var a=qprDR(),d=null;
+  a=a.filter(function(x){if(x.id===id){d=x;return false}return true});
+  qprDS(a);
+  try{
+    if(d&&d.name&&d.size){
+      var Q=JSON.parse(localStorage.upq||'{}'),k=d.name+'|'+d.size+'|'+d.lm;
+      if(Q[k]){delete Q[k];localStorage.upq=JSON.stringify(Q)}
+    }
+  }catch(e){}
+  try{var row=document.getElementById('qprdrafts');if(row&&row.parentNode)row.parentNode.removeChild(row)}catch(e){}
+  qprSettings();
+  qprDrafts();
+}
+function qprGo(id){
+  var a=qprDR(),d=null;
+  for(var i=0;i<a.length;i++)if(a[i].id===id)d=a[i];
+  if(!d)return;
+  QPR_PEND=d;
+  try{adX()}catch(e){}
+  setTimeout(function(){try{addUI(d.sec)}catch(e){}},150);
+}
+function pbTick(){pbHook();qprSettings()}
 function pbInit(){
   if(!window.MutationObserver)return;
-  try{new MutationObserver(pbHook).observe(document.body,{childList:true,subtree:true})}catch(e){}
-  pbHook();
-  setTimeout(pbHook,500);
-  setTimeout(pbHook,1500);
+  try{new MutationObserver(pbTick).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  pbTick();
+  setTimeout(pbTick,500);
+  setTimeout(pbTick,1500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pbInit);else pbInit();
