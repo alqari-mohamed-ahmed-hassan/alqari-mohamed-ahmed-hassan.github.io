@@ -13,4 +13,4 @@
 .qprbar.err i{background:#b3261e}
 .qprpct{text-align:center;font-size:14px;color:var(--gold2,#f3d98e);margin:0 0 4px}
 .qprnote{display:none;margin:8px 0 0;padding:10px;border-radius:10px;background:#b3261e;color:#fff;font-size:14px;line-height:1.6}
-#pubcover .clw{margin:8px 0;border-color:var(--gold,#d9b25f)}
+#qprcover .clw{margin:8px 0;border-color:var(--gold,#d9b25f)}
