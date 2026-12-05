@@ -54,6 +54,7 @@ function pbHook(){
   w.className='qpr';w.id='qprw';
   w.innerHTML=
    '<div class="qprdots"><i></i><i></i><i></i><i></i></div>'+
+   '<div class="qprnote" id="qprnote"></div>'+
    '<div class="qprstep" data-p="1">'+
      '<button class="qprbig" id="qprpick">🎬 اختاري الفيديو أو الصوت</button>'+
      '<p class="qprh">من ملف على الجهاز، أو الصقي رابط تحت</p>'+
@@ -76,7 +77,6 @@ function pbHook(){
      '<button class="qprnext" id="qprgo">انشر الآن</button>'+
      '<div class="qprbar" id="qprbar"><i></i></div>'+
      '<div class="qprpct" id="qprpct"></div>'+
-     '<div class="qprnote" id="qprnote"></div>'+
    '</div>';
   var adm=document.getElementById('adm');
   if(adm)mb.insertBefore(w,adm);else mb.appendChild(w);
@@ -94,7 +94,7 @@ function pbHook(){
 
   var resume=null;
   if(QPR_PEND&&QPR_PEND.sec===cur){
-    resume=QPR_PEND;QPR_PEND=null;
+    resume=QPR_PEND;QPR_PEND=null;QPR_RESUME_ID=resume.id;
     if(resume.title)a1.value=resume.title;
     if(resume.s!=null&&resume.e!=null)window.SQSE={s:resume.s,e:resume.e};
     if(resume.th){try{fetch(resume.th).then(function(r){return r.blob()}).then(function(b){window.SQCOVER=b}).catch(function(){})}catch(e){}}
@@ -165,7 +165,7 @@ function pbHook(){
   ob.observe(mb,{childList:true,subtree:true,characterData:true});
 }
 /* ---------- المسودات ---------- */
-var QPR_PEND=null,QPR_CUR=null;
+var QPR_PEND=null,QPR_CUR=null,QPR_RESUME_ID=null;
 function qprDR(){try{var a=JSON.parse(localStorage.getItem('qdrafts')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function qprDS(a){try{localStorage.setItem('qdrafts',JSON.stringify(a.slice(0,20)))}catch(e){}}
 function qprBlobURL(b){return new Promise(function(res){try{var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=function(){res(null)};r.readAsDataURL(b)}catch(e){res(null)}})}
@@ -180,8 +180,9 @@ function qprSaveDraft(sec){
       link:(a2&&a2.value||'').trim(),s:null,e:null,th:null};
     if(window.SQSE){rec.s=window.SQSE.s;rec.e=window.SQSE.e}
     QPR_CUR=rec.id;
-    var arr=qprDR().filter(function(x){return !(x.name===rec.name&&x.size===rec.size&&x.lm===rec.lm&&x.sec===rec.sec)});
+    var arr=qprDR().filter(function(x){return !(x.id===QPR_RESUME_ID)&&!(x.name===rec.name&&x.size===rec.size&&x.lm===rec.lm&&x.sec===rec.sec)});
     arr.unshift(rec);qprDS(arr);
+    QPR_RESUME_ID=null;
     if(window.SQCOVER&&window.SQCOVER.size){
       qprBlobURL(window.SQCOVER).then(function(u){
         if(!u)return;
@@ -225,9 +226,7 @@ function qprDrafts(){
       h+='<div class="qprd"><div class="qprdt">'+((d.title||'بدون عنوان'))+'</div><div class="qprdm">'+qprSecName(d.sec)+' • '+(d.name||'')+' • '+qprFmt(d.size)+(d.s!=null?(' • مقصوص '+d.s+'–'+d.e+' ث'):'')+'</div><div class="qprdb"><button class="qprnext" onclick="qprGo(\''+d.id+'\')">كمّل</button><button class="qprnext qprdel" onclick="qprDel(\''+d.id+'\')">امسح</button></div></div>';
     }
   }
-  h+='<button class="bw" onclick="adX()">إغلاق</button>';
-  adM(h);
-}
+  adM(h);}
 function qprDel(id){
   var a=qprDR(),d=null;
   a=a.filter(function(x){if(x.id===id){d=x;return false}return true});
