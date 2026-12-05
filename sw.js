@@ -1,4 +1,4 @@
-const C='qari-v16';
+const C='qari-v17';
 const SZ=new Map();async function hl(f,i){try{const r=await fetch(f+'.p'+i,{cache:'no-store'});if(!r.ok)return 0;return (await r.arrayBuffer()).byteLength}catch(e){return 0}}async function rsz(f,n){const a=[];for(let s=0;s<n;s+=8){const ch=await Promise.all(Array.from({length:Math.min(8,n-s)},function(_,j){return hl(f,s+j)}));a.push.apply(a,ch)}if(!a.every(function(x){return x>0}))throw 0;return a}
 async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
  if(a){const h0=await hl(f,0);if(!h0||h0!=a[0])a=null}if(!a)a=await rsz(f,n);
@@ -19,5 +19,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(u.origin==location.origin&&u.pathname=='/__stitch'){e.respondWith(stitch(r,u).catch(()=>new Response('',{status:502})));return}
  if(u.origin==location.origin&&/^\/media[12]\//.test(u.pathname)){const t='https://raw.githubusercontent.com/alqari-mohamed-ahmed-hassan/'+u.pathname.slice(1)+u.search;const hr={};if(r.headers.has('range'))hr['Range']=r.headers.get('range');e.respondWith(fetch(t,{headers:hr}).catch(()=>new Response('',{status:502})));return}
+ if(u.origin==location.origin&&/\/data\.json$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).then(x=>{if(x.ok){const c=x.clone();caches.open('qari-data').then(y=>y.put('/__data',c))}return x}).catch(()=>caches.open('qari-data').then(y=>y.match('/__data')).then(m=>m||new Response('{}',{status:200,headers:{'Content-Type':'application/json'}}))));return}
  if(r.method!='GET'||u.origin!=location.origin||r.headers.has('range')||u.pathname.includes('/media/'))return;
  e.respondWith(fetch(r,{cache:'no-store'}).then(x=>{if(x.ok&&!/admin/.test(u.pathname)&&!/data\.json/.test(u.pathname)){const c=x.clone();caches.open(C).then(y=>y.put(r,c))}return x}).catch(()=>caches.match(r)))});
