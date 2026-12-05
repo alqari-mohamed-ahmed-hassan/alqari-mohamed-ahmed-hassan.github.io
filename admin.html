@@ -67,7 +67,7 @@ const GOV=[['cairo','القاهرة','cairo'],['giza','الجيزة','giza|jiza'
 async function loadGov(){const el=$('#gvt');el.innerHTML='<p class="sm">جاري التحميل (حوالي 15 ثانية)...</p>';const ks=[...GOV.map(g=>[g[0],g[1]]),['other','مصر (محافظة غير معروفة)'],['abroad','خارج مصر']],vals=[];for(let i=0;i<ks.length;i+=5){vals.push(...await Promise.all(ks.slice(i,i+5).map(k=>gv('g-'+k[0]))));await new Promise(r=>setTimeout(r,2500))}
  const rows=ks.map((k,i)=>[k[1],vals[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((s,r)=>s+r[1],0);
  el.innerHTML=rows.length?`<h4>المستخدمين حسب المحافظة (الإجمالي ${tot})</h4>${rows.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}<p class="sm">المحافظة تقريبية من عنوان الإنترنت، ومحسوبة مرة واحدة لكل جهاز، وبتبدأ من النهارده (الزوار القدام مش داخلين). بنحفظ عدد بس، من غير أي بيانات عن الشخص. لو ظهرت أرقام ناقصة استني دقيقة واضغطي تاني.</p>`:'<p class="sm">لسه مفيش بيانات محافظات. هتظهر مع أول زوار جداد.</p>'}
-let TOKEN=sessionStorage.t||'',DATA=null,SHA=null;
+let TOKEN=sessionStorage.t||'';try{localStorage.removeItem('t')}catch(e){},DATA=null,SHA=null;
 let sayT;function say(t,e,p){const m=$('#m');m.textContent=t;m.className='msg'+(e?' e':'');m.style.display='block';clearTimeout(sayT);if(!e&&!p)sayT=setTimeout(()=>m.style.display='none',4000)}
 const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
