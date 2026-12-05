@@ -1,4 +1,4 @@
-.sqb{background:none;border:0;color:var(--gold,#d9b25f);font-size:19px;line-height:1;padding:6px 8px;cursor:pointer}
+.sqb{background:none;border:0;color:var(--gold,#d9b25f);padding:6px 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .sqw{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:9999;padding:16px}
 .sqw.on{display:block}
 .sqin{max-width:520px;margin:40px auto 0;background:var(--card,#111);border:1px solid var(--gold,#d9b25f);border-radius:14px;padding:12px}
