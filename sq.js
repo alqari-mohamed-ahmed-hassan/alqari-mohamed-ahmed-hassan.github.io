@@ -1,4 +1,4 @@
-function SB(){return '<button class="sqb" onclick="sqOpen()" aria-label="بحث">🔍</button>'}
+function SB(){return '<button class="sqb" onclick="sqOpen()" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></button>'}
 function sqBuild(){if(document.getElementById('sq'))return;
  var w=document.createElement('div');w.id='sq';w.className='sqw';w.setAttribute('aria-hidden','true');
  w.innerHTML='<div class="sqin"><button class="sqx" onclick="sqClose()" aria-label="اغلاق">✕</button><input id="sqi" class="sqi" type="search" placeholder="ابحث في العناوين" oninput="sqRun()"><div id="sqr" class="sqr"></div></div>';
@@ -13,5 +13,8 @@ function sqRun(){var box=document.getElementById('sqr'),q=(document.getElementBy
  var h=SQX.filter(function(x){return x.n.indexOf(nq)>=0}).slice(0,40);
  if(!h.length){box.innerHTML='<div class="sqh">مفيش نتيجة</div>';return}
  box.innerHTML=h.map(function(x){return '<div class="sqit" onclick="sqGo(\''+x.k+'\','+x.i+')">'+esc(x.t)+'</div>'}).join('')}
-function sqGo(k,i){sqClose();try{gpPlay(k,i)}catch(e){}}
+function sqGo(k,i){sqClose();
+ try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}
+ setTimeout(function(){try{if(typeof draw==='function')draw()}catch(e){}
+  setTimeout(function(){try{gpPlay(k,i,{target:document.body,currentTarget:document.body,preventDefault:function(){},stopPropagation:function(){}})}catch(e){}},180)},60)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sqBuild);else sqBuild();
