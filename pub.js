@@ -7,8 +7,8 @@ function pbSecs(){
 }
 function pbStep(n){
   var pb=document.getElementById('pb');if(!pb)return;
-  Array.prototype.forEach.call(pb.querySelectorAll('.pbp'),function(p){p.hidden=(+p.dataset.p!==n)});
-  Array.prototype.forEach.call(pb.querySelectorAll('.pbdots i'),function(d,i){d.className=(i<n?'on':'')});
+  Array.prototype.forEach.call(pb.querySelectorAll('.qprstep'),function(p){p.hidden=(+p.dataset.p!==n)});
+  Array.prototype.forEach.call(pb.querySelectorAll('.qprdots i'),function(d,i){d.className=(i<n?'on':'')});
 }
 function pbNote(t){
   var e=document.getElementById('pbnote');if(!e)return;
@@ -50,32 +50,32 @@ function pbHook(){
   }
 
   var w=document.createElement('div');
-  w.className='pb';w.id='pb';
+  w.className='qpr';w.id='pb';
   w.innerHTML=
-   '<div class="pbdots"><i></i><i></i><i></i><i></i></div>'+
-   '<div class="pbp" data-p="1">'+
-     '<button class="pbbig" id="pbpick">🎬 اختاري الفيديو أو الصوت</button>'+
-     '<p class="pbh">من ملف على الجهاز، أو الصقي رابط تحت</p>'+
+   '<div class="qprdots"><i></i><i></i><i></i><i></i></div>'+
+   '<div class="qprstep" data-p="1">'+
+     '<button class="qprbig" id="pbpick">🎬 اختاري الفيديو أو الصوت</button>'+
+     '<p class="qprh">من ملف على الجهاز، أو الصقي رابط تحت</p>'+
      '<div id="pblink"></div>'+
-     '<button class="pbn" id="pbnext1">التالي</button>'+
+     '<button class="qprnext" id="pbnext1">التالي</button>'+
    '</div>'+
-   '<div class="pbp" data-p="2" hidden>'+
-     '<p class="pbh">اختاري الغلاف من صورة من الفيديو، ولو عايزة قصّي جزء معيّن</p>'+
+   '<div class="qprstep" data-p="2" hidden>'+
+     '<p class="qprh">اختاري الغلاف من صورة من الفيديو، ولو عايزة قصّي جزء معيّن</p>'+
      '<div id="pubcover"></div>'+
-     '<button class="pbn" id="pbnext2">التالي</button>'+
+     '<button class="qprnext" id="pbnext2">التالي</button>'+
    '</div>'+
-   '<div class="pbp" data-p="3" hidden>'+
-     '<p class="pbh">العنوان والقسم</p>'+
+   '<div class="qprstep" data-p="3" hidden>'+
+     '<p class="qprh">العنوان والقسم</p>'+
      '<div id="pbtitle"></div>'+
-     '<select id="pbsec" class="pbsel">'+opts+'</select>'+
-     '<button class="pbn" id="pbnext3">التالي</button>'+
+     '<select id="pbsec" class="qprsel">'+opts+'</select>'+
+     '<button class="qprnext" id="pbnext3">التالي</button>'+
    '</div>'+
-   '<div class="pbp" data-p="4" hidden>'+
-     '<div class="pbsum" id="pbsum"></div>'+
-     '<button class="pbn" id="pbgo">انشر الآن</button>'+
-     '<div class="pbbar" id="pbbar"><i></i></div>'+
-     '<div class="pbpct" id="pbpct"></div>'+
-     '<div class="pbnote" id="pbnote"></div>'+
+   '<div class="qprstep" data-p="4" hidden>'+
+     '<div class="qprsum" id="pbsum"></div>'+
+     '<button class="qprnext" id="pbgo">انشر الآن</button>'+
+     '<div class="qprbar" id="pbbar"><i></i></div>'+
+     '<div class="qprpct" id="pbpct"></div>'+
+     '<div class="qprnote" id="pbnote"></div>'+
    '</div>';
   var adm=document.getElementById('adm');
   if(adm)mb.insertBefore(w,adm);else mb.appendChild(w);
