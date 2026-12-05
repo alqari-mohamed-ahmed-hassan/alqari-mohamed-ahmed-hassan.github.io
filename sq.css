@@ -1,0 +1,9 @@
+.sqb{background:none;border:0;color:var(--gold,#d9b25f);font-size:19px;line-height:1;padding:6px 8px;cursor:pointer}
+.sqw{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:9999;padding:16px}
+.sqw.on{display:block}
+.sqin{max-width:520px;margin:40px auto 0;background:var(--card,#111);border:1px solid var(--gold,#d9b25f);border-radius:14px;padding:12px}
+.sqi{width:100%;box-sizing:border-box;background:#000;color:#fff;border:1px solid #444;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+.sqr{margin-top:10px;max-height:60vh;overflow:auto}
+.sqit{padding:10px 8px;border-bottom:1px solid #2a2a2a;cursor:pointer;color:#eee}
+.sqh{color:#aaa;padding:12px 8px}
+.sqx{float:left;background:none;border:0;color:var(--gold,#d9b25f);font-size:18px;cursor:pointer}
