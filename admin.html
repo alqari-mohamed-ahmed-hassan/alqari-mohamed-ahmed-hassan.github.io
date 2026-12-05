@@ -67,25 +67,19 @@ const GOV=[['cairo','القاهرة','cairo'],['giza','الجيزة','giza|jiza'
 async function loadGov(){const el=$('#gvt');el.innerHTML='<p class="sm">جاري التحميل (حوالي 15 ثانية)...</p>';const ks=[...GOV.map(g=>[g[0],g[1]]),['other','مصر (محافظة غير معروفة)'],['abroad','خارج مصر']],vals=[];for(let i=0;i<ks.length;i+=5){vals.push(...await Promise.all(ks.slice(i,i+5).map(k=>gv('g-'+k[0]))));await new Promise(r=>setTimeout(r,2500))}
  const rows=ks.map((k,i)=>[k[1],vals[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((s,r)=>s+r[1],0);
  el.innerHTML=rows.length?`<h4>المستخدمين حسب المحافظة (الإجمالي ${tot})</h4>${rows.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}<p class="sm">المحافظة تقريبية من عنوان الإنترنت، ومحسوبة مرة واحدة لكل جهاز، وبتبدأ من النهارده (الزوار القدام مش داخلين). بنحفظ عدد بس، من غير أي بيانات عن الشخص. لو ظهرت أرقام ناقصة استني دقيقة واضغطي تاني.</p>`:'<p class="sm">لسه مفيش بيانات محافظات. هتظهر مع أول زوار جداد.</p>'}
-let TOKEN=sessionStorage.t||localStorage.t||'',DATA=null,SHA=null;
+let TOKEN=sessionStorage.t||'',DATA=null,SHA=null;
 let sayT;function say(t,e,p){const m=$('#m');m.textContent=t;m.className='msg'+(e?' e':'');m.style.display='block';clearTimeout(sayT);if(!e&&!p)sayT=setTimeout(()=>m.style.display='none',4000)}
 const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function key(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function enc(pw,txt){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt),new TextEncoder().encode(txt)));
- return JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)})}
-async function dec(pw,o){const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.i)},await key(pw,unb64(o.s)),unb64(o.c));return new TextDecoder().decode(d)}
+
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
  if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
 async function load(){try{const j=await gh('data.json?ref=main&t='+Date.now());SHA=j.sha;DATA=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,''))))}catch(e){if(String(e).includes('404')){DATA={name:'القارئ محمد أحمد حسن',photos:[],posts:[],sections:{}};SHA=null}else throw e}
  DATA.photos=DATA.photos||[];DATA.posts=DATA.posts||[];DATA.sections=DATA.sections||{};DATA.theme=DATA.theme||{};DATA.titles=DATA.titles||{};DATA.hidden=DATA.hidden||[];DATA.events=DATA.events||[]}
 async function save(msg){const body={message:msg,content:b64(new TextEncoder().encode(JSON.stringify(DATA,null,1))),branch:'main'};if(SHA)body.sha=SHA;
  const r=await gh('data.json',{method:'PUT',body:JSON.stringify(body)});SHA=r.content.sha;say('تم الحفظ. يظهر في الموقع خلال دقيقة تقريبًا.')}
-function login(){$('#c').innerHTML=`<div class="box"><p>اكتبي كلمة السر</p><input id="pw" type="password" autocomplete="current-password"><button onclick="go()">دخول</button></div>`}
-async function go(){try{const r=await fetch('admin.json?'+Date.now());if(!r.ok)throw 0;const o=await r.json();
- TOKEN=await dec($('#pw').value,o);sessionStorage.t=TOKEN;try{localStorage.t=TOKEN}catch(e){}ownerSet(true);await load();route()}catch(e){TOKEN='';say('كلمة السر غلط أو الإعداد غير جاهز',1)}}
+function login(){$('#c').innerHTML=`<div class="box"><p>الصقي توكن GitHub</p><p class="sm">التوكن بيبدأ بـ github_pat_، وبيتحفظ للجلسة دي بس، مش في الموقع.</p><textarea id="pw" dir="ltr" rows="3" autocomplete="off"></textarea><button onclick="go()">دخول</button></div>`}
+async function go(){const v=(($('#pw')||{}).value||'').trim();if(v.length<20)return say('الصقي التوكن الأول',1);TOKEN=v;try{const r=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub '+r.status);sessionStorage.t=TOKEN;ownerSet(true);await load();route()}catch(e){TOKEN='';say('التوكن مش شغال ('+e.message+')',1)}}
 function panel(){const sec=Object.entries(SECS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#c').innerHTML=`
 <div class="box"><h3>المنشورات</h3><p class="sm">لإضافة منشور اضغطي زر ＋ في صفحة المنشورات في الموقع. من هنا تقدري تحذفي.</p>
@@ -291,9 +285,7 @@ function txShow(){txRead();const q=($('#tsq').value||'').trim(),ks=Object.keys(T
  $('#txl').innerHTML=(TXC.length||ks.length?'':'<p class="sm">اضغطي "حمّلي كل نصوص الموقع" الأول.</p>')+L.map(k=>`<div class="it" style="flex-wrap:wrap"><span class="sm" style="flex:1 1 100%">${esc(k)}${TXM[k]?' ← متغيّر':''}</span><input data-k="${esc(k)}" value="${esc(TXM[k]||k)}" style="flex:1 1 100%"></div>`).join('')+(L.length==40?'<p class="sm">عرضت أول 40، استعملي البحث.</p>':'')}
 async function txSave(){try{txRead();say('جاري الحفظ...',0,1);await putFile2('texts.json',JSON.stringify(TXM,null,1),'save texts');say('تم الحفظ ('+Object.keys(TXM).length+' نص متغيّر). يظهر في الموقع خلال دقيقة تقريبًا.')}catch(e){say('حصل خطأ: '+e.message,1)}}
 
-// one-time setup (run by the site owner's helper): admin.html#setup
-async function setup(){$('#c').innerHTML=`<div class="box"><p>إعداد أول مرة</p><p class="sm">الصقي التوكن (بيبدأ بـ github_pat_) واكتبي كلمة السر الجديدة، وبعدين انسخي الناتج وحطيه في ملف admin.json في المستودع.</p><input id="tk" dir="ltr" placeholder="github_pat_..."><input id="sp" type="password" placeholder="كلمة السر الجديدة"><button onclick="mk()">تجهيز</button><textarea id="out" dir="ltr" rows="6"></textarea></div>`}
-async function mk(){const t=((document.getElementById('tk')||{}).value||window.name||'').trim();if(!t||t.length<20)return say('لا يوجد مفتاح',1);$('#out').value=await enc($('#sp').value,t);window.name='';say('جاهز')}
+
 const GRIDK=['surahs','picks','anasheed','azhar','taraweeh','studio','gallery','posts','streams','quranradio','occasions'];const GLUB={taraweeh:'تراويح رمضان',gallery:'معرض الصور',posts:'المنشورات',streams:'تسجيلات البث',quranradio:'إذاعة القرآن',occasions:'المناسبات'};
 function he(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function hcfg(){const H=DATA.home=DATA.home||{};H.splash=H.splash||{};H.qr=H.qr||{};H.occ=H.occ||{};H.grid=H.grid||{};H.hide=H.hide||{};return H}
@@ -354,5 +346,5 @@ function homePanel(){CUR=homePanel;const H=hcfg(),SP=H.splash,QR=H.qr,OC=H.occ,G
  $('#c').innerHTML=h;qrDraw()}
 
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
-if(location.hash=='#setup')setup();else if(TOKEN){load().then(()=>{ownerSet(true);route()}).catch(()=>{sessionStorage.clear();try{localStorage.removeItem('t')}catch(e){}login()})}else login();
+if(TOKEN){load().then(()=>{ownerSet(true);route()}).catch(()=>{sessionStorage.clear();try{localStorage.removeItem('t')}catch(e){}login()})}else login();
 </script></body></html>
