@@ -1,4 +1,6 @@
-function SB(){return '<button class="sqb" onclick="sqOpen()" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></button>'}
+var SQSVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>';
+function SB(){return '<button class="sqb" onclick="sqOpen()" aria-label="بحث">'+SQSVG+'</button>'}
+function sqMount(){try{var t=document.querySelector('.top');if(!t||t.querySelector('.sqb'))return;var b=document.createElement('button');b.className='sqb';b.setAttribute('aria-label','بحث');b.setAttribute('onclick','sqOpen()');b.innerHTML=SQSVG;t.insertBefore(b,t.firstChild)}catch(e){}}
 function sqBuild(){if(document.getElementById('sq'))return;
  var w=document.createElement('div');w.id='sq';w.className='sqw';w.setAttribute('aria-hidden','true');
  w.innerHTML='<div class="sqin"><button class="sqx" onclick="sqClose()" aria-label="اغلاق">✕</button><input id="sqi" class="sqi" type="search" placeholder="ابحث في العناوين" oninput="sqRun()"><div id="sqr" class="sqr"></div></div>';
@@ -17,4 +19,5 @@ function sqGo(k,i){sqClose();
  try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}
  setTimeout(function(){try{if(typeof draw==='function')draw()}catch(e){}
   setTimeout(function(){try{gpPlay(k,i,{target:document.body,currentTarget:document.body,preventDefault:function(){},stopPropagation:function(){}})}catch(e){}},180)},60)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sqBuild);else sqBuild();
+function sqInit(){sqBuild();sqMount();var a=document.getElementById('app');if(a&&window.MutationObserver){try{new MutationObserver(function(){sqMount()}).observe(a,{childList:true})}catch(e){}}setTimeout(sqMount,400);setTimeout(sqMount,1500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sqInit);else sqInit();
