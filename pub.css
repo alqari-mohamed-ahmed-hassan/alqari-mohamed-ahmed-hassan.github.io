@@ -14,3 +14,9 @@
 .qprpct{text-align:center;font-size:14px;color:var(--gold2,#f3d98e);margin:0 0 4px}
 .qprnote{display:none;margin:8px 0 0;padding:10px;border-radius:10px;background:#b3261e;color:#fff;font-size:14px;line-height:1.6}
 #qprcover .clw{margin:8px 0;border-color:var(--gold,#d9b25f)}
+.qprd{border:1.5px solid var(--gold,#d9b25f);border-radius:12px;padding:10px;margin:8px 0;background:var(--card2,#1a1a1a)}
+.qprdt{font-size:16px;color:var(--text,#eee);margin:0 0 4px;font-weight:700}
+.qprdm{font-size:13px;color:var(--mute,#9a9a9a);line-height:1.6;margin:0 0 8px}
+.qprdb{display:flex;gap:8px}
+.qprdb .qprnext{margin:0;flex:1}
+.qprdel{background:transparent !important;color:#ff8a80 !important;border-color:#ff8a80 !important}
