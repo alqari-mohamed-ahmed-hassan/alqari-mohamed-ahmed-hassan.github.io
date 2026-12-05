@@ -284,7 +284,7 @@ function geo(){try{if(!D.geo||localStorage.seeng||OWN()||!/github\.io$/.test(loc
 function dayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function showOcc(){try{if(document.getElementById('sp')||document.getElementById('oc')||localStorage.occd==dayStr())return;const t0=new Date(new Date().toDateString());const L=occAll().map(e=>({e,nd:e.nd})).map(x=>({...x,df:Math.round((new Date(x.nd+'T00:00:00')-t0)/864e5)})).filter(x=>x.df>=0&&x.df<=2).sort((a,b)=>a.df-b.df);if(!L.length)return;localStorage.occd=dayStr();const W=['اليوم','غدًا','بعد غد'];const h=L.map(x=>{const n=x.e.n||0;return `<p class="ot"><b>${W[x.df]}</b><br>${esc(x.e.title)}${n>0?`<br><span class="os">الذكرى ${n.toLocaleString('ar-EG')}</span>`:''}</p>`}).join('');const o=document.createElement('div');o.id='oc';o.className='ov';o.onclick=()=>o.remove();o.innerHTML=`<div class="ocd"><div class="orn">❖ ✦ ❖</div>${h}<div class="orn">❖ ✦ ❖</div></div>`;document.body.appendChild(o)}catch(e){}}
 (function(){const s=document.getElementById('sp');if(!s)return;if(sessionStorage.sp){s.remove();return}sessionStorage.sp=1;let c=null;try{c=JSON.parse(localStorage.spl||'null')}catch(_){}const d=(c&&+c.sec>0)?+c.sec*1000:1600;setTimeout(()=>{s.style.opacity=0;setTimeout(()=>{s.remove();showOcc()},500)},d)})();
-const VER=120;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
+const VER=121;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
 const GAPI=`https://api.github.com/repos/${location.hostname.split('.')[0]}/${location.hostname}/contents/`;
 const RT=p=>{const m=/^(media[12])\/(.*)$/s.exec(p);return m?GAPI.replace(/repos\/([^/]+)\/[^/]+\/contents\//,(a,o)=>'repos/'+o+'/'+m[1]+'/contents/')+m[2]:GAPI+p};const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)},unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
@@ -422,7 +422,7 @@ function acc(k,ic,t,b){return '<details style="margin:0 0 10px"'+(SO[k]?' open':
 const VDZ=[['orig','الأصلي'],['list','قائمة'],['circle','دوائر'],['black','أسود فاخر'],['emerald','زمردي'],['burgundy','عنابي'],['light','فاتح'],['hero','الغلاف الكامل'],['rows','الشرائح الأفقية'],['mosaic','الفسيفساء'],['pills','الأزرار الحبوب'],['dash','اللوحة الجانبية'],['mihrab','المحراب'],['royal','الملكي'],['amethyst','الجوهرة الأرجوانية'],['rosegold','الذهب الوردي'],['platinum','البلاتين'],['marble','الرخام الأسود'],['crown','التاج الأحمر']];
 function vdSet(id){if(id)localStorage.vdz=id;else localStorage.removeItem('vdz');dzApply();if(location.hash=='#settings')draw();toast(id?'اتغير التصميم':'رجع تصميم الموقع')}
 function vdGrid(){const c=localStorage.vdz||'';const b=(id,l)=>'<button class="bw" style="margin:0;'+(c==id?'background:var(--gold);color:var(--bg)':'')+'" onclick="vdSet(\''+id+'\')">'+l+'</button>';return '<div style="margin-bottom:8px;font-size:13px;color:var(--muted)">اختاري شكل الصفحة الرئيسية. الاختيار على جهازك بس ومش بيغيّر الموقع لحد تاني.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+b('','تصميم الموقع')+VDZ.map(x=>b(x[0],x[1])).join('')+'</div>'}
-async function stSZ(){var o={m:null,a:null,b:null},hd={Authorization:'Bearer '+TK,Accept:'application/vnd.github+json'};
+async function stSZ(){var o={m:null,a:null,b:null},hd={Accept:'application/vnd.github+json'};if(TK)hd.Authorization='Bearer '+TK;
  var list=[['m',''],['a','media1'],['b','media2']];
  for(var i=0;i<list.length;i++){var k=list[i][0],r=list[i][1];
   try{var u=r?GAPI.replace(/repos\/([^/]+)\/[^/]+\/contents\//,function(q,z){return 'repos/'+z+'/'+r+'/git/trees/main?recursive=1'}):GAPI.replace('/contents/','/git/trees/main?recursive=1');
@@ -437,6 +437,8 @@ function donut(segs){var tot=0;segs.forEach(function(s){tot+=s.v});if(!tot)tot=1
  segs.forEach(function(s){if(!s.v)return;var len=C*s.v/tot;out+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=len});
  return '<svg viewBox="0 0 140 140" style="width:100%;max-width:210px;display:block;margin:0 auto"><circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="22"/>'+out+'<circle cx="70" cy="70" r="33" fill="var(--card)"/><text x="70" y="67" text-anchor="middle" font-size="15" fill="var(--text)">'+mbs(tot)+'</text><text x="70" y="85" text-anchor="middle" font-size="11" fill="var(--gold2)">ميجا</text></svg>'}
 function stRow(l,v,c){return '<div class="it"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+c+';margin-inline-end:8px"></i>'+l+'</span><b>'+v+'</b></div>'}
+function stRm(id){try{dbq('b','readwrite',function(s){s.delete(id)});dbq('f','readwrite',function(s){s.delete(id)})}catch(e){}DLK.delete(id);try{dlRefresh()}catch(e){}stFill()}
+function stRmAll(){if(!confirm('تمسحي كل التنزيلات من الجهاز؟'))return;var go=function(){stFill()};dbq('f','readonly',function(s){return s.getAll()}).then(function(a){a=a||[];var i=0;function nx(){if(i>=a.length){DLK=new Set();try{dlRefresh()}catch(e){}go();return}var id=a[i++].id;dbq('b','readwrite',function(s){s.delete(id)});dbq('f','readwrite',function(s){s.delete(id)}).then(nx,nx)}nx()}).catch(go)}
 async function stFill(){var e=document.getElementById('stl');if(!e)return;var o=null;try{o=await stSZ()}catch(x){}var m=(o&&o.m)||{tot:0,au:0,vi:0,im:0,pa:0};var est=null;try{est=await navigator.storage.estimate()}catch(x){}
  var used=(est&&est.usage)?est.usage:0,q=(est&&est.quota)?est.quota:0;
  var segs=[{c:'#e0b45f',v:m.au},{c:'#3fbfa0',v:m.vi},{c:'#8a6fd0',v:(m.im||0)+(m.pa||0)}];
@@ -448,7 +450,16 @@ async function stFill(){var e=document.getElementById('stl');if(!e)return;var o=
  h+=stRow('الفاضي في مخزن الموقع (١٠٠٠ ميجا)',mbs(1048576000-m.tot)+' ميجا','#5a5a5a');
  h+=stRow('المستخدم على الجهاز',mbs(used)+' ميجا','#5a5a5a');
  h+=stRow('المتاح للمتصفح على الجهاز',mbs(q)+' ميجا','#5a5a5a');
- e.innerHTML=h+'<p class="note">الأرقام من GitHub مباشرة ومن ذاكرة المتصفح. لو الأرقام ظهرت صفر اضغطي تاني بعد شوية.</p>'}
+ var dl=[];try{dl=(await dbq('f','readonly',function(s){return s.getAll()}))||[]}catch(x){}
+ var dlsz=0;dl.forEach(function(x){dlsz+=(x.size||0)});
+ h+=stRow('التنزيلات على الجهاز',dl.length+' ملف — '+mbs(dlsz)+' ميجا','#e0b45f');
+ h+='<div id="stdl"></div>';
+ if(dl.length)h+='<button class="bw" id="stclr">امسحي كل التنزيلات</button>';
+ e.innerHTML=h+'<p class="note">الأرقام من GitHub مباشرة ومن ذاكرة المتصفح. لو الأرقام ظهرت صفر اضغطي تاني بعد شوية.</p>';
+ var bx=document.getElementById('stdl');
+ if(bx&&dl.length){bx.innerHTML=dl.map(function(x,i){return '<div class="row"><div class="n">'+(x.type=='image'?'🖼':'▶')+'</div>'+esc(x.title||'بدون عنوان')+' <span class="hint">'+mbs(x.size)+' ميجا</span><div class="oc"><button class="ocb" data-rm="'+i+'" aria-label="حذف">🗑</button></div></div>'}).join('');
+  bx.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();stRm(dl[+b.dataset.rm].id)}});}
+ var cb=document.getElementById('stclr');if(cb)cb.onclick=stRmAll}
 views.storage=()=>{setTimeout(stFill,0);return head('المساحة',1)+'<div class="list" id="stl"><p class="note">جاري الحساب ...</p></div>'};
 function dgRow(ok,txt,extra){return '<div class="it"><span>'+(ok===0?'⚠️':(ok===2?'ℹ️':'✅'))+' '+txt+'</span>'+(extra?'<b style="font-size:12px;max-width:58%;text-align:left">'+extra+'</b>':'')+'</div>'}
 async function dgMedia(){var urls={};try{(D.photos||[]).forEach(function(p){if(p&&p.url)urls[p.url]=1});Object.keys(D.sections||{}).forEach(function(k){(D.sections[k]||[]).forEach(function(x){if(x&&x.url)urls[x.url]=1})});(D.streams||[]).forEach(function(x){if(x&&x.url)urls[x.url]=1})}catch(e){}
