@@ -1476,7 +1476,7 @@
  "note": "",
  "bio": "",
  "design": {
-  "tpl": "rows"
+  "tpl": "circle"
  },
  "studio": {
   "hn": "1",
