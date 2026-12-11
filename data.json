@@ -136,14 +136,14 @@
     "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
    },
    {
-    "title": "تلاوات منوعة على مدار الساعة",
-    "live": true,
-    "url": "https://backup.qurango.net/radio/mix"
-   },
-   {
     "title": "راديو الشيخ مصطفى إسماعيل - مجود",
     "url": "https://backup.qurango.net/radio/mustafa_ismail",
     "live": true
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
    },
    {
     "title": "إذاعة القرآن الكريم من السعودية",
