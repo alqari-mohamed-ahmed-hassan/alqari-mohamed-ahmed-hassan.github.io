@@ -146,14 +146,14 @@
     "live": true
    },
    {
-    "title": "تلاوات منوعة على مدار الساعة",
-    "live": true,
-    "url": "https://backup.qurango.net/radio/mix"
-   },
-   {
     "title": "راديو قناة المجد",
     "url": "https://r1.tarat.com:8196/stream",
     "live": true
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
    },
    {
     "title": "إذاعة القرآن الكريم من السعودية",
