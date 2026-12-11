@@ -181,14 +181,14 @@
     "live": true
    },
    {
-    "title": "تلاوات منوعة على مدار الساعة",
-    "live": true,
-    "url": "https://backup.qurango.net/radio/mix"
-   },
-   {
     "title": "راديو الشيخ محمد الطبلاوي",
     "url": "https://backup.qurango.net/radio/mohammad_altablaway",
     "live": true
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
    },
    {
     "title": "إذاعة القرآن الكريم من السعودية",
