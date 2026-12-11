@@ -1,10 +1,10 @@
-const C='qari-v25';
+const C='qari-v26';
 const SZ=new Map();async function hl(f,i){try{const r=await fetch(f+'.p'+i,{cache:'no-store'});if(!r.ok)return 0;return (await r.arrayBuffer()).byteLength}catch(e){return 0}}async function rsz(f,n){const a=[];for(let s=0;s<n;s+=8){const ch=await Promise.all(Array.from({length:Math.min(8,n-s)},function(_,j){return hl(f,s+j)}));a.push.apply(a,ch)}if(!a.every(function(x){return x>0}))throw 0;return a}
 async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
  if(a){const h0=await hl(f,0);if(!h0||h0!=a[0])a=null}if(!a)a=await rsz(f,n);
  const o=[0];a.forEach(x=>o.push(o[o.length-1]+x));const v={a,o,total:o[o.length-1]};SZ.set(k,v);return v}
 async function stitch(r,u){const q=u.searchParams,f=q.get('u'),n=+q.get('n'),mt=q.get('m')||'application/octet-stream';
- const pm=/^(media[12]?)\/([\w.\-\/]+)$/.exec(f),rep=pm?pm[1]:'',bse=pm?('https://raw.githubusercontent.com/alqari-mohamed-ahmed-hassan/'+(rep=='media'?'alqari-mohamed-ahmed-hassan.github.io':rep)+'/main/'):'',fp=pm?(bse+pm[2]):'';
+ const pm=/^(media[12]?)\/([\w.\-\/]+)$/.exec(f),rep=pm?pm[1]:'',bse=pm?('https://raw.githubusercontent.com/alqari-mohamed-ahmed-hassan/'+(rep=='media'?'alqari-mohamed-ahmed-hassan.github.io':rep)+'/main/'):'',fp=pm?(bse+(rep=='media'?'media/':'')+pm[2]):'';
  if(!pm||!(n>0)||/\.\./.test(f))return new Response('',{status:400});
  const z=await szs(fp,n,q.get('s')),o=z.o,total=z.total;let s=0,e=total-1;const rg=r.headers.get('range'),m=/bytes=(\d*)-(\d*)/.exec(rg||'');
  if(m){if(m[1]!=='')s=+m[1];if(m[2]!=='')e=Math.min(+m[2],total-1);if(m[1]===''&&m[2]!==''){s=Math.max(0,total-(+m[2]));e=total-1}}
