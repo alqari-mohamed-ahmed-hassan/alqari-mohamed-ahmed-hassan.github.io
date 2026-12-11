@@ -176,14 +176,14 @@
     "live": true
    },
    {
-    "title": "تلاوات منوعة على مدار الساعة",
-    "live": true,
-    "url": "https://backup.qurango.net/radio/mix"
-   },
-   {
     "title": "راديو الشيخ عبد الباسط عبد الصمد - مجود",
     "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
     "live": true
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
    },
    {
     "title": "إذاعة القرآن الكريم من السعودية",
