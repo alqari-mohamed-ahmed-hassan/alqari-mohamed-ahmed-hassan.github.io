@@ -1,9 +1,13 @@
-const C='qari-v23';
+const C='qari-v24';
 const SZ=new Map();
 const RAWREPO=r=>'https://raw.githubusercontent.com/alqari-mohamed-ahmed-hassan/'+r+'/main/';
 const SITEREPO='alqari-mohamed-ahmed-hassan.github.io';
 let MAP=null,MAPT=0,MAPP=null;
 async function mmap(){const n=Date.now();if(MAP&&n-MAPT<60000)return MAP;if(!MAPP)MAPP=fetch('/media-map.json',{cache:'no-store'}).then(x=>x.ok?x.json():{}).catch(()=>({}));MAP=await MAPP;MAPT=n;MAPP=null;return MAP}
+let SYNC=null;
+async function preloadMap(){try{const r=await fetch('/media-map.json',{cache:'no-store'});SYNC=r.ok?await r.json():{}}catch(e){SYNC={}}}
+preloadMap();setInterval(preloadMap,60000);
+self.addEventListener('activate',e=>{preloadMap()});
 async function cands(path){const m=await mmap(),o=[];if(m[path]&&!/^https?:/i.test(m[path]))o.push(RAWREPO(m[path]));o.push('');o.push(RAWREPO(SITEREPO));return o}
 async function hl(f,i){const list=Array.isArray(f)?f:[f];for(const b of list){try{const r=await fetch((b||'')+f0(f)+'.p'+i,{cache:'no-store'});if(!r.ok)continue;return (await r.arrayBuffer()).byteLength}catch(e){}}return 0}
 function f0(f){return Array.isArray(f)?f._p||'':f}
@@ -32,11 +36,7 @@ self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(u.origin==location.origin&&u.pathname=='/__stitch'){e.respondWith(stitch(r,u).catch(()=>new Response('',{status:502})));return}
- if(u.origin==location.origin&&/^\/media\//.test(u.pathname)){e.respondWith((async()=>{const path=u.pathname.slice(1),hr={};if(r.headers.has('range'))hr['Range']=r.headers.get('range');
-  const mv0=(await mmap())[path];if(mv0&&/^https?:/i.test(mv0))return Response.redirect(mv0,302);
-  const list=await cands(path);let last=null;
-  for(const b of list){const url=b?b+path+u.search:u.pathname+u.search;const x=await fetch(url,{headers:hr}).catch(()=>null);if(x&&x.ok)return x;if(x)last=x}
-  return last||new Response('',{status:404})})());return}
+ if(u.origin==location.origin&&/^\/media\//.test(u.pathname)){const mv0=SYNC&&SYNC[u.pathname.slice(1)];if(!mv0||!/^https?:/i.test(mv0))return;e.respondWith(Response.redirect(mv0,302));return}
  if(u.origin==location.origin&&/^\/media[12]\//.test(u.pathname)){const pm=/^\/(media[12])\/(?:main\/)?(.+)$/.exec(u.pathname);if(!pm)return;const t=RAWREPO(pm[1])+pm[2]+u.search;const hr={};if(r.headers.has('range'))hr['Range']=r.headers.get('range');e.respondWith(fetch(t,{headers:hr}).catch(()=>new Response('',{status:502})));return}
  if(u.origin==location.origin&&/\/data\.json$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).then(x=>{if(x.ok){const c=x.clone();caches.open('qari-data').then(y=>y.put('/__data',c))}return x}).catch(()=>caches.open('qari-data').then(y=>y.match('/__data')).then(m=>m||new Response('{}',{status:200,headers:{'Content-Type':'application/json'}}))));return}
  if(r.method!='GET'||u.origin!=location.origin||r.headers.has('range')||u.pathname.includes('/media/'))return;
