@@ -151,14 +151,14 @@
     "url": "https://backup.qurango.net/radio/mix"
    },
    {
-    "title": "إذاعة القرآن الكريم من السعودية",
-    "live": true,
-    "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
-   },
-   {
     "title": "راديو قناة المجد",
     "url": "https://r1.tarat.com:8196/stream",
     "live": true
+   },
+   {
+    "title": "إذاعة القرآن الكريم من السعودية",
+    "live": true,
+    "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
    },
    {
     "title": "راديو الشيخ عبد الباسط عبد الصمد - مرتل",
