@@ -166,14 +166,14 @@
     "live": true
    },
    {
-    "title": "تلاوات منوعة على مدار الساعة",
-    "live": true,
-    "url": "https://backup.qurango.net/radio/mix"
-   },
-   {
     "title": "راديو الشيخ محمد صديق المنشاوي - مجود",
     "url": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",
     "live": true
+   },
+   {
+    "title": "تلاوات منوعة على مدار الساعة",
+    "live": true,
+    "url": "https://backup.qurango.net/radio/mix"
    },
    {
     "title": "إذاعة القرآن الكريم من السعودية",
