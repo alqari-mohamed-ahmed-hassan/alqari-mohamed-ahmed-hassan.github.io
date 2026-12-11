@@ -94,7 +94,7 @@ $('#c').innerHTML=`
 <select id="dm"><option value="">الوضع الافتراضي: الداكن</option><option value="light">الوضع الافتراضي: الفاتح</option></select><button onclick="saveColors()">حفظ الألوان</button><button onclick="resetColors()">رجوع للألوان الأصلية</button></div>
 <div class="box"><h3>أسماء الأزرار وإظهارها</h3><div id="tl"></div><button onclick="saveTitles()">حفظ الأسماء</button></div>
 <div class="box"><h3>الإحصائيات</h3><p class="sm">أرقام فقط بدون أي بيانات عن الزوار. زياراتك إنتي ما بتتحسبش.</p><button onclick="loadStats()">تحديث الأرقام</button><div id="stt"></div><button onclick="loadGov()">المستخدمين حسب المحافظة</button><div id="gvt"></div></div>
-<p class="sm" style="text-align:center;cursor:pointer" onclick="hardReload()">نسخة لوحة التحكم 33</p><button onclick="logout()">خروج</button><button onclick="forgetTK()">امسحي التوكن من الجهاز</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();azLoad();if(+(sessionStorage.tab||0)==5)loadStats()}
+<p class="sm" style="text-align:center;cursor:pointer" onclick="hardReload()">نسخة لوحة التحكم 33</p><button onclick="logout()">خروج</button><button onclick="forgetTK()">امسحي التوكن من الجهاز</button><button onclick="refresh()">تحديث الصفحة (لو شكلها قديم)</button>`;lists();colorUI();tabsUI();(function(){const b=document.createElement('div');b.className='box';b.style.setProperty('--ac','#d4a017');b.innerHTML='<h3>إضافة جماعية</h3><p class="sm">كذا فيديو وكذا صورة مرة واحدة، وكلهم في كوميت واحد.</p><a class="tb" style="display:block;text-align:center;padding:10px;text-decoration:none;color:var(--text)" href="admin.html#bulk">افتحي الإضافة الجماعية</a>';$('#c').appendChild(b)})();azLoad();if(+(sessionStorage.tab||0)==5)loadStats()}
 let AZK=null;
 async function azLoad(){var el=document.getElementById('azl');if(!el){azLoad.n=(azLoad.n||0)+1;if(azLoad.n<25)setTimeout(azLoad,300);return}azLoad.n=0;el.innerHTML='<p class="sm">جاري التحميل...</p>';try{var r=await fetch('azkar.json?x='+Date.now(),{cache:'no-store'});var j=await r.json();if(!Array.isArray(j))throw new Error('bad');AZK=j;azDraw()}catch(e){el.innerHTML='<p class="sm">مش قادر أقرأ ملف الأذكار دلوقتي. اضغطي "تحديث الصفحة" وجربي تاني.</p>'}}
 function azDraw(){var el=document.getElementById('azl');if(!el)return;if(!AZK||!AZK.length){el.innerHTML='<p class="sm">مفيش أذكار دلوقتي. اكتبي ذكر تحت واضغطي إضافة.</p>';return}el.innerHTML=AZK.map(function(x,i){return '<div class="it" style="flex-wrap:wrap"><input value="'+esc(x.t||'')+'" style="flex:1 1 100%" onchange="azEdit('+i+',this.value)"><input type="number" min="1" max="60" step="0.5" value="'+(+x.s||5)+'" style="flex:0 0 90px" onchange="azSecs('+i+',this.value)"><button class="x" onclick="azMove('+i+',-1)">▲</button><button class="x" onclick="azMove('+i+',1)">▼</button><button class="x" onclick="azDel('+i+')">حذف</button></div>'}).join('')}
@@ -144,7 +144,7 @@ function setTexts(){wrap(async()=>{DATA.headline=$('#hl').value.trim();DATA.note
 function lists(){$('#pl').innerHTML=DATA.posts.map((p,i)=>`<div class="it"><span>${p.text.slice(0,40)}</span><button class="x" onclick="delPost(${i})">حذف</button></div>`).join('');
  $('#phl').innerHTML=DATA.photos.map((p,i)=>`<div class="it"><img class="t" src="${p}">${i?`<button class="x" onclick="mainPhoto(${i})">رئيسية</button>`:'<span class="sm">الرئيسية</span>'}<button class="x" onclick="delPhoto(${i})">حذف</button></div>`).join('');
  $('#il').innerHTML=Object.entries(DATA.sections).flatMap(([k,a])=>a.map((x,i)=>`<div class="it"><span>${SECS[k]}: ${x.title}</span><button class="x" onclick="delItem('${k}',${i})">حذف</button></div>`)).join('')}
-let CUR=lists;const route=()=>{if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
+let CUR=lists;const route=()=>{if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
 async function wrap(f,m){try{await f();await save(m);CUR()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});CUR()}}
 addEventListener('hashchange',()=>{if(TOKEN&&DATA)route()});
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
@@ -185,6 +185,133 @@ async function addPhotos(front){const fs=[...$(front?'#mp':'#ph').files];if(!fs.
  try{for(const f of fs){const d=await shrink(f),n='photos/'+Date.now()+Math.floor(Math.random()*999)+'.jpg';
   await gh(n,{method:'PUT',body:JSON.stringify({message:'photo',content:b64(d),branch:'main'})});front?DATA.photos.unshift(n):DATA.photos.push(n)}
   await save('photos');$('#ph').value='';$('#mp').value='';CUR()}catch(e){say('حصل خطأ: '+e.message,1)}}
+/* ================= إضافة جماعية ================= */
+const BKS=[['picks','تلاوات مختارة'],['surahs','سور كاملة'],['studio','تسجيلات الاستوديو'],['anasheed','ترانيم'],['azhar','الأزهر الشريف'],['taraweeh','تراويح رمضان'],['streams','تسجيلات البث']];
+let BKQ=[],BKBUSY=0;
+const bkMB=b=>Math.round(b/1048576*10)/10;
+const bkTitle=f=>f.name.replace(/\.[^.]+$/,'').slice(0,80);
+function bkKind(f){const e=(f.name.split('.').pop()||'').toLowerCase();
+ if(/^(jpe?g|png|webp|gif|bmp)$/.test(e)||/^image\//.test(f.type))return 'img';
+ if(/^(mp4|m4v|webm|mov)$/.test(e)||/^video\//.test(f.type))return 'vid';
+ if(/^(mp3|m4a|aac|wav|ogg|opus)$/.test(e)||/^audio\//.test(f.type))return 'aud';
+ return ''}
+function bulkPanel(){
+ const opts=BKS.map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ $('#c').innerHTML=`<div class="box"><h3>إضافة جماعية</h3>
+ <p class="sm">اختاري كل الملفات مرة واحدة. الصور بتروح لمعرض الصور تلقائيًا، والفيديو والصوت بيروحوا للقسم اللي تحت. اسم كل ملف بيبقى عنوانه، والغلاف بيتاخد من أول لقطة في الفيديو.</p>
+ <p class="sm">القسم للفيديو والصوت:</p><select id="bkSec">${opts}</select>
+ <p class="sm">الملفات (فيديو / صوت / صور):</p>
+ <input id="bkFiles" type="file" accept="video/*,audio/*,image/*" multiple onchange="bkPick()">
+ <div id="bkList"></div>
+ <button id="bkBtn" onclick="bkGo()">أضيفي الكل</button>
+ <div id="bkProg" class="sm"></div>
+ <p class="sm">لا تقفلي الصفحة ولا تسيبي الشاشة لحد ما تخلص. كل الملفات بتتحفظ مع بعض في كوميت واحد.</p></div>`;
+ CUR=()=>{}}
+function bkPick(){BKQ=[...($('#bkFiles').files||[])].map(f=>({f,k:bkKind(f)}));bkDraw()}
+function bkDraw(){const L=$('#bkList');if(!L)return;
+ if(!BKQ.length){L.innerHTML='';return}
+ const tot=BKQ.reduce((s,x)=>s+x.f.size,0);
+ L.innerHTML=BKQ.map((x,i)=>{const k=x.k=='img'?'صورة':x.k=='vid'?'فيديو':x.k=='aud'?'صوت':'نوع غير مدعوم';
+  return `<div class="it"><span>${i+1}. ${esc(x.f.name)} · ${bkMB(x.f.size)} ميجا · ${k}</span><b class="sm" id="bks${i}">جاهز</b></div>`}).join('')+
+ `<p class="sm">${BKQ.length} ملف · ${bkMB(tot)} ميجا${tot>300*1048576?' · ده كبير، الأحسن تقسّميهم على دفعتين':''}</p>`}
+function bkSt(i,t){const e=$('#bks'+i);if(e)e.textContent=t}
+function bkx(method,url,body,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(method,url);x.setRequestHeader('Authorization','Bearer '+TOKEN);x.setRequestHeader('Accept','application/vnd.github+json');if(typeof body==='string')x.setRequestHeader('Content-Type','application/json');
+ if(onp&&x.upload)x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};
+ x.onload=()=>{if(x.status<300){let j={};try{j=JSON.parse(x.responseText||'{}')}catch(e){}res(j)}else rej(new Error('GitHub '+x.status+(x.responseText?' '+String(x.responseText).slice(0,120):'')))};
+ x.onerror=()=>rej(new Error('انقطع الاتصال'));x.ontimeout=()=>rej(new Error('انتهى وقت الرفع'));x.timeout=15*60000;x.send(body||null)})}
+async function bkBlob(repo,path,blob,onp){
+ const CH=3*1024*1024,parts=['{"encoding":"base64","content":"'];let done=0;
+ for(let o=0;o<blob.size;o+=CH){parts.push(await toB64(blob.slice(o,Math.min(blob.size,o+CH))));done+=Math.min(CH,blob.size-o);if(onp)onp(done/blob.size)}
+ parts.push('"}');
+ const r=await bkx('POST','https://api.github.com/repos/'+OWNER+'/'+repo+'/git/blobs',new Blob(parts));
+ if(!r.sha)throw new Error('مفيش رد من GitHub');return r.sha}
+async function bkSpace(need){
+ const bad=[];
+ for(const r of ['media1','media2']){
+  try{const t=await bkx('GET','https://api.github.com/repos/'+OWNER+'/'+r+'/git/trees/main?recursive=1');
+   const used=(t.tree||[]).reduce((s,x)=>s+(x.size||0),0),free=950e6-used;
+   if(free>=need+5e6)return {repo:r,free};
+   bad.push(r+': '+Math.round(free/1e6)+' ميجا')
+  }catch(e){bad.push(r+': '+e.message)}
+ }
+ return {repo:'',free:0,msg:bad.join(' · ')}}
+async function bkCommit(repo,entries,msg){
+ const base='https://api.github.com/repos/'+OWNER+'/'+repo;
+ const ref=await bkx('GET',base+'/git/ref/heads/main');
+ const cmt=await bkx('GET',base+'/git/commits/'+ref.object.sha);
+ const tree=await bkx('POST',base+'/git/trees',JSON.stringify({base_tree:cmt.tree.sha,tree:entries}));
+ const cm=await bkx('POST',base+'/git/commits',JSON.stringify({message:msg,tree:tree.sha,parents:[ref.object.sha]}));
+ await bkx('PATCH',base+'/git/refs/heads/main',JSON.stringify({sha:cm.sha}));
+ return cm.sha}
+function bkImg(f,mx,q){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  c.toBlob(b=>{try{URL.revokeObjectURL(u)}catch(e){}b?res(b):rej(new Error('تعذر تجهيز الصورة'))},'image/jpeg',q)};
+ im.onerror=()=>{try{URL.revokeObjectURL(u)}catch(e){}rej(new Error('الصورة دي مش مدعومة ('+f.name+')'))};im.src=u})}
+function bkCover(f){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(f);let fin=0;
+ const done=r=>{if(fin)return;fin=1;try{URL.revokeObjectURL(u)}catch(e){}res(r)};
+ const tm=setTimeout(()=>done(null),15000);
+ v.preload='auto';v.muted=1;v.playsInline=1;v.setAttribute('playsinline','');v.setAttribute('muted','');
+ const grab=()=>{try{const W=v.videoWidth,H=v.videoHeight;if(!W||!H)return done(null);
+   const s=Math.min(1,900/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*s);c.height=Math.round(H*s);
+   c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+   c.toBlob(b=>{clearTimeout(tm);done(b)},'image/jpeg',.82)}catch(e){done(null)}};
+ v.onloadeddata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/10)}catch(e){done(null)}};
+ v.onseeked=grab;
+ v.onerror=()=>done(null);
+ v.src=u})}
+async function bkGo(){
+ if(BKBUSY)return say('في رفع شغال، استني لحد ما يخلص',1);
+ if(!BKQ.length)return say('اختاري ملفات الأول',1);
+ const bad=BKQ.find(x=>!x.k);if(bad)return say('نوع غير مدعوم: '+bad.f.name,1);
+ const sec=$('#bkSec').value,btn=$('#bkBtn'),P=$('#bkProg');
+ BKBUSY=1;window.UPL=1;try{await wl(true)}catch(e){}
+ if(btn)btn.disabled=true;
+ try{
+  const totalRaw=BKQ.reduce((s,x)=>s+x.f.size,0);
+  if(P)P.textContent='بشوف المساحة ...';
+  const sp=await bkSpace(totalRaw);
+  if(!sp.repo)throw new Error('المساحة مش كفاية للدفعة دي ('+sp.msg+'). قسّميها على دفعتين.');
+  const repo=sp.repo,prefix=repo+'/';
+  const entries=[],items=[],PART=4*1024*1024;
+  for(let i=0;i<BKQ.length;i++){
+   const f=BKQ[i].f,k=BKQ[i].k;
+   bkSt(i,'تجهيز ...');
+   const id=Date.now()+'_'+i;
+   if(k==='img'){
+    const big=await bkImg(f,2200,.86),th=await bkImg(f,520,.8);
+    entries.push({path:'media/'+id+'.jpg',mode:'100644',type:'blob',sha:await bkBlob(repo,'media/'+id+'.jpg',big,p=>bkSt(i,'رفع الصورة '+Math.round(p*100)+'%'))});
+    entries.push({path:'media/'+id+'_t.jpg',mode:'100644',type:'blob',sha:await bkBlob(repo,'media/'+id+'_t.jpg',th)});
+    items.push({sec:'gallery',it:{title:bkTitle(f),url:prefix+'media/'+id+'.jpg',th:prefix+'media/'+id+'_t.jpg'}});
+   }else{
+    const ext=(f.name.split('.').pop()||'').toLowerCase();
+    const nm='media/'+id+'.'+(ext||'mp4');
+    let cov=null;
+    if(k==='vid'){bkSt(i,'بجهّز الغلاف ...');cov=await bkCover(f)}
+    if(cov)entries.push({path:'media/'+id+'.jpg',mode:'100644',type:'blob',sha:await bkBlob(repo,'media/'+id+'.jpg',cov)});
+    const np=Math.max(1,Math.ceil(f.size/PART)),sz=[];
+    for(let p=0;p<np;p++){
+     const sl=f.slice(p*PART,Math.min(f.size,(p+1)*PART)),path=np>1?nm+'.p'+p:nm;
+     const sha=await bkBlob(repo,path,sl,q=>bkSt(i,'رفع '+Math.round((p+q)/np*100)+'%'));
+     entries.push({path:path,mode:'100644',type:'blob',sha:sha});sz.push(sl.size)}
+    const it={title:bkTitle(f),url:prefix+nm};
+    if(np>1){it.parts=np;it.sz=sz}
+    it.mime=f.type||(k==='vid'?'video/mp4':'audio/mpeg');
+    if(cov)it.th=prefix+'media/'+id+'.jpg';
+    items.push({sec:sec,it:it})}
+   bkSt(i,'تم الرفع');
+   if(P)P.textContent='خلصت '+i+' من '+BKQ.length}
+  if(P)P.textContent='بتحفظ كل الملفات في كوميت واحد ...';
+  await bkCommit(repo,entries,'bulk add '+items.length+' files');
+  DATA.sections=DATA.sections||{};
+  items.forEach(o=>{(DATA.sections[o.sec]=DATA.sections[o.sec]||[]).push(o.it)});
+  if(P)P.textContent='بحفظ البيانات ...';
+  await save('إضافة جماعية: '+items.length+' ملف');
+  if(P)P.innerHTML='<b>تم ✔ '+items.length+' ملف اتحفظوا في كوميت واحد. هيظهروا في الموقع خلال دقيقة تقريبًا.</b>';
+  BKQ=[];bkDraw();const fi=$('#bkFiles');if(fi)fi.value='';
+ }catch(e){
+  if(P)P.innerHTML='<b style="color:#b3261e">وقف: '+esc(e.message)+'</b> — اللي اترفع خلاص محفوظ، وتقدري تدوسي الزر تاني تكمل.'
+ }finally{BKBUSY=0;window.UPL=0;try{await wl(false)}catch(e){};if(btn)btn.disabled=false}}
+
 const RB='https://api.github.com/repos/'+OWNER+'/';
 async function ghr(p,opt={}){const r=await fetch(RB+p,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
 const ENC=s=>b64(new TextEncoder().encode(s)),DEC=c=>new TextDecoder().decode(unb64(c.replace(/\n/g,'')));
