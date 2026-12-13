@@ -7,14 +7,13 @@
     key: 'BHyvagMWDVZyt9mrNcunHsag2-y7QDK-4558QLfjEp7H99MeCbGWP33HP6XSAH31w5NORTwXk6-spSQjH21t6go',
     minVisits: 2,                  // never on the first load
     snoozeDays: 45,                // after "مش دلوقتي"
-    wa: 'https://whatsapp.com/channel/0029Vb9fepO72WTuuIYPAz0x',  // her WhatsApp channel
-    waDays: 90                     // how long "مش مهتم" hides the channel card
+    wa: 'https://whatsapp.com/channel/0029Vb9fepO72WTuuIYPAz0x'  // her WhatsApp channel
   };
 
   if (window.PUSH_CFG_OVERRIDE) { for (var kk in window.PUSH_CFG_OVERRIDE) CFG[kk] = window.PUSH_CFG_OVERRIDE[kk]; }
 
   var LS = {
-    visits: 'pv', played: 'pl', snooze: 'pn', subscribed: 'ps', waOff: 'wn'
+    visits: 'pv', played: 'pl', snooze: 'pn', subscribed: 'ps'
   };
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
   function num(k){ var v = parseInt(ls(k) || '0', 10); return isNaN(v) ? 0 : v; }
@@ -191,36 +190,13 @@
   }
 
 
-  /* ---------- قناة واتساب: توصل للكل، مش محتاجة إذن ---------- */
-  function onHome(){
-    return !location.hash || location.hash === '#' || location.hash === '#home';
-  }
-  function mountWa(){
-    if (!CFG.wa || !onHome()) { var old = document.getElementById('wacard'); if (old) old.remove(); return; }
-    if (document.getElementById('wacard')) return;
-    if (num(LS.waOff) > now()) return;
-    var host = document.getElementById('app') || document.body;
-    var card = el('<div id="wacard" style="order:8;margin:14px 12px 18px;padding:14px;border:1px solid '+GOLD+';border-radius:16px;background:'+BG+';color:'+TXT+'">' +
-      '<div style="font-weight:700;margin-bottom:6px">قناة واتساب</div>' +
-      '<div style="font-size:14px">كل جديد يوصلك على واتساب على طول، من غير ما تفتح الموقع.</div>' +
-      '<div style="display:flex;gap:8px;margin-top:12px">' +
-        '<a id="wayes" href="'+CFG.wa+'" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:10px;border-radius:12px;background:'+GOLD+';color:#111;font-weight:700;text-decoration:none">افتح القناة</a>' +
-        '<button id="wano" style="flex:1;padding:10px;border-radius:12px;border:1px solid '+MUT+';background:transparent;color:'+TXT+'">مش مهتم</button>' +
-      '</div></div>');
-    host.appendChild(card);
-    card.querySelector('#wano').addEventListener('click', function(){
-      ls(LS.waOff, String(now() + CFG.waDays*86400000));
-      card.remove();
-    });
-  }
-
   function afterDraw(){
     try { mountCard(); } catch(e){}
-    try { mountWa(); } catch(e){}
     try { mountSettingsRow(); } catch(e){}
   }
 
   /* ---------- boot ---------- */
+  try { localStorage.removeItem('wn'); } catch(e){}   /* old WhatsApp-card dismissal flag: feature removed, flag cleared */
   ls(LS.visits, String(num(LS.visits) + 1));
   document.addEventListener('play', function(){ ls(LS.played, '1'); }, true);
 
@@ -232,5 +208,5 @@
   window.addEventListener('hashchange', function(){ setTimeout(afterDraw, 60); });
   setTimeout(afterDraw, 400);
 
-  window.PushUI = {decide: decide, state: state, subscribe: subscribe, unsubscribe: unsubscribe, cfg: CFG, mount: afterDraw, mountWa: mountWa};
+  window.PushUI = {decide: decide, state: state, subscribe: subscribe, unsubscribe: unsubscribe, cfg: CFG, mount: afterDraw};
 })();
