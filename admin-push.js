@@ -1,17 +1,22 @@
 /* لوحة التحكم: إشعارات الموقع (worker + مفتاح الإرسال).
    تُحمَّل من admin.html. لا تعمل شيئًا قبل أن يُلصق رابط الـworker ومفتاح الإرسال. */
 (function(){
-  var LS = {url:'purl', sec:'psec', auto:'pauto', title:'ptitle', body:'pbody'};
+  var LS = {url:'purl', auto:'pauto', title:'ptitle', body:'pbody'};
   function get(k, d){ try{ var v = localStorage.getItem(k); return v === null ? (d||'') : v; }catch(e){ return d||''; } }
   function set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-  function cfg(){ return {url: get(LS.url).replace(/\/$/,''), sec: get(LS.sec), auto: get(LS.auto, '1') === '1',
+  function token(){
+    try{ var a = sessionStorage && sessionStorage.getItem('t'); if (a) return a; }catch(e){}
+    try{ var b = localStorage && localStorage.getItem('t'); if (b) return b; }catch(e){}
+    return '';
+  }
+  function cfg(){ return {url: get(LS.url).replace(/\/$/,''), auto: get(LS.auto, '1') === '1',
                           title: get(LS.title, 'جديد على الموقع'), body: get(LS.body, 'نزل جديد على موقع القارئ محمد أحمد حسن، افتحوا وشوفوا.')}; }
-  function on(){ return !!(cfg().url && cfg().sec); }
+  function on(){ return !!(cfg().url && token()); }
 
   function api(path, opts){
     var c = cfg();
     opts = opts || {};
-    opts.headers = Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+c.sec}, opts.headers||{});
+    opts.headers = Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+token()}, opts.headers||{});
     return fetch(c.url + path, opts).then(function(r){ return r.json().catch(function(){ return {}; }); });
   }
 
@@ -68,9 +73,10 @@
   function boxHTML(){
     var c = cfg(), ev = todayEvents();
     var setup = on() ? '' :
-      '<p class="sm">لسه مش مربوط. الصقي رابط الـworker ومفتاح الإرسال (مرة واحدة، بيتحفظوا في الجهاز ده بس).</p>' +
-      '<input id="puUrl" dir="ltr" placeholder="https://....workers.dev"><input id="puSec" dir="ltr" placeholder="مفتاح الإرسال">' +
-      '<button onclick="AP.saveCfg()">حفظ الإعدادات</button>';
+      '<p class="sm">لسه مش مربوط. الصقي رابط الـworker مرة واحدة (بيتحفظ في الجهاز ده بس). الإرسال بيستخدم توكن GitHub اللي في اللوحة، مش مفتاح تاني.</p>' +
+      '<input id="puUrl" dir="ltr" placeholder="https://....workers.dev">' +
+      '<button onclick="AP.saveCfg()">حفظ الإعدادات</button>' +
+      (token() ? '' : '<p class="sm">سجّلي دخول اللوحة الأول عشان الإرسال يشتغل.</p>');
     var main = on() ?
       '<p class="sm">المتابعين: <b id="puCount">...</b></p>' +
       '<p class="sm">عنوان الإشعار</p><input id="puTitle" value="'+esc(c.title)+'">' +
@@ -81,7 +87,7 @@
       '<p class="sm">مناسبات النهاردة</p>' +
       (ev.length ? ev.map(function(e,i){ return '<div class="it"><span>'+esc(e.title)+'</span><button onclick="AP.sendOcc('+i+')">ابعت</button></div>'; }).join('')
                  : '<p class="sm">مفيش مناسبة النهاردة.</p>') +
-      '<p class="sm"><button onclick="AP.reset()">تغيير رابط الـworker أو المفتاح</button></p>' : '';
+      '<p class="sm"><button onclick="AP.reset()">تغيير رابط الـworker</button></p>' : '';
     return '<div class="box" id="pushbox"><h3>🔔 الإشعارات</h3>' + setup + main + '</div>';
   }
 
@@ -93,13 +99,13 @@
   }
 
   window.AP = {
+    _dbg: function(){ return {on: on(), cfg: cfg(), token: token() ? 'set' : 'empty'}; },
     saveCfg: function(){
       var u = (document.getElementById('puUrl')||{}).value || '';
-      var s = (document.getElementById('puSec')||{}).value || '';
-      if (!/^https?:\/\//.test(u) || s.length < 8) return alert('رابط الـworker لازم يبدأ بـ https ومفتاح الإرسال لازم يكون أطول.');
-      set(LS.url, u.trim()); set(LS.sec, s.trim()); redraw();
+      if (!/^https?:\/\//.test(u)) return alert('رابط الـworker لازم يبدأ بـ https');
+      set(LS.url, u.trim()); redraw();
     },
-    reset: function(){ set(LS.url,''); set(LS.sec,''); redraw(); },
+    reset: function(){ set(LS.url,''); redraw(); },
     sendManual: function(){
       var t = (document.getElementById('puTitle')||{}).value || '';
       var b = (document.getElementById('puBody')||{}).value || '';
