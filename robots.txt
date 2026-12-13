@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /owner.html
 
 Sitemap: https://alqari-mohamed-ahmed-hassan.github.io/sitemap.xml
