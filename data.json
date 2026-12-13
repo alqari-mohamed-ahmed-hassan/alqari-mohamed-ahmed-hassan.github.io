@@ -1593,6 +1593,27 @@
      "badge": ""
     }
    ]
+  },
+  {
+   "title": "قائمة تجريبية",
+   "items": [
+    {
+     "label": "رابط تجريبي",
+     "url": "https://example.com",
+     "icon": "web",
+     "badge": ""
+    },
+    {
+     "label": "رابط تاني",
+     "url": "https://example.org",
+     "icon": "web",
+     "badge": ""
+    }
+   ]
+  },
+  {
+   "title": "قائمة فاضية",
+   "items": []
   }
  ]
 }
