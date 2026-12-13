@@ -211,7 +211,7 @@ function lDelL(i){LISTS.splice(i,1);if(!LISTS.length)LISTS=[{title:'قائمة �
 function lMovL(i,d){const k=i+d;if(k<0||k>=LISTS.length)return;const t=LISTS[i];LISTS[i]=LISTS[k];LISTS[k]=t;lDraw()}
 function lSaveAll(){const L=LISTS.map(g=>({title:String(g.title||'').trim(),items:(g.items||[]).filter(it=>it&&(String(it.url||'').trim()||String(it.label||'').trim())).map(it=>({label:String(it.label||'').trim(),url:String(it.url||'').trim(),icon:String(it.icon||'').trim(),badge:String(it.badge||'').trim()}))})).filter(g=>g.title||g.items.length);wrap(async()=>{if(L.length)DATA.lists=L;else delete DATA.lists},'lists').then(()=>say('تم حفظ القوائم. يظهر في الموقع خلال دقيقة تقريبًا.'))}
 function lDraw(){
- const IC=Object.keys(LNKIC).join(' · ');
+ const IC='wachannel · whatsapp · telegram · facebook · tiktok · youtube · instagram · x · web';
  const card=(g,i)=>`<div class="box" style="--ac:#d4a017"><h3>${esc(g.title||'بدون عنوان')}</h3>
  <input value="${esc(g.title||'')}" placeholder="اسم القائمة" onchange="lSetT(${i},this.value)">
  <p class="sm">الأيقونات: ${IC}</p>
