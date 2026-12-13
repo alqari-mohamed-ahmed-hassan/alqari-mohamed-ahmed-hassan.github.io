@@ -21,6 +21,7 @@ input[type=checkbox]{width:auto;margin:0 4px}.it input[data-t]{width:70%}input[t
 #tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #tabs .tb{flex:1 1 30%;width:auto;margin:0;padding:10px 4px;font-size:16px;border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 30%,#141414);box-shadow:none}
 #tabs .tb.on{background:var(--ac);color:#fff;font-weight:700}
+#tabs .tgh{flex:1 1 100%;margin:8px 0 0;padding:2px 2px 4px;font-size:15px;font-weight:700;color:#d4a017;border-bottom:1px solid #2b2b2b;letter-spacing:.3px}
 .box[data-tab]{border:2px solid var(--ac);border-top-width:8px;border-radius:16px;padding:12px;background:color-mix(in srgb,var(--ac) 12%,#141414)}
 .box[data-tab] h3{color:var(--ac);filter:brightness(1.25);font-size:20px;margin-top:4px}
 .box[data-tab] input,.box[data-tab] textarea,.box[data-tab] select{border-color:var(--ac)}
@@ -150,7 +151,20 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  TABS.forEach((t,i)=>t[2].forEach(j=>{bx[j].style.setProperty('--ac',t[1]);bx[j].dataset.tab=i}));
  let bar=document.getElementById('tabs');if(!bar){bar=document.createElement('div');bar.id='tabs';$('#c').prepend(bar)}
  bar.innerHTML=TABS.map((t,i)=>`<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0);${i==5?'loadStats()':''}">${t[0]}</button>`).join('');
- bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#a855f7;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#design">🖼 تصميمات جاهزة</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
+ const _ch=[...bar.children];
+ const _H=h=>{const d=document.createElement('div');d.className='tgh';d.textContent=h;return d};
+ bar.insertBefore(_H('المحتوى'),_ch[0]);
+ bar.insertBefore(_H('التصميم'),_ch[3]);
+ _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#a855f7;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#design">🖼 تصميمات جاهزة</a>');
+ _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');
+ _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');
+ bar.insertBefore(_H('الأرقام'),_ch[5]);
+ bar.insertAdjacentHTML('beforeend','<div class="tgh">الإدارة</div>');
+ bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");
+ bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
+ bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
+ bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
+ bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
  $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button class="pr" onclick="usePre('${n}')">${n}</button>`).join('');
