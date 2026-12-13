@@ -1545,5 +1545,54 @@
   "note": "",
   "tiktok": "https://www.tiktok.com/@mohamed51127"
  },
- "defaultPal": "d2"
+ "defaultPal": "d2",
+ "lists": [
+  {
+   "title": "القنوات والصفحات",
+   "items": [
+    {
+     "label": "قناة الواتساب",
+     "url": "https://whatsapp.com/channel/0029Vb9fepO72WTuuIYPAz0x",
+     "icon": "wachannel",
+     "badge": ""
+    },
+    {
+     "label": "تيليجرام",
+     "url": "https://t.me/mohamedAhmed0120",
+     "icon": "telegram",
+     "badge": "رسمي"
+    },
+    {
+     "label": "فيسبوك",
+     "url": "https://www.facebook.com/share/1J5a7Po7Na/",
+     "icon": "facebook",
+     "badge": "رسمي"
+    },
+    {
+     "label": "تيك توك الرسمي",
+     "url": "https://www.tiktok.com/@mohamed646456",
+     "icon": "tiktok",
+     "badge": "رسمي"
+    },
+    {
+     "label": "تيك توك — أحد المحبين",
+     "url": "https://www.tiktok.com/@mohamed51127",
+     "icon": "tiktok",
+     "badge": ""
+    },
+    {
+     "label": "الرئيسية",
+     "url": "./",
+     "icon": "web",
+     "badge": ""
+    },
+    {
+     "label": "سياسة الخصوصية",
+     "url": "privacy.html",
+     "icon": "web",
+     "badge": ""
+    }
+   ]
+  }
+ ]
 }
