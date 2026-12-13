@@ -1579,18 +1579,6 @@
      "url": "https://www.tiktok.com/@mohamed51127",
      "icon": "tiktok",
      "badge": ""
-    },
-    {
-     "label": "الرئيسية",
-     "url": "./",
-     "icon": "web",
-     "badge": ""
-    },
-    {
-     "label": "سياسة الخصوصية",
-     "url": "privacy.html",
-     "icon": "web",
-     "badge": ""
     }
    ]
   }
