@@ -574,10 +574,10 @@ const files=OWN()?('<div class="row" onclick="location.hash=\'storage\'"><div cl
 const secu=OWN()?('<div class="row" onclick="forgetTK()"><div class="n">🔑</div>امسحي التوكن من الجهاز<span class="hint">التوكن محفوظ في الجهاز ده بس</span></div>'):'';
 return head('الإعدادات',1)+'<div class="list">'+
 (OWN()?'<div class="row" onclick="goPanel()"><div class="n">⚙</div><span style="flex:1">لوحة التحكم</span><span class="hint">تعديل الموقع كله من هنا</span></div>':'')+
-secRow('look','🎨','المظهر','الألوان · حجم الخط · نوع الخط · التصميمات',look)+
-(cont?secRow('cont','📚','المحتوى','النصوص والترتيب · المناسبات · الأذكار',cont):'')+
-(files?secRow('files','💾','الملفات والمساحة','المساحة · صيانة وأمان · فحص الموقع',files):'')+
-(secu?secRow('sec','🔑','الأمان','التوكن على الجهاز',secu):'')+
+secRow('look','🎨','المظهر','الألوان والخط والتصميم',look)+
+(cont?secRow('cont','📚','المحتوى','النصوص والمناسبات والأذكار',cont):'')+
+(files?secRow('files','💾','الملفات والمساحة','المساحة والصيانة',files):'')+
+(secu?secRow('sec','🔑','الأمان','التوكن',secu):'')+
 '</div>'};
 window.addEventListener('hashchange',navSync);setTimeout(navSync,0);
 
