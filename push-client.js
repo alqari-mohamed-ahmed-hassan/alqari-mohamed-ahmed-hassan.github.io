@@ -114,7 +114,7 @@
   }
   function cardHTML(kind){
     var iosLine = '<div class="hint" style="color:'+MUT+';font-size:13px;margin-top:6px">آيفون: اضغطي زر المشاركة في سفاري، اختاري «إضافة إلى الشاشة الرئيسية»، وبعدين افتحي الأيقونة ووافقي على الإشعارات.</div>';
-    return '<div id="pushcard" style="margin:14px 12px 18px;padding:14px;border:1px solid '+GOLD+';border-radius:16px;background:'+BG+';color:'+TXT+'">' +
+    return '<div id="pushcard" style="order:8;margin:14px 12px 18px;padding:14px;border:1px solid '+GOLD+';border-radius:16px;background:'+BG+';color:'+TXT+'">' +
       '<div style="font-weight:700;margin-bottom:6px">تفعيل الإشعارات</div>' +
       '<div style="font-size:14px;color:'+TXT+'">خليك أول من يعرف لما ينزل جديد أو تيجي مناسبة.</div>' +
       (kind === 'ios_install' ? iosLine : '') +
@@ -200,7 +200,7 @@
     if (document.getElementById('wacard')) return;
     if (num(LS.waOff) > now()) return;
     var host = document.getElementById('app') || document.body;
-    var card = el('<div id="wacard" style="margin:14px 12px 18px;padding:14px;border:1px solid '+GOLD+';border-radius:16px;background:'+BG+';color:'+TXT+'">' +
+    var card = el('<div id="wacard" style="order:8;margin:14px 12px 18px;padding:14px;border:1px solid '+GOLD+';border-radius:16px;background:'+BG+';color:'+TXT+'">' +
       '<div style="font-weight:700;margin-bottom:6px">قناة واتساب</div>' +
       '<div style="font-size:14px">كل جديد يوصلك على واتساب على طول، من غير ما تفتح الموقع.</div>' +
       '<div style="display:flex;gap:8px;margin-top:12px">' +
