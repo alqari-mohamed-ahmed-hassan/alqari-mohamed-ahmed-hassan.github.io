@@ -1405,7 +1405,7 @@
   "streams",
   "quranradio"
  ],
- "defaultTheme": "",
+ "defaultTheme": "dark",
  "events": [
   {
    "title": "رمضان 1448 (متوقع)",
@@ -1476,7 +1476,7 @@
  "note": "",
  "bio": "",
  "design": {
-  "tpl": ""
+  "tpl": "royal"
  },
  "studio": {
   "hn": "1",
@@ -1545,5 +1545,5 @@
   "note": "",
   "tiktok": "https://www.tiktok.com/@mohamed51127"
  },
- "defaultPal": ""
+ "defaultPal": "d2"
 }
