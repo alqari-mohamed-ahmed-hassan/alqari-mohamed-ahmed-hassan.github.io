@@ -265,15 +265,17 @@ async function bkBlob(repo,path,blob,onp){
  parts.push('"}');
  const r=await bkx('POST','https://api.github.com/repos/'+OWNER+'/'+repo+'/git/blobs',new Blob(parts));
  if(!r.sha)throw new Error('مفيش رد من GitHub');return r.sha}
-async function bkSpace(need){
- const bad=[];
+async function bkCan(r){try{await bkx('POST','https://api.github.com/repos/'+OWNER+'/'+r+'/git/blobs',JSON.stringify({content:'AA==',encoding:'base64'}));return true}catch(e){return false}}
+async function bkSpace(need){const bad=[];
  for(const r of ['media1','media2']){
   try{const t=await bkx('GET','https://api.github.com/repos/'+OWNER+'/'+r+'/git/trees/main?recursive=1');
    const used=(t.tree||[]).reduce((s,x)=>s+(x.size||0),0),free=950e6-used;
-   if(free>=need+5e6)return {repo:r,free};
-   bad.push(r+': '+Math.round(free/1e6)+' ميجا')
+   if(free<need+5e6){bad.push(r+': '+Math.round(free/1e6)+' ميجا');continue}
+   if(await bkCan(r))return {repo:r,free};
+   bad.push(r+': مفيش صلاحية كتابة على التوكن');
   }catch(e){bad.push(r+': '+e.message)}
  }
+ if(await bkCan(REPO))return {repo:REPO,free:1e9,alt:1};
  return {repo:'',free:0,msg:bad.join(' · ')}}
 async function bkCommit(repo,entries,msg){
  const base='https://api.github.com/repos/'+OWNER+'/'+repo;
@@ -311,7 +313,7 @@ async function bkGo(){
   if(P)P.textContent='بشوف المساحة ...';
   const sp=await bkSpace(totalRaw);
   if(!sp.repo)throw new Error('المساحة مش كفاية للدفعة دي ('+sp.msg+'). قسّميها على دفعتين.');
-  const repo=sp.repo,prefix=repo+'/';
+  const repo=sp.repo,prefix=(repo===REPO?'':repo+'/');
   const entries=[],items=[],PART=4*1024*1024;
   for(let i=0;i<BKQ.length;i++){
    const f=BKQ[i].f,k=BKQ[i].k;
