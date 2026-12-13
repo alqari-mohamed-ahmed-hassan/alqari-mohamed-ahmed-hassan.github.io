@@ -3,8 +3,8 @@
    While either is empty this file does nothing at all. */
 (function(){
   var CFG = {
-    worker: '',                    // e.g. 'https://alqari-push.example.workers.dev'
-    key: '',                       // VAPID public key, base64url
+    worker: 'https://alqari-push.alqari-b680e4.workers.dev',
+    key: 'BHyvagMWDVZyt9mrNcunHsag2-y7QDK-4558QLfjEp7H99MeCbGWP33HP6XSAH31w5NORTwXk6-spSQjH21t6go',
     minVisits: 2,                  // never on the first load
     snoozeDays: 45,                // after "مش دلوقتي"
     wa: 'https://whatsapp.com/channel/0029Vb9fepO72WTuuIYPAz0x',  // her WhatsApp channel
