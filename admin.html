@@ -496,4 +496,5 @@ function homePanel(){CUR=homePanel;const H=hcfg(),SP=H.splash,QR=H.qr,OC=H.occ,G
 
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}})}
 if(TOKEN){load().then(()=>{ownerSet(true);route()}).catch(()=>{sessionStorage.clear();try{localStorage.removeItem('t')}catch(e){}login()})}else login();
-</script></body></html>
+</script><script src="admin-push.js"></script>
+</body></html>
