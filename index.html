@@ -174,7 +174,7 @@ const NS='qari-mah-8x2k7q9f',AB='https://abacus.jasoncameron.dev/hit/';
 function h32(s){let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)}
 function hit(k){try{if(OWN()||!/github\.io$/.test(location.hostname))return;fetch(AB+NS+'/'+k,{keepalive:true}).catch(()=>{})}catch(e){}}
 const STW='https://alqari-push.alqari-b680e4.workers.dev';
-setTimeout(()=>{try{if(sessionStorage.vs)return;sessionStorage.vs=1;if(OWN())return;const sb=srcOf();fetch(STW+'/s?src='+encodeURIComponent(sb),{keepalive:true,mode:'cors'}).catch(()=>{});geo()}catch(e){}},1500);
+setTimeout(()=>{try{if(sessionStorage.vs)return;sessionStorage.vs=1;if(OWN())return;const sb=srcOf();fetch(STW+'/s?src='+encodeURIComponent(sb)+'&sw='+(screen&&screen.width||0)+'&sh='+(screen&&screen.height||0),{keepalive:true,mode:'cors'}).catch(()=>{});geo()}catch(e){}},1500);
 let sel=0,playing=false;
 function vgrid(prefix,n){return `<div class="vgrid">${Array.from({length:n},(_,i)=>`<div class="vc" onclick="vid('${prefix} ${i+1}')"><div class="th">▶</div><div class="t">${prefix} ${i+1}</div></div>`).join('')}</div><p class="note">الفيديوهات هنا أمثلة، وهتتبدل بفيديوهاتك الحقيقية.</p>`}
 function vid(t){app.innerHTML=head(t,1)+`<div class="vid">▶</div><p class="note">مكان تشغيل الفيديو</p>`;history.replaceState(0,'','#v')}
