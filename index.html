@@ -126,6 +126,22 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 .ocd{background:#0a0a0a;border:2px solid #d9b25f;border-radius:18px;padding:16px 22px;max-width:320px;width:86%;text-align:center;color:#f7f1de;box-shadow:0 0 0 5px #0a0a0a,0 0 0 7px #d9b25f55,0 10px 40px rgba(0,0,0,.6)}.ocd .orn{color:#d9b25f;font-size:16px;letter-spacing:6px}.ocd .ot{margin:10px 0;font-size:20px;line-height:1.7}.ocd .ot b{color:#f3d98e;font-size:22px}.ocd .os{color:#d9b25f;font-size:15px}
 .occh{background:var(--bg);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin:12px 0;text-align:center;color:var(--text);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold),0 6px 18px var(--shadow);cursor:pointer}.occh .orn2{color:var(--gold);font-size:14px;letter-spacing:6px}.occh .oh1{color:var(--gold);font-size:14px;margin-top:4px}.occh .oh2{color:var(--gold2);font-size:22px;line-height:1.5;margin:4px 0}.occh .oh3{color:var(--muted);font-size:14px}.occh .cd{display:flex;justify-content:space-around;margin:10px 0 6px;font-size:24px;color:var(--gold2)}.osec{margin:18px 0 8px;font-size:18px;border-bottom:2px solid;padding-bottom:4px}
 .list>.row{padding:6px 8px;gap:6px;font-size:15px;line-height:1.4;min-height:0}.list>.row .n{width:30px;height:30px;font-size:13px}.list>.row .oc{gap:4px}.list>.row .ocb{width:26px;height:26px;font-size:13px;border-radius:8px}.list>.row:has(.ocb[aria-label="تعديل"]){display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px}.list>.row:has(.ocb[aria-label="تعديل"]) .oc{grid-column:1/-1;margin:0;justify-content:flex-start}
+
+/* --- tidy pass: settings screen + bottom bar (visual only) --- */
+#app .top{display:flex;align-items:center;gap:8px}
+#app .top h2{flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .list>details{margin:0 0 8px !important}
+#app .list>details>summary{list-style:none;padding:12px 14px;min-height:54px;display:flex;align-items:center;gap:10px}
+#app .list>details>summary::-webkit-details-marker{display:none}
+#app .list>details>summary::after{content:'▾';margin-inline-start:auto;color:var(--gold);font-size:13px;line-height:1;opacity:.9;transition:transform .18s}
+#app .list>details[open]>summary::after{transform:rotate(180deg)}
+#app .list>.row{min-height:54px;padding:12px 14px;gap:10px}
+#app .list>.row .hint{margin-inline-start:auto;font-size:12px;opacity:.72;text-align:end;max-width:52%}
+#bnav button{color:var(--muted)}
+#bnav button b{opacity:.85}
+#bnav button.on{background:none;color:var(--gold)}
+#bnav button.on::before{content:'';position:absolute;top:0;inset-inline:26%;height:2px;border-radius:0 0 3px 3px;background:var(--gold)}
+#bnav button.on b{opacity:1}
 </style>
 <link rel="preconnect" href="https://backup.qurango.net" crossorigin><link rel="preconnect" href="https://stream.radiojar.com" crossorigin><link rel="preconnect" href="https://r1.tarat.com:8196" crossorigin></head>
 <body>
