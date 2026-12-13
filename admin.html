@@ -27,10 +27,6 @@ input[type=checkbox]{width:auto;margin:0 4px}.it input[data-t]{width:70%}input[t
 .box[data-tab] button:not(.tb){border-color:var(--ac)}
 
 /* --- tidy pass: tab bar (visual only) --- */
-#tabs{display:block}
-#tabs .tgrp{margin:0 0 14px}
-#tabs .tgh{font-size:12px;letter-spacing:.4px;opacity:.72;margin:0 2px 6px}
-#tabs .tgb{display:flex;flex-wrap:wrap;gap:8px}
 #tabs{gap:8px;align-items:stretch}
 #tabs .tb{flex:0 0 calc((100% - 16px)/3);max-width:calc((100% - 16px)/3);box-sizing:border-box;font-size:13px;line-height:1.3;padding:10px 6px;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;white-space:normal;word-break:break-word}
 #tabs .tb.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
@@ -150,15 +146,38 @@ function logout(){sessionStorage.clear();try{localStorage.removeItem('t')}catch(
 async function refresh(){try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());(await caches.keys()).forEach(k=>caches.delete(k))}catch(e){}location.reload()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TABS=[['المنشورات','#2ea36b',[0]],['فيديو وصوت','#e0524d',[2]],['الصورة والاسم','#e08a2b',[1,3]],['الألوان','#9b5de5',[4]],['أسماء الأزرار','#1fa7b8',[5]],['الإحصائيات','#d4a017',[6]]];
-const GROUPS=[['المحتوى',[['t',0],['t',2],['t',1],['a','#home','🏠 الشاشة الرئيسية'],['a','#s=quranradio','◎ إدارة الإذاعة'],['a','#texts','✎ النصوص والترتيب'],['a','#links','🔗 الروابط']]],['التصميم',[['t',3],['t',4],['a','#design','🖼 تصميمات جاهزة'],['a','#studio','🎛 استوديو التصميم']]],['الأرقام',[['t',5]]],['الإدارة',[['a','#repair','🛠 صيانة وأمان']]]];
 function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelectorAll('#c > .box')];
  TABS.forEach((t,i)=>t[2].forEach(j=>{bx[j].style.setProperty('--ac',t[1]);bx[j].dataset.tab=i}));
  let bar=document.getElementById('tabs');if(!bar){bar=document.createElement('div');bar.id='tabs';$('#c').prepend(bar)}
- const tT=i=>{const t=TABS[i];return `<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0);${i==5?'loadStats()':''}">${t[0]}</button>`};
- const tA=(h,l)=>`<a class="tb" style="--ac:#a8782a;text-decoration:none;color:var(--text)" href="${h}">${l}</a>`;
- bar.innerHTML=GROUPS.map(g=>`<div class="tgrp"><div class="tgh">${g[0]}</div><div class="tgb">${g[1].map(it=>it[0]==='t'?tT(it[1]):tA(it[1],it[2])).join('')}</div></div>`).join('');
- bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
+ bar.innerHTML=TABS.map((t,i)=>`<button class="tb${i==n?' on':''}" style="--ac:${t[1]}" onclick="sessionStorage.tab=${i};tabsUI();scrollTo(0,0);${i==5?'loadStats()':''}">${t[0]}</button>`).join('');
+ bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#a855f7;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#design">🖼 تصميمات جاهزة</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
+function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
+ $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
+ $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button class="pr" onclick="usePre('${n}')">${n}</button>`).join('');
+ $('#tl').innerHTML=Object.keys(TITLES).map(k=>`<div class="it"><input data-t="${k}" value="${esc(DATA.titles[k]||TITLES[k])}"><label class="sm"><input type="checkbox" data-h="${k}" ${DATA.hidden.includes(k)?'':'checked'}> يظهر</label></div>`).join('')}
+function usePre(n){document.querySelectorAll('[data-m=dark]').forEach(i=>i.value=PRE[n][i.dataset.k])}
+function saveColors(){wrap(async()=>{const t={dark:{},light:{}};document.querySelectorAll('[data-m]').forEach(i=>t[i.dataset.m][i.dataset.k]=i.value);DATA.theme=t;DATA.defaultTheme=$('#dm').value},'colors')}
+function resetColors(){wrap(async()=>{DATA.theme={};delete DATA.defaultTheme},'reset colors').then(colorUI)}
+function saveTitles(){wrap(async()=>{const T={};document.querySelectorAll('[data-t]').forEach(i=>{const v=i.value.trim();if(v&&v!=TITLES[i.dataset.t])T[i.dataset.t]=v});DATA.titles=T;DATA.hidden=[...document.querySelectorAll('[data-h]')].filter(i=>!i.checked).map(i=>i.dataset.h)},'titles')}
+function setTexts(){wrap(async()=>{DATA.headline=$('#hl').value.trim();DATA.note=$('#nt').value.trim();DATA.bio=$('#bio').value.trim()},'texts')}
+function lists(){$('#pl').innerHTML=DATA.posts.map((p,i)=>`<div class="it"><span>${p.text.slice(0,40)}</span><button class="x" onclick="delPost(${i})">حذف</button></div>`).join('');
+ $('#phl').innerHTML=DATA.photos.map((p,i)=>`<div class="it"><img class="t" src="${p}">${i?`<button class="x" onclick="mainPhoto(${i})">رئيسية</button>`:'<span class="sm">الرئيسية</span>'}<button class="x" onclick="delPhoto(${i})">حذف</button></div>`).join('');
+ $('#il').innerHTML=Object.entries(DATA.sections).flatMap(([k,a])=>a.map((x,i)=>`<div class="it"><span>${SECS[k]}: ${x.title}</span><button class="x" onclick="delItem('${k}',${i})">حذف</button></div>`)).join('')}
 
+const LKPLAT=[[/tiktok\.com/i,'تيك توك'],[/whatsapp\.com\/channel/i,'قناة واتساب'],[/chat\.whatsapp\.com|wa\.me|whatsapp\.com/i,'واتساب'],[/youtube\.com|youtu\.be/i,'يوتيوب'],[/instagram\.com/i,'إنستجرام'],[/facebook\.com|fb\.com|fb\.me/i,'فيسبوك'],[/x\.com|twitter\.com/i,'إكس'],[/t\.me\/|telegram\./i,'تليجرام']];
+function lkName(u){const s=String(u||'');for(const r of LKPLAT){if(r[0].test(s))return r[1]}let h='';try{h=new URL(s).hostname.replace(/^www\./,'')}catch(e){h=s.replace(/^https?:\/\//,'').split('/')[0]}return h||''}
+let LK=[];
+function linksPanel(){LK=(DATA.links||[]).map(x=>({u:(x&&(x.u||x.url))||''}));if(!LK.length)LK=[{u:'https://www.tiktok.com/@mohamed51127'}];lkDraw()}
+function lkDraw(){
+ const rows=LK.map((x,i)=>`<div class="it" style="display:block"><input value="${esc(x.u)}" placeholder="https://..." onchange="lkSet(${i},this.value)" style="margin-bottom:6px"><div style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span id="lkv${i}" class="sm" style="color:var(--ac,#c084fc)">${esc(lkName(x.u)||'—')}</span><span style="display:flex;gap:4px"><button class="x" onclick="lkUp(${i})">▲</button><button class="x" onclick="lkDn(${i})">▼</button><button class="x" onclick="lkDel(${i})">حذف</button></span></div></div>`).join('');
+ $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px" href="admin.html" onclick="location.hash='';return false">⬅ كل الإعدادات</a></div>
+ <div class="box" style="--ac:#c084fc"><h3>🔗 روابط المنصات</h3>
+ <p class="sm">أضيفي روابطك هنا. الموقع بيتعرف على المنصة من الرابط لوحده ويكتب اسمها ويرسم أيقونتها، مفيش اختيار من قائمة.</p>
+ <div id="lkl">${rows}</div>
+ <button onclick="lkAdd()">＋ إضافة رابط</button>
+ <button onclick="lkSave()">حفظ الروابط</button>
+ <p class="sm">الترتيب هنا هو الترتيب في الموقع. التغيير يظهر خلال دقيقة تقريبًا.</p></div>`;
+}
 function lkSet(i,v){LK[i].u=String(v||'').trim();const e=document.getElementById('lkv'+i);if(e)e.textContent=lkName(LK[i].u)||'—'}
 function lkAdd(){LK.push({u:''});lkDraw()}
 function lkDel(i){LK.splice(i,1);lkDraw()}
