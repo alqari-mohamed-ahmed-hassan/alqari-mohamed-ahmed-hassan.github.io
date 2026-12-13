@@ -159,7 +159,7 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');
  _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');
  bar.insertBefore(_H('الأرقام'),_ch[5]);
- bar.insertAdjacentHTML('beforeend','<div class="tgh">الإدارة</div>');
+ bar.insertAdjacentHTML('beforeend','<div class="tgh">الإدارة</div>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#d4a017;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#lists">🗂 القوائم</a>');
  bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
@@ -198,7 +198,38 @@ function lkDel(i){LK.splice(i,1);lkDraw()}
 function lkUp(i){if(i<1)return;const t=LK[i-1];LK[i-1]=LK[i];LK[i]=t;lkDraw()}
 function lkDn(i){if(i>LK.length-2)return;const t=LK[i+1];LK[i+1]=LK[i];LK[i]=t;lkDraw()}
 function lkSave(){const L=LK.map(x=>String(x.u||'').trim()).filter(u=>/^https?:\/\//i.test(u)).map(u=>({u:u}));wrap(async()=>{if(L.length)DATA.links=L;else delete DATA.links},'links').then(()=>say('تم حفظ الروابط. يظهر في الموقع خلال دقيقة تقريبًا.'))}
-let CUR=lists;const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
+
+let LISTS=[];
+function listsEditor(){LISTS=JSON.parse(JSON.stringify(DATA.lists||[]));if(!LISTS.length)LISTS=[{title:'قائمة جديدة',items:[]}];lDraw()}
+function lSetT(i,v){LISTS[i].title=String(v||'').trim();lDraw()}
+function lSetI(i,j,k,v){LISTS[i].items[j][k]=String(v||'').trim()}
+function lAdd(i){LISTS[i].items=LISTS[i].items||[];LISTS[i].items.push({label:'',url:'',icon:'',badge:''});lDraw()}
+function lDel(i,j){LISTS[i].items.splice(j,1);lDraw()}
+function lMov(i,j,d){const a=LISTS[i].items;const k=j+d;if(k<0||k>=a.length)return;const t=a[j];a[j]=a[k];a[k]=t;lDraw()}
+function lNew(){LISTS.push({title:'قائمة جديدة',items:[]});lDraw()}
+function lDelL(i){LISTS.splice(i,1);if(!LISTS.length)LISTS=[{title:'قائمة جديدة',items:[]}];lDraw()}
+function lMovL(i,d){const k=i+d;if(k<0||k>=LISTS.length)return;const t=LISTS[i];LISTS[i]=LISTS[k];LISTS[k]=t;lDraw()}
+function lSaveAll(){const L=LISTS.map(g=>({title:String(g.title||'').trim(),items:(g.items||[]).filter(it=>it&&(String(it.url||'').trim()||String(it.label||'').trim())).map(it=>({label:String(it.label||'').trim(),url:String(it.url||'').trim(),icon:String(it.icon||'').trim(),badge:String(it.badge||'').trim()}))})).filter(g=>g.title||g.items.length);wrap(async()=>{if(L.length)DATA.lists=L;else delete DATA.lists},'lists').then(()=>say('تم حفظ القوائم. يظهر في الموقع خلال دقيقة تقريبًا.'))}
+function lDraw(){
+ const IC=Object.keys(LNKIC).join(' · ');
+ const card=(g,i)=>`<div class="box" style="--ac:#d4a017"><h3>${esc(g.title||'بدون عنوان')}</h3>
+ <input value="${esc(g.title||'')}" placeholder="اسم القائمة" onchange="lSetT(${i},this.value)">
+ <p class="sm">الأيقونات: ${IC}</p>
+ ${(g.items||[]).map((it,j)=>`<div class="it" style="display:block">
+   <input value="${esc(it.label||'')}" placeholder="الاسم" onchange="lSetI(${i},${j},'label',this.value)" style="margin-bottom:6px">
+   <input value="${esc(it.url||'')}" placeholder="https://..." onchange="lSetI(${i},${j},'url',this.value)" style="margin-bottom:6px">
+   <div style="display:flex;gap:6px;margin-bottom:6px"><input value="${esc(it.icon||'')}" placeholder="أيقونة" onchange="lSetI(${i},${j},'icon',this.value)"><input value="${esc(it.badge||'')}" placeholder="شارة مثل رسمي" onchange="lSetI(${i},${j},'badge',this.value)"></div>
+   <div style="display:flex;gap:4px;justify-content:flex-end"><button class="x" onclick="lMov(${i},${j},-1)">▲</button><button class="x" onclick="lMov(${i},${j},1)">▼</button><button class="x" onclick="lDel(${i},${j})">حذف</button></div></div>`).join('')}
+ <button onclick="lAdd(${i})">＋ إضافة عنصر</button>
+ <div style="display:flex;gap:6px;margin-top:6px"><button class="x" onclick="lMovL(${i},-1)">▲ القائمة</button><button class="x" onclick="lMovL(${i},1)">▼ القائمة</button><button class="x" onclick="lDelL(${i})">حذف القائمة</button></div></div>`;
+ $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:#d4a017;text-decoration:none;text-align:center;display:block;padding:10px" href="admin.html" onclick="location.hash='';return false">⬅ كل الإعدادات</a></div>
+ <p class="sm">كل قائمة تظهر كبطاقة في آخر الصفحة الرئيسية. القائمة الفاضية مش هتظهر في الموقع.</p>
+ ${LISTS.map(card).join('')}
+ <button onclick="lNew()">＋ قائمة جديدة</button>
+ <button onclick="lSaveAll()">حفظ القوائم</button>`;
+}
+
+let CUR=lists;const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#lists'){CUR=()=>{};listsEditor();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
 async function wrap(f,m){try{await f();await save(m);CUR()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});CUR()}}
 addEventListener('hashchange',()=>{if(TOKEN&&DATA)route()});
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
