@@ -164,7 +164,7 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
- bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}}
+ bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
  $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button class="pr" onclick="usePre('${n}')">${n}</button>`).join('');
