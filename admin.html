@@ -55,6 +55,8 @@ async function loadStats(){const el=$('#stt');el.innerHTML='<p class="sm">جار
  const SD=(ST.days||[]).slice();const td=SD.length?SD[SD.length-1]:{v:0,u:0,s:{}};const wmx=Math.max(1,...SD.map(x=>x.v||0));
  const agg={};SD.forEach(d=>Object.entries(d.s||{}).forEach(([k,o])=>{agg[k]=agg[k]||{v:0,u:0};agg[k].v+=o.v||0;agg[k].u+=o.u||0}));
  const srcRows=Object.entries(agg).filter(([k,o])=>o.v||o.u).sort((a,b)=>b[1].u-a[1].u);
+ const dagg={};SD.forEach(d=>Object.entries(d.dv||{}).forEach(([k,o])=>{dagg[k]=dagg[k]||{v:0,u:0};dagg[k].v+=o.v||0;dagg[k].u+=o.u||0}));
+ const devRows=Object.entries(dagg).filter(x=>(x[1].u||0)>=1).sort((a,b)=>b[1].u-a[1].u);
  const SRCNAME=k=>{const f=SRCS.find(x=>x[0]===k);return f?f[1]:k};
  const days=[...Array(7)].map((_,i)=>new Date(Date.now()-i*864e5).toISOString().slice(0,10));
  const secs=Object.keys(TITLES),items=[];Object.entries(DATA.sections||{}).sort((x,y)=>(y[0]=='quranradio')-(x[0]=='quranradio')).forEach(([k,a])=>(a||[]).forEach(x=>{if(x.url)items.length<8&&items.push({t:x.title,k,h:h32(x.url)})}));
@@ -69,6 +71,7 @@ async function loadStats(){const el=$('#stt');el.innerHTML='<p class="sm">جار
  el.innerHTML=`<div style="display:flex;gap:8px;margin:8px 0">${card(td.u,'زوار اليوم')}${card(td.v,'مشاهدات اليوم')}</div>
  <h4>آخر 7 أيام (مشاهدات · زوار)</h4>${SD.map(d=>`<div class="it" style="gap:8px"><span style="min-width:90px" dir="ltr">${d.d.slice(5)}</span><span style="flex:1;background:#a8782a33;border-radius:6px;height:12px"><span style="display:block;height:12px;border-radius:6px;background:#a8782a;width:${Math.round((d.v||0)/wmx*100)}%"></span></span><b>${d.v||0}</b><b class="sm" style="min-width:34px;text-align:center">${d.u||0}</b></div>`).join('')}
  <h4>مصادر الزيارة</h4><div class="it" style="gap:8px"><span style="flex:1"></span><b class="sm">زوار</b><b class="sm">مشاهدات</b></div>${srcRows.length?srcRows.map(r=>`<div class="it"><span>${esc(SRCNAME(r[0]))}</span><b>${r[1].u}</b><b>${r[1].v}</b></div>`).join(''):'<p class="sm">لسه مفيش زوار بعد الفلتر. الرقم بيظهر أول ما حد حقيقي يفتح الموقع.</p>'}
+ <h4>أجهزة الزوار</h4><div class="it" style="gap:8px"><span style="flex:1"></span><b class="sm">زوار</b><b class="sm">مشاهدات</b></div>${devRows.length?devRows.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1].u}</b><b>${r[1].v}</b></div>`).join(''):'<p class="sm">لسه مفيش أجهزة مسجلة بعد الفلتر.</p>'}
  <p class="sm" style="border:1.5px solid #d4a01755;border-radius:10px;padding:8px;margin:8px 0">الأرقام فوق <b>زوار ومشاهدات حقيقية</b>: البوتات ومحركات البحث وأجهزة المالك مستبعدة، والزائر بيتعد مرة واحدة في اليوم. الفلتر شغال من ${esc(ST.since||'2026-12-13')}. الأرقام القديمة (إجمالي الزيارات وعدد المستخدمين) كانت قبل الفلتر وفيها بوتات، فمش دقيقة. المصدر بيتحدد بدقة لما الرابط فيه <span dir="ltr">?src=</span>؛ غير كده بيعتمد على اللي المتصفح بيبعته، وواتساب وتيك توك غالبًا بيخفوا المصدر فبيتسجلوا "مباشر".</p>
  <h4>أكتر الأقسام فتحًا</h4>${rows(sr)}<h4>أكتر الإذاعات والتلاوات تشغيلًا</h4>${rows(pr)}
  <p class="sm">أرقام الأقسام والتشغيل من أول ما الموقع اتعمل، وبتتعد لأول 8 تسجيلات.</p>
