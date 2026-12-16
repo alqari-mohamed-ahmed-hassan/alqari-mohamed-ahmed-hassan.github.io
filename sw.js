@@ -1,4 +1,4 @@
-const C='qari-v32';
+const C='qari-v33';
 
 const SZ=new Map();async function hl(f,i){try{const r=await fetch(f+'.p'+i,{cache:'no-store'});if(!r.ok)return 0;return (await r.arrayBuffer()).byteLength}catch(e){return 0}}async function rsz(f,n){const a=[];for(let s=0;s<n;s+=8){const ch=await Promise.all(Array.from({length:Math.min(8,n-s)},function(_,j){return hl(f,s+j)}));a.push.apply(a,ch)}if(!a.every(function(x){return x>0}))throw 0;return a}
 async function szs(f,n,sp){const k=f+'|'+n;if(SZ.has(k))return SZ.get(k);let a=null;if(sp){const t=sp.split(',').map(Number);if(t.length==n&&t.every(x=>x>0))a=t}
