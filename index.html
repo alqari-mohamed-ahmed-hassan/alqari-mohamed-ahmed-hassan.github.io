@@ -365,10 +365,10 @@ if(b.bd)L.push('من مواليد '+b.bd.split('-').map(Number).join('/')+' م'+
 if(b.gr)L.push('ونشأ '+b.gr+'.');
 L.push('رحمه الله رحمة واسعة وأسكنه فسيح جناته');return L.join('\n')}
 function occMsg(e){const x=e.e0;if(!x||e.c!='d'||e.nd!=occTD())return '';return occBody(x,e.n)}
-function ocAuHTML(e){const a=(e.b||{}).au;if(!a||!a.u)return '';const t=a.t?esc(a.t):'تلاوة قصيرة';const c=a.c?'<div class="ocauc">'+esc(a.c)+'</div>':'';
+function ocAuHTML(e){const a=((e.e0||e).b||{}).au;if(!a||!a.u)return '';const t=a.t?esc(a.t):'تلاوة قصيرة';const c=a.c?'<div class="ocauc">'+esc(a.c)+'</div>':'';
 return '<div class="ocau"><div class="ocaut">🎧 '+t+'</div><audio controls preload="none" playsinline src="'+esc(a.u)+'" onerror="ocAuFail(this)"></audio>'+c+'</div>'}
 function ocAuFail(el){const b=el.parentNode;if(!b)return;el.remove();const d=document.createElement('div');d.className='ocauc';d.textContent='التلاوة مش بتفتح دلوقتي. جرّبي تاني بعد شوية.';b.appendChild(d)}
-function occMsgHTML(e,m){const a=(e.b||{}).au||{},au=ocAuHTML(e);const cb='<button class="ocmb" onclick="event.stopPropagation();occCp(this)">📋 نسخ</button>';
+function occMsgHTML(e,m){const a=((e.e0||e).b||{}).au||{},au=ocAuHTML(e);const cb='<button class="ocmb" onclick="event.stopPropagation();occCp(this)">📋 نسخ</button>';
 if(!au)return '<div class="ocm"><div class="ocmt">'+esc(m)+'</div>'+cb+'</div>';
 const P=m.split('\n');let k=P.length;const p=a.p;
 if(p==='s')k=0;else if(p!==undefined&&p!==null&&p!==''&&p!=='e'){const q=parseInt(p);if(q>=0)k=Math.min(P.length,q)}
