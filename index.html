@@ -349,29 +349,64 @@ const T=new Set(o.map(x=>x.title));(D.events||[]).forEach(e=>{if(T.has(e.title)|
 const OCN={r:['☾ رمضان والأعياد','var(--gold2)'],n:['✦ مناسبات وأيام مميزة','#4fb39a'],d:['❖ ذكرى وفاة الأئمة والقراء','#b48ad9'],c:['✎ مناسبات أضفتِها','#e0866b']};
 const fdt=nd=>new Date(nd+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const dleft=nd=>Math.round((new Date(nd+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
-(()=>{const st=document.createElement('style');st.id='ocmst';st.textContent=".ocm{margin-top:8px;border:1px dashed var(--gold);border-radius:12px;padding:8px 10px;text-align:right;background:rgba(0,0,0,.18)}.ocmt{white-space:pre-wrap;font-size:14px;line-height:1.8;color:var(--text);font-weight:400}.ocmb{margin-top:6px;background:linear-gradient(180deg,var(--card),var(--card2));color:var(--gold2);border:1.5px solid var(--gold);border-radius:10px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}";document.head.appendChild(st)})();
+(()=>{const st=document.createElement('style');st.id='ocmst';st.textContent=".ocm{margin-top:8px;border:1px dashed var(--gold);border-radius:12px;padding:8px 10px;text-align:right;background:rgba(0,0,0,.18)}.ocmt{white-space:pre-wrap;font-size:14px;line-height:1.8;color:var(--text);font-weight:400}.ocau{margin:9px 0;padding:8px 10px;border:1px solid var(--gold);border-radius:12px;background:rgba(0,0,0,.22)}.ocau audio{width:100%;max-width:100%;height:40px;display:block}.ocaut{font-size:13px;color:var(--gold2);margin-bottom:6px}.ocauc{font-size:11.5px;opacity:.75;margin-top:6px;line-height:1.6}.ocmb{margin-top:6px;background:linear-gradient(180deg,var(--card),var(--card2));color:var(--gold2);border:1.5px solid var(--gold);border-radius:10px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}";document.head.appendChild(st)})();
 const OCW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function occTD(){try{const q=new URLSearchParams(location.search).get('sim');if(q&&/^\d{4}-\d\d-\d\d$/.test(q))return q;return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return ISO(new Date())}}
 function occHj(Y,M,D){try{const p={};new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}).formatToParts(new Date(Date.UTC(Y,M-1,D,12))).forEach(x=>p[x.type]=x.value);return (p.relatedYear||p.year)+'/'+p.month+'/'+p.day}catch(e){return ''}}
 function occYMD(x){const b=x.b||{};if(b.gd)return b.gd.split('-').map(Number);if(x.k=='g')return [x.y,x.m,x.d];return null}
-function occMsg(e){const x=e.e0;if(!x||e.c!='d'||e.nd!=occTD())return '';const b=x.b||{};if(b.msg)return b.msg.replace(/\{N\}/g,e.n);const q=occYMD(x);if(!q)return '';const [Y,M,D]=q;
+function occBody(x,n){const b=x.b||{};if(b.msg)return b.msg.replace(/\{N\}/g,n);const q=occYMD(x);if(!q)return '';const [Y,M,D]=q;
 const wd=OCW[new Date(Date.UTC(Y,M-1,D,12)).getUTCDay()];let age=b.ag||0;
 if(!age&&b.bd&&b.bd.length>4){const z=b.bd.split('-').map(Number);age=Y-z[0]-((M<z[1]||(M==z[1]&&D<z[2]))?1:0)}
 const hj=b.hj||occHj(Y,M,D);
-const L=[e.n>0?'في مثل هذا اليوم قبل '+e.n+' عامًا':'في مثل هذا اليوم','يوم '+wd+' '+Y+'/'+M+'/'+D+' م'];
+const L=[n>0?'في مثل هذا اليوم قبل '+n+' عامًا':'في مثل هذا اليوم','يوم '+wd+' '+Y+'/'+M+'/'+D+' م'];
 if(hj)L.push('الموافق '+hj+' هـ');if(age)L.push('عن عمر ناهز '+age+' عام');L.push('');
 L.push('رحل عنا فضيلة '+(b.ds?b.ds+'/\n':'')+'🍀 '+(b.fn||x.t)+' 🍀');
 if(b.bd)L.push('من مواليد '+b.bd.split('-').map(Number).join('/')+' م'+(b.bp?'، '+b.bp:'')+'.');else if(b.bp)L.push('من مواليد '+b.bp+'.');
 if(b.gr)L.push('ونشأ '+b.gr+'.');
 L.push('رحمه الله رحمة واسعة وأسكنه فسيح جناته');return L.join('\n')}
+function occMsg(e){const x=e.e0;if(!x||e.c!='d'||e.nd!=occTD())return '';return occBody(x,e.n)}
+function ocAuHTML(e){const a=(e.b||{}).au;if(!a||!a.u)return '';const t=a.t?esc(a.t):'تلاوة قصيرة';const c=a.c?'<div class="ocauc">'+esc(a.c)+'</div>':'';
+return '<div class="ocau"><div class="ocaut">🎧 '+t+'</div><audio controls preload="none" playsinline src="'+esc(a.u)+'" onerror="ocAuFail(this)"></audio>'+c+'</div>'}
+function ocAuFail(el){const b=el.parentNode;if(!b)return;el.remove();const d=document.createElement('div');d.className='ocauc';d.textContent='التلاوة مش بتفتح دلوقتي. جرّبي تاني بعد شوية.';b.appendChild(d)}
+function occMsgHTML(e,m){const a=(e.b||{}).au||{},au=ocAuHTML(e);const cb='<button class="ocmb" onclick="event.stopPropagation();occCp(this)">📋 نسخ</button>';
+if(!au)return '<div class="ocm"><div class="ocmt">'+esc(m)+'</div>'+cb+'</div>';
+const P=m.split('\n');let k=P.length;const p=a.p;
+if(p==='s')k=0;else if(p!==undefined&&p!==null&&p!==''&&p!=='e'){const q=parseInt(p);if(q>=0)k=Math.min(P.length,q)}
+const A=P.slice(0,k).join('\n'),B=P.slice(k).join('\n');let h='<div class="ocm">';
+if(A)h+='<div class="ocmt">'+esc(A)+'</div>';h+=au;if(B)h+='<div class="ocmt">'+esc(B)+'</div>';return h+cb+'</div>'}
 function occBox(e){let h='';if(e.c=='d'&&OWN()){const i=OCCB.indexOf(e.e0);if(i>=0)h+='<button class="ocmb" onclick="event.stopPropagation();occEd('+i+')">✎ تعديل رسالة الذكرى</button>'}
-const m=occMsg(e);if(m)h+='<div class="ocm"><div class="ocmt">'+esc(m)+'</div><button class="ocmb" onclick="event.stopPropagation();occCp(this)">📋 نسخ</button></div>';return h}
+const m=occMsg(e);if(m)h+=occMsgHTML(e,m);return h}
 function occEd(i){needTK(()=>{const x=OCCB[i],b=x.b||{},q=occYMD(x),hd=q?occHj(q[0],q[1],q[2]):'';const f=(id,l,v,ph)=>'<p class="hint">'+l+'</p><input id="'+id+'" value="'+esc(v==null?'':String(v))+'" placeholder="'+esc(ph||'')+'">';
-adM('<h3>تعديل رسالة ذكرى الوفاة</h3><p class="hint">الرسالة بتظهر يوم الذكرى بس. غيري أي خانة وبعدين احفظي.</p>'+f('o1','الاسم في الرسالة',b.fn||x.t)+f('o2','الوصف قبل الاسم (مثال: شيخ عموم المقارئ المصرية)',b.ds)+(x.k=='g'?f('o3','سنة الوفاة (ميلادي)',x.y)+f('o4','شهر الوفاة',x.m)+f('o5','يوم الوفاة',x.d):'')+f('o6','التاريخ الهجري (سنة/شهر/يوم). لو فاضي بيتحسب تلقائيًا وممكن يختلف بيوم',b.hj||hd,'1401/1/17')+f('o7','العمر عند الوفاة',b.ag)+f('o8','تاريخ الميلاد (1917-09-17 أو السنة بس)',b.bd)+f('o9','مكان الميلاد (مثال: بقرية كذا، بمحافظة كذا)',b.bp)+f('o10','مكان النشأة (مثال: بمدينة كذا)',b.gr)+'<p class="hint">نص الرسالة كاملًا (اختياري، لو كتبتيه بيتعرض بدل الرسالة الجاهزة. اكتبي {N} مكان عدد السنين وهو بيتحدث كل سنة):</p><textarea id="o11" rows="7" style="width:100%;box-sizing:border-box;background:var(--card2);color:var(--text);border:1.5px solid var(--gold);border-radius:12px;padding:8px;font:inherit">'+esc(b.msg||'')+'</textarea><button class="bw" onclick="occSave('+i+')">حفظ</button>')})}
+const a=b.au||{};
+const nn=Math.max(0,new Date().getFullYear()-(x.k=='g'?+x.y:new Date().getFullYear()));
+const mt=b.msg||occBody(x,nn),P=mt.split('\n').filter(z=>z.trim());
+let po='<option value="s"'+(a.p==='s'?' selected':'')+'>في أول الرسالة</option>';
+P.forEach((z,j)=>{const t=z.trim();po+='<option value="'+(j+1)+'"'+(String(a.p)===String(j+1)?' selected':'')+'>بعد الفقرة '+(j+1)+': '+esc(t.slice(0,30)+(t.length>30?'…':''))+'</option>'});
+po+='<option value="e"'+((a.p===undefined||a.p===null||a.p===''||a.p==='e')?' selected':'')+'>في آخر الرسالة</option>';
+const se='width:100%;box-sizing:border-box;background:var(--card2);color:var(--text);border:1.5px solid var(--gold);border-radius:12px;padding:8px;font:inherit';
+const au='<div style="border:1px dashed var(--gold);border-radius:12px;padding:8px;margin:10px 0"><p class="hint" style="margin-top:0">صوت في الرسالة (اختياري): تلاوة قصيرة بتظهر جوّه الرسالة</p>'+
+(a.u?'<p class="hint">الصوت الحالي: <span dir="ltr">'+esc(a.u)+'</span></p>':'<p class="hint">مفيش صوت دلوقتي.</p>')+
+'<p class="hint">ترفعي ملف صوت من الموبايل (mp3 أفضل حاجة، وأقصى ١٢ ميجا):</p><input id="oau_f" type="file" accept="audio/*">'+
+f('oau_t','اسم التلاوة اللي يظهر فوق المشغل (مثال: تلاوة قصيرة: سورة الضحى)',a.t||'')+
+f('oau_u','أو رابط صوت جاهز (لو عندك رابط)',a.u||'')+
+'<p class="hint">مكان الصوت في الرسالة:</p><select id="oau_p" style="'+se+'">'+po+'</select>'+
+f('oau_c','سطر المصدر تحت المشغل (اختياري)',a.c||'')+
+'<div style="display:flex;gap:8px;margin-top:8px"><button class="bw" style="width:auto;margin:0;padding:6px 12px;font-size:15px" onclick="occPrev('+i+')">👁 معاينة</button><button class="bw" style="width:auto;margin:0;padding:6px 12px;font-size:15px" onclick="occAuClear()">🗑 شيل الصوت</button></div><div id="oau_prev" style="margin-top:8px"></div></div>';
+adM('<h3>تعديل رسالة ذكرى الوفاة</h3><p class="hint">الرسالة بتظهر يوم الذكرى بس. غيري أي خانة وبعدين احفظي.</p>'+f('o1','الاسم في الرسالة',b.fn||x.t)+f('o2','الوصف قبل الاسم (مثال: شيخ عموم المقارئ المصرية)',b.ds)+(x.k=='g'?f('o3','سنة الوفاة (ميلادي)',x.y)+f('o4','شهر الوفاة',x.m)+f('o5','يوم الوفاة',x.d):'')+f('o6','التاريخ الهجري (سنة/شهر/يوم). لو فاضي بيتحسب تلقائيًا وممكن يختلف بيوم',b.hj||hd,'1401/1/17')+f('o7','العمر عند الوفاة',b.ag)+f('o8','تاريخ الميلاد (1917-09-17 أو السنة بس)',b.bd)+f('o9','مكان الميلاد (مثال: بقرية كذا، بمحافظة كذا)',b.bp)+f('o10','مكان النشأة (مثال: بمدينة كذا)',b.gr)+'<p class="hint">نص الرسالة كاملًا (اختياري، لو كتبتيه بيتعرض بدل الرسالة الجاهزة. اكتبي {N} مكان عدد السنين وهو بيتحدث كل سنة):</p><textarea id="o11" rows="7" style="width:100%;box-sizing:border-box;background:var(--card2);color:var(--text);border:1.5px solid var(--gold);border-radius:12px;padding:8px;font:inherit">'+esc(b.msg||'')+'</textarea>'+au+'<button class="bw" onclick="occSave('+i+')">حفظ</button>')})}
+function occPrev(i){try{const x=OCCB[i],b=Object.assign({},x.b||{});const u=((document.getElementById('oau_u')||{}).value||'').trim();const fl=document.getElementById('oau_f');const t=((document.getElementById('oau_t')||{}).value||'').trim();const c=((document.getElementById('oau_c')||{}).value||'').trim();const p=(document.getElementById('oau_p')||{}).value||'e';
+let src=u;if(fl&&fl.files&&fl.files[0])src=URL.createObjectURL(fl.files[0]);
+const pv=document.getElementById('oau_prev');if(!src){pv.innerHTML='<p class="hint">مفيش صوت، الرسالة هتظهر من غيره.</p>';return}
+b.au={u:src,p:p};if(t)b.au.t=t;if(c)b.au.c=c;const m=((document.getElementById('o11')||{}).value)||occBody(x,0);
+pv.innerHTML='<p class="hint">كده هتظهر الرسالة:</p><div class="ocm" style="margin:0">'+occMsgHTML({b:b},m)+'</div>'}catch(e){itFail(e)}}
+function occAuClear(){const u=document.getElementById('oau_u'),f=document.getElementById('oau_f');if(u)u.value='';if(f)f.value='';const pv=document.getElementById('oau_prev');if(pv)pv.innerHTML='<p class="hint">الصوت هيتشال لما تحفظي.</p>'}
 async function occSave(i){try{const x=OCCB[i],g=id=>document.getElementById(id)?document.getElementById(id).value.trim():null;const q=occYMD(x),hd=q?occHj(q[0],q[1],q[2]):'';
 adm('جاري الحفظ ...');const j=await ghx('occasions.json?ref=main&x='+Date.now());const arr=JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g,''))));const k=arr.findIndex(z=>z.t==x.t&&z.c=='d');if(k<0)throw new Error('العنصر مش موجود');const z=arr[k],b=z.b||{};
 const set=(n,v)=>{if(v)b[n]=v;else delete b[n]};set('fn',g('o1')==z.t?'':g('o1'));set('ds',g('o2'));const h=g('o6');set('hj',h==hd?'':h);const a=parseInt(g('o7'));if(a>0)b.ag=a;else delete b.ag;set('bd',g('o8'));set('bp',g('o9'));set('gr',g('o10'));set('msg',g('o11'));
 if(g('o3')!==null){const Y=+g('o3'),M=+g('o4'),D=+g('o5');if(!(Y>=1&&M>=1&&M<=12&&D>=1&&D<=31))throw new Error('تاريخ الوفاة مش صح');z.y=Y;z.m=M;z.d=D}
+const uf=document.getElementById('oau_f'),uu=g('oau_u')||'',ap=g('oau_p')||'e',at=g('oau_t')||'',ac=g('oau_c')||'';
+let src=uu;
+if(uf&&uf.files&&uf.files[0]){const fl=uf.files[0];if(fl.size>12*1024*1024)throw new Error('ملف الصوت أكبر من ١٢ ميجا');let ex=(fl.name.split('.').pop()||'mp3').toLowerCase();if(['mp3','m4a','wav','ogg'].indexOf(ex)<0)ex='mp3';adm('جاري رفع الصوت ...');const pk=PICK(fl.size);if(pk.err)throw new Error(pk.err);const nm=pk.p+'media/'+Date.now()+'.'+ex;await putRetry(nm,fl,'الصوت');src=nm;adm('جاري الحفظ ...')}
+if(src){const A={u:src,p:ap};if(at)A.t=at;if(ac)A.c=ac;b.au=A}else delete b.au;
 z.b=b;await ghx('occasions.json',{method:'PUT',body:JSON.stringify({message:'edit memorial '+z.t,sha:j.sha,content:b64(new TextEncoder().encode(JSON.stringify(arr,null,1))),branch:'main'})});OCCB=arr;itDone('تم الحفظ ✔')}catch(e){itFail(e)}}
 var AZ=[],AZSHA='';
 function azSync(){AZ=AZ.map(function(z,i){var t=document.getElementById('az'+i),s=document.getElementById('as'+i);return t?{t:t.value,s:Math.min(60,Math.max(1,parseFloat(s.value)||5))}:z})}
@@ -383,7 +418,7 @@ function azMv(i,d){azSync();const k=i+d;if(k<0||k>=AZ.length)return;const t=AZ[i
 function azDel(i){azSync();if(!confirm('تحذفي الذكر ده؟'))return;AZ.splice(i,1);azR()}
 function azAdd(){azSync();AZ.push({t:'',s:5});azR();const e=document.getElementById('az'+(AZ.length-1));if(e){e.scrollIntoView({block:'center'});e.focus()}}
 async function azSave(){try{azSync();const L=AZ.filter(z=>z.t.trim()).map(z=>({t:z.t.trim(),s:z.s}));if(!L.length)throw new Error('لازم يفضل ذكر واحد على الأقل');adm('جاري الحفظ ...');const j=await ghx('azkar.json?ref=main&x='+Date.now());await ghx('azkar.json',{method:'PUT',body:JSON.stringify({message:'edit azkar',sha:j.sha,content:b64(new TextEncoder().encode(JSON.stringify(L,null,1))),branch:'main'})});AZ=L;itDone('تم الحفظ ✔')}catch(e){itFail(e)}}
-function occCp(b){const t=b.parentNode.querySelector('.ocmt').textContent;const ok=()=>{b.textContent='✓ تم النسخ';setTimeout(()=>{b.textContent='📋 نسخ'},1800)};
+function occCp(b){const t=[].slice.call(b.parentNode.querySelectorAll('.ocmt')).map(x=>x.textContent).join('\n');const ok=()=>{b.textContent='✓ تم النسخ';setTimeout(()=>{b.textContent='📋 نسخ'},1800)};
 const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove();ok()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function occCard(){const hh=HM();if((hh.hide||{}).occ)return "";const e=occAll()[0];if(!e)return '';{const w=+((D.studio||{}).ow||0);if(w>0&&(new Date(e.nd+'T00:00:00')-new Date())/864e5>w)return ''}return `<div class="occh occ" data-d="${e.nd}T00:00:00" onclick="location.hash='occasions'"><div class="orn2">❖ ✦ ❖</div><div class="oh1">المناسبة القادمة</div><div class="oh2">${esc(e.title)}</div>${e.n>0?`<div class="oh3">الذكرى ${e.n.toLocaleString('ar-EG')}</div>`:''}<div class="oh3">${fdt(e.nd)}${e.h?' · حسب التقويم الهجري':''}</div>${occBox(e)}${((hh.occ||{}).cd===0)?"":'<div class="cd"></div>'}<div class="orn2">❖ ✦ ❖</div></div>`}
