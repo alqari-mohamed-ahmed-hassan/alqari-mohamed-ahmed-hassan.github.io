@@ -405,7 +405,7 @@ const set=(n,v)=>{if(v)b[n]=v;else delete b[n]};set('fn',g('o1')==z.t?'':g('o1')
 if(g('o3')!==null){const Y=+g('o3'),M=+g('o4'),D=+g('o5');if(!(Y>=1&&M>=1&&M<=12&&D>=1&&D<=31))throw new Error('تاريخ الوفاة مش صح');z.y=Y;z.m=M;z.d=D}
 const uf=document.getElementById('oau_f'),uu=g('oau_u')||'',ap=g('oau_p')||'e',at=g('oau_t')||'',ac=g('oau_c')||'';
 let src=uu;
-if(uf&&uf.files&&uf.files[0]){const fl=uf.files[0];if(fl.size>12*1024*1024)throw new Error('ملف الصوت أكبر من ١٢ ميجا');let ex=(fl.name.split('.').pop()||'mp3').toLowerCase();if(['mp3','m4a','wav','ogg'].indexOf(ex)<0)ex='mp3';adm('جاري رفع الصوت ...');const pk=PICK(fl.size);if(pk.err)throw new Error(pk.err);const nm=pk.p+'media/'+Date.now()+'.'+ex;await putRetry(nm,fl,'الصوت');src=nm;adm('جاري الحفظ ...')}
+if(uf&&uf.files&&uf.files[0]){const fl=uf.files[0];if(fl.size>12*1024*1024)throw new Error('ملف الصوت أكبر من ١٢ ميجا');const ex=(fl.name.split('.').pop()||'').toLowerCase();if(!['mp3','m4a','wav','ogg'].includes(ex))throw new Error('اختاري ملف MP3 أو M4A أو WAV أو OGG');adm('جاري رفع الصوت ...');const nm='recitations/'+Date.now()+'-'+crypto.randomUUID()+'.'+ex;await putRetry(nm,fl,'الصوت');src=nm;adm('جاري الحفظ ...')}
 if(src){const A={u:src,p:ap};if(at)A.t=at;if(ac)A.c=ac;b.au=A}else delete b.au;
 z.b=b;await ghx('occasions.json',{method:'PUT',body:JSON.stringify({message:'edit memorial '+z.t,sha:j.sha,content:b64(new TextEncoder().encode(JSON.stringify(arr,null,1))),branch:'main'})});OCCB=arr;itDone('تم الحفظ ✔')}catch(e){itFail(e)}}
 var AZ=[],AZSHA='';
