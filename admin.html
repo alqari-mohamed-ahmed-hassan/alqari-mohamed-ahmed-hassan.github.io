@@ -548,7 +548,7 @@ function homeSave(){wrap(async()=>{const H=hcfg(),g=document.getElementById('go'
  H.hide.tiktok=document.getElementById('hTk').checked?0:1;
  DATA.bio=document.getElementById('hbio').value.trim();
  H.qr={title:document.getElementById('qrt').value.trim(),order:HQ.map(function(i){return (DATA.sections.quranradio||[])[i]}).filter(Boolean).map(function(x){return x.url})};
- H.occ={cd:document.getElementById('occd').checked?1:0};
+ H.occ={cd:document.getElementById('occd').checked?1:0,sec:Math.max(2,Math.min(60,parseInt((document.getElementById('ocsec')||{}).value||'6',10)||6)),day:Math.max(1,Math.min(20,parseInt((document.getElementById('ocday')||{}).value||'1',10)||1))};
  H.grid={order:[].map.call(g.querySelectorAll('.it'),function(e){return e.dataset.k}),hidden:[].filter.call(g.querySelectorAll('.it'),function(e){return !e.querySelector('input').checked}).map(function(e){return e.dataset.k})};
  const nt=document.getElementById('hnt').value.trim();H.note=document.getElementById('hntv').checked?nt:'';H.tiktok=document.getElementById('htt').value.trim();
 },'home')}
@@ -573,6 +573,8 @@ function homePanel(){CUR=homePanel;const H=hcfg(),SP=H.splash,QR=H.qr,OC=H.occ,G
  +'<p class="sm">المحطات وترتيبها</p><div id="qrl"></div></div>';
  h+='<div class="box"><h3>❖ بطاقة المناسبات</h3><label class="sm"><input id="hOc" type="checkbox" '+(HI.occ?'':'checked')+'> تظهر</label>'
  +'<label class="sm"><input id="occd" type="checkbox" '+((OC.cd===0)?'':'checked')+'> العد التنازلي يظهر</label>'
+ +'<p class="sm">تختفي لوحدها بعد كام ثانية</p><input id="ocsec" type="number" min="2" max="60" step="1" value="'+((+OC.sec)||6)+'">'
+ +'<p class="sm">تظهر كام مرة في اليوم</p><input id="ocday" type="number" min="1" max="20" step="1" value="'+((+OC.day)||1)+'">'
  +'<p class="sm">المناسبات اللي أضفتيها</p><div id="evl">'+ev.map(function(e,i){return '<div class="it"><span>'+he(e.title)+' · '+he(e.date)+(e.yearly?' · كل سنة':'')+'</span><button class="x" onclick="evDel('+i+')">حذف</button></div>'}).join('')+'</div>'
  +'<p class="sm">إضافة مناسبة</p><input id="evt" placeholder="الاسم"><input id="evd" type="date"><label class="sm"><input id="evy" type="checkbox"> تتكرر كل سنة</label><button onclick="evAdd()">إضافة</button></div>';
  h+='<div class="box"><h3>🔲 أزرار الأقسام</h3><p class="sm">العلم الأخضر = تظهر. رتّبي بالأسهم.</p><div id="go">'+ord.map(function(k){return '<div class="it" data-k="'+k+'"><span>'+he(GLUB[k]||SECS[k]||k)+'</span><input type="checkbox" '+(hid.indexOf(k)<0?'checked':'')+'><button class="x" onclick="gMv(\''+k+'\',-1)">▲</button><button class="x" onclick="gMv(\''+k+'\',1)">▼</button></div>'}).join('')+'</div></div>';
