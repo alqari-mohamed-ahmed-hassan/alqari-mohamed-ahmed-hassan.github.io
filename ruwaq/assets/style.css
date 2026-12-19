@@ -70,7 +70,7 @@ h1,h2,h3{font-family:'Amiri',serif; line-height:1.4}
 .btn.sm{padding:6px 14px; font-size:13.5px}
 
 /* ===== أقسام ===== */
-section{padding:42px 0; border-bottom:1px solid var(--line); scroll-margin-top:112px}
+section{padding:42px 0; border-bottom:1px solid var(--line); scroll-margin-top:120px}
 section:nth-of-type(even){background:var(--cream)}
 .kicker{display:inline-block; font-size:13px; color:var(--royal); background:var(--royal-soft); border-radius:999px; padding:4px 12px; margin-bottom:12px}
 h2{font-size:var(--f2); margin:0 0 10px}
@@ -139,8 +139,10 @@ a.chip.idx:hover{border-color:var(--royal); color:var(--royal); background:#fff}
 .empty{color:var(--muted); font-size:14px; margin:6px 0 0}
 
 /* بطاقة مستوى في صفحة التخصصية */
+.subjcard,.levelcard{scroll-margin-top:120px}
 .levelcard{background:#fff; border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:12px}
 .levelcard h3{margin:0 0 10px; font-size:var(--f4); color:var(--ink-2)}
+.levelcard .src a{font-weight:600}
 
 /* جداول */
 .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; margin:14px 0}
