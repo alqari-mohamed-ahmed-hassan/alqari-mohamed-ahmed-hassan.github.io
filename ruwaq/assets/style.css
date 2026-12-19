@@ -1,7 +1,7 @@
 :root{
   --bg:#ffffff; --cream:#fbf8f1; --ink:#16232b; --muted:#5d6f7b;
-  --green:#1c7a58; --green-2:#2f9a72; --green-soft:#e9f5ef;
-  --blue:#2563a8; --blue-soft:#eaf2fb;
+  --green:#1d4ed8; --green-2:#3b82f6; --green-soft:#e8eefc;
+  --blue:#0f766e; --blue-soft:#e6f4f2;
   --line:#e8e3d8; --shadow:0 6px 24px rgba(22,35,43,.07);
   --radius:18px;
 }
@@ -36,12 +36,13 @@ nav.main a:hover{background:var(--green-soft); color:var(--green); text-decorati
    radial-gradient(700px 280px at 5% 0%, var(--blue-soft), transparent 70%),
    var(--cream);
    border-bottom:1px solid var(--line); padding:46px 0 40px}
-.hero h1{font-family:'Amiri',serif; font-size:clamp(30px,7vw,48px); line-height:1.35; margin:0 0 10px}
+h1,h2,h3{font-family:'Amiri',serif}
+.hero h1{ font-size:clamp(30px,7vw,48px); line-height:1.35; margin:0 0 10px}
 .hero p.lead{font-size:clamp(16px,4.4vw,19px); color:var(--muted); max-width:60ch; margin:0 0 22px}
 .btns{display:flex; flex-wrap:wrap; gap:10px}
 .btn{display:inline-block; padding:11px 20px; border-radius:999px; font-weight:600; font-size:15px; border:1.5px solid transparent}
 .btn.primary{background:var(--green); color:#fff}
-.btn.primary:hover{background:#166a4c; text-decoration:none}
+.btn.primary:hover{background:#1a43bd; text-decoration:none}
 .btn.ghost{border-color:var(--green); color:var(--green); background:#fff}
 .btn.ghost:hover{background:var(--green-soft); text-decoration:none}
 .updated{display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:13px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px}
@@ -84,7 +85,7 @@ a.card{transition:transform .15s ease, border-color .15s ease}
 table{border-collapse:collapse; width:100%; min-width:0; font-size:15px}
 .tablewrap.wide table{min-width:560px}
 th,td{padding:10px 14px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top}
-th{background:var(--green-soft); color:#14513a; font-weight:700; white-space:nowrap}
+th{background:var(--green-soft); color:#1e3a8a; font-weight:700; white-space:nowrap}
 tr:last-child td{border-bottom:0}
 
 /* lists */
@@ -109,13 +110,13 @@ details[open] summary:before{content:"−"}
 details p{margin:10px 0 0; color:var(--muted)}
 
 /* footer */
-footer.site{background:#12211c; color:#cfe3d9; padding:34px 0; font-size:14.5px}
-footer.site a{color:#a8d8c3}
+footer.site{background:#0f1b33; color:#d6e0f5; padding:34px 0; font-size:14.5px}
+footer.site a{color:#b9cdf7}
 footer.site .cols{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 footer.site h4{margin:0 0 8px; font-size:15px; color:#fff}
 footer.site ul{list-style:none; padding:0; margin:0}
 footer.site li{margin-bottom:6px}
-.fine{margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.15); font-size:13px; color:#9db4a9}
+.fine{margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.15); font-size:13px; color:#a9b8d6}
 
 
 @media (max-width:720px){
@@ -134,7 +135,7 @@ footer.site li{margin-bottom:6px}
 }
 
 /* books + quran additions */
-.subj{font-size:16px; font-weight:700; color:#14513a; margin:22px 0 10px; padding-inline-start:10px; border-inline-start:3px solid var(--green-2)}
+.subj{font-size:16px; font-weight:700; color:#1e3a8a; margin:22px 0 10px; padding-inline-start:10px; border-inline-start:3px solid var(--green-2)}
 .card.book h3{font-size:16.5px; line-height:1.5; margin:0 0 4px}
 .card.book .auth{margin:0 0 10px; font-size:14px; color:var(--muted)}
 .card.book .links{margin:0}
@@ -145,3 +146,21 @@ footer.site li{margin-bottom:6px}
 .mushaf figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; box-shadow:var(--shadow)}
 .mushaf img{display:block; width:100%; height:auto; border-radius:8px}
 .mushaf figcaption{font-size:13px; color:var(--muted); text-align:center; margin-top:8px}
+
+/* stage tree */
+.stagecard{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); margin-bottom:16px}
+.stagecard h2{font-size:clamp(22px,5vw,30px); margin:0 0 6px}
+.stagecard .sub{color:var(--muted); font-size:15px; margin:0 0 14px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{display:inline-block; padding:8px 14px; border-radius:999px; background:var(--green-soft); color:#1e3a8a; font-size:14px; font-weight:600}
+.chip.soon{background:#f1f1f1; color:#8a8a8a; cursor:not-allowed}
+.chip.alt{background:var(--blue-soft); color:#0f5f59}
+.subjbox{border:1px solid var(--line); border-radius:14px; background:#fff; margin-bottom:10px}
+.subjbox summary{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:12px 16px; font-weight:600}
+.subjbox .cnt{font-size:12.5px; color:var(--muted); font-weight:400}
+.subjbox .body{padding:0 16px 14px}
+.mats{list-style:none; padding:0; margin:0}
+.mats li{padding:7px 0; border-bottom:1px dashed var(--line); font-size:14.5px}
+.mats li:last-child{border-bottom:0}
+.mats a{color:#1e3a8a}
+.empty{color:var(--muted); font-size:14px; margin:0}
