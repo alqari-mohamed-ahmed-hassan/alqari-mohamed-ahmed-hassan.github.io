@@ -8,7 +8,7 @@
       '<div class="vwrap" role="dialog" aria-modal="true" aria-labelledby="vtitle">'+
         '<div class="vhead"><span class="vkind" id="vkind">ملف</span><b class="vtitle" id="vtitle"></b>'+
         '<button type="button" class="vclose" id="vclose">إغلاق ✕</button></div>'+
-        '<div class="vbody"><iframe id="vframe" title="عارض المحتوى" allow="fullscreen; encrypted-media; picture-in-picture; autoplay" referrerpolicy="no-referrer" loading="lazy"></iframe></div>'+
+        '<div class="vbody"><iframe id="vframe" title="عارض المحتوى" allow="fullscreen; encrypted-media; picture-in-picture; autoplay" loading="lazy" allowfullscreen></iframe></div>'+
         '<div class="vfoot"><a class="vdl" id="vdl" href="#" rel="noopener" hidden>تنزيل الملف</a>'+
         '<span class="vhint" id="vhint">يُعرض داخل الموقع. وإن لم يظهر فالمصدر يمنع العرض المضمَّن.</span></div>'+
       '</div>';
