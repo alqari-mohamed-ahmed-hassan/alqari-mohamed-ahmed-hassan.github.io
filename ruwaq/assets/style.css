@@ -48,7 +48,7 @@ nav.main a:hover{background:var(--green-soft); color:var(--green); text-decorati
 .dot{width:8px; height:8px; border-radius:50%; background:var(--green-2)}
 
 /* sections */
-section{padding:44px 0; border-bottom:1px solid var(--line)}
+section{padding:44px 0; border-bottom:1px solid var(--line); scroll-margin-top:84px}
 section:nth-of-type(even){background:var(--cream)}
 .kicker{display:inline-block; font-size:13px; letter-spacing:.5px; color:var(--green); background:var(--green-soft); border-radius:999px; padding:4px 12px; margin-bottom:12px}
 h2{font-family:'Amiri',serif; font-size:clamp(24px,5.4vw,34px); margin:0 0 10px; line-height:1.4}
@@ -81,7 +81,8 @@ a.card{transition:transform .15s ease, border-color .15s ease}
 
 /* table */
 .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; margin:14px 0}
-table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px}
+table{border-collapse:collapse; width:100%; min-width:0; font-size:15px}
+.tablewrap.wide table{min-width:560px}
 th,td{padding:10px 14px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top}
 th{background:var(--green-soft); color:#14513a; font-weight:700}
 tr:last-child td{border-bottom:0}
@@ -129,5 +130,5 @@ footer.site li{margin-bottom:6px}
   .hero{padding:34px 0 30px}
   section{padding:34px 0}
   .brand small{display:none}
-  table{min-width:460px}
+  th,td{padding:9px 10px; font-size:14.5px}
 }
