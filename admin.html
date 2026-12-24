@@ -164,6 +164,7 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ramadan">🌙 رمضان</a>');
+ bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#f0b45c;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ocfmt">🎴 كارت المناسبات</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
  bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
@@ -270,7 +271,89 @@ async function rmSave(sha){
 }
 function rmResetLocal(){try{Object.keys(localStorage).filter(k=>k.indexOf('rmp_')===0).forEach(k=>localStorage.removeItem(k));say('اتصفّر على الجهاز ده ✔',1)}catch(e){}}
 
-const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#lists'){CUR=()=>{};listsEditor();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#ramadan'){CUR=()=>{};rmPanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
+/* ===== كارت المناسبات (اللوحة) ===== */
+var OCJ=null,OCSHA='',OCSEL=0;
+async function occPanel(){
+ const c=document.getElementById('c');
+ c.innerHTML='<div class="box"><h3>🎴 كارت المناسبات</h3><p class="sm">بيتحمّل…</p></div>';
+ try{const r=await gh('contents/occasions.json?ref=main');OCSHA=r.sha;OCJ=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}
+ catch(e){c.innerHTML='<div class="box"><h3>🎴 كارت المناسبات</h3><p class="sm">مش قادر أحمّل المناسبات ('+esc(e.message)+'). لازم تكوني داخلة بالتوكن.</p></div>';return}
+ ocRender();
+}
+function ocRender(){
+ const c=document.getElementById('c');
+ let op='';
+ (OCJ||[]).forEach(function(e,i){if(e.c=='c')return;op+='<option value="'+i+'"'+(i==OCSEL?' selected':'')+'>'+(e.c=='d'?'ذكرى: ':'')+esc(e.t)+'</option>'});
+ const e=(OCJ||[])[OCSEL]||{};const b=e.b||{};const se='width:100%;box-sizing:border-box;background:var(--card2);color:var(--text);border:1.5px solid var(--gold);border-radius:12px;padding:8px;font:inherit';
+ const fams=['Cairo','Tajawal','Almarai','Amiri','Noto Naskh Arabic','Noto Kufi Arabic','Scheherazade New','Reem Kufi','El Messiri','Markazi Text','Lateef','Aref Ruqaa'];
+ let fo='<option value="">الافتراضي (زي دلوقتي)</option>';fams.forEach(function(f){fo+='<option value="'+f+'"'+(b.ff===f?' selected':'')+'>'+f+'</option>'});
+ const a=b.au||{};
+ c.innerHTML='<div class="box"><h3>🎴 كارت المناسبات</h3>'+
+ '<p class="sm">اختاري المناسبة، وعدّلي شكل الكارت، وشوفي المعاينة، وبعدين احفظي.</p>'+
+ '<select id="ocsel" style="'+se+'" onchange="OCSEL=+this.value;ocRender()">'+op+'</select>'+
+ '<h4>الصورة الخلفية</h4>'+
+ '<p class="sm">ارفعي صورة من الموبايل (JPG/PNG، أقصى ٥ ميجا) — أو حطي رابط.</p>'+
+ '<input id="ocbg_f" type="file" accept="image/*">'+
+ '<input id="ocbg_u" value="'+esc(b.bg||'')+'" placeholder="أو رابط الصورة" style="'+se+';direction:ltr;margin-top:6px">'+
+ '<h4>الصوت</h4>'+
+ '<p class="sm">صوت الكارت — بيشتغل تلقائي أول ما الموقع يفتح في يوم المناسبة (ولو المتصفح منع، بيبدأ مع أول لمسة).</p>'+
+ '<input id="ocau_f" type="file" accept="audio/*">'+
+ '<input id="ocau_u" value="'+esc(a.u||'')+'" placeholder="أو رابط الصوت" style="'+se+';direction:ltr;margin-top:6px">'+
+ '<input id="ocau_t" value="'+esc(a.t||'')+'" placeholder="اسم الصوت (اختياري)" style="'+se+';margin-top:6px">'+
+ '<h4>الخط</h4>'+
+ '<p class="sm">حجم الخط (بكسل)</p><input id="ocfs" type="number" min="10" max="44" value="'+(b.fs||'')+'" placeholder="16">'+
+ '<p class="sm">نوع الخط</p><select id="ocff" style="'+se+'">'+fo+'</select>'+
+ '<p class="sm">لون الخط</p><input id="ocfc" type="color" value="'+esc(b.fc||'#f7f1de')+'">'+
+ '<button onclick="ocPreview()">👁 تحديث المعاينة</button>'+
+ '<div id="ocprev" style="margin:12px 0"></div>'+
+ '<button onclick="ocSaveB()">حفظ التعديلات</button>'+
+ '<button onclick="ocClearB()">رجوع للشكل الافتراضي</button>'+
+ '</div>';
+ ocPreview();
+}
+function ocPvData(){const g=id=>{const el=document.getElementById(id);return el?el.value:''};
+ return {bg:g('ocbg_u').trim(),fs:g('ocfs').trim(),ff:g('ocff'),fc:g('ocfc'),au:{u:g('ocau_u').trim(),t:g('ocau_t').trim()}}}
+function ocPreview(){
+ const d=ocPvData();const el=document.getElementById('ocprev');if(!el)return;
+ const e=(OCJ||[])[OCSEL]||{};const b=e.b||{};
+ const txt=b.msg||('ذكرى وفاة '+(e.t||''));
+ const bg=d.bg?"background-image:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),url('"+d.bg+"');background-size:cover;background-position:center;":"";
+ const st=(d.fs?'font-size:'+d.fs+'px;':'')+(d.ff?"font-family:'"+d.ff+"',serif;":'')+'color:'+d.fc+';';
+ el.innerHTML='<div class="ocmem" style="'+bg+'"><div class="ocmh">❖ ذكرى اليوم ❖</div><div class="ocm"><div class="ocmt" style="'+st+'">'+esc(txt)+'</div><button class="ocmb">📋 نسخ</button></div></div>';
+ const f=document.getElementById('ocbg_f');
+ if(f&&f.files&&f.files[0]){const r=new FileReader();r.onload=function(ev){const q=el.querySelector('.ocmem');if(q)q.style.backgroundImage="linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),url('"+ev.target.result+"')"};r.readAsDataURL(f.files[0])}
+}
+async function ocSaveB(){
+ try{
+  const e=(OCJ||[])[OCSEL];if(!e)throw new Error('اختاري مناسبة');
+  const d=ocPvData();e.b=e.b||{};const b=e.b;
+  const bf=document.getElementById('ocbg_f');
+  if(bf&&bf.files&&bf.files[0]){const fl=bf.files[0];if(fl.size>5*1024*1024)throw new Error('الصورة أكبر من ٥ ميجا');const ex=(fl.name.split('.').pop()||'').toLowerCase();if(['jpg','jpeg','png','webp'].indexOf(ex)<0)throw new Error('صورة JPG أو PNG أو WEBP بس');say('جاري رفع الصورة…');const nm='occ/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ex;await putRetry(nm,fl,'الصورة');b.bg=nm}
+  else if(d.bg)b.bg=d.bg;else delete b.bg;
+  const af=document.getElementById('ocau_f');
+  if(af&&af.files&&af.files[0]){const fl=af.files[0];if(fl.size>12*1024*1024)throw new Error('الصوت أكبر من ١٢ ميجا');const ex=(fl.name.split('.').pop()||'').toLowerCase();say('جاري رفع الصوت…');const nm='recitations/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ex;await putRetry(nm,fl,'الصوت');b.au=Object.assign({},b.au,{u:nm})}
+  else if(d.au.u)b.au=Object.assign({},b.au,{u:d.au.u});
+  else delete b.au;
+  if(d.au.t&&b.au)b.au.t=d.au.t;
+  const fs=parseInt(d.fs);if(fs>=10&&fs<=44)b.fs=fs;else delete b.fs;
+  if(d.ff)b.ff=d.ff;else delete b.ff;
+  if(d.fc&&d.fc.toLowerCase()!=='#f7f1de')b.fc=d.fc;else delete b.fc;
+  const body={message:'تنسيق كارت المناسبات',content:b64(new TextEncoder().encode(JSON.stringify(OCJ,null,1))),branch:'main'};
+  if(OCSHA)body.sha=OCSHA;
+  const r=await gh('occasions.json',{method:'PUT',body:JSON.stringify(body)});OCSHA=(r.content||{}).sha||OCSHA;
+  say('اتحفظ ✔ يظهر في الموقع خلال دقيقة',1);ocRender();
+ }catch(e){say('مش اتحفظ: '+e.message,1)}
+}
+async function ocClearB(){
+ try{const e=(OCJ||[])[OCSEL];if(!e)return;const b=e.b||{};delete b.bg;delete b.fs;delete b.ff;delete b.fc;
+  const body={message:'رجوع كارت المناسبات للشكل الافتراضي',content:b64(new TextEncoder().encode(JSON.stringify(OCJ,null,1))),branch:'main'};
+  if(OCSHA)body.sha=OCSHA;
+  const r=await gh('occasions.json',{method:'PUT',body:JSON.stringify(body)});OCSHA=(r.content||{}).sha||OCSHA;
+  say('رجع للافتراضي ✔',1);ocRender();
+ }catch(e){say('مش حصل: '+e.message,1)}
+}
+
+const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#lists'){CUR=()=>{};listsEditor();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#ocfmt'){CUR=()=>{};occPanel();return}if(location.hash=='#ramadan'){CUR=()=>{};rmPanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
 async function wrap(f,m){try{await f();await save(m);CUR()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});CUR()}}
 addEventListener('hashchange',()=>{if(TOKEN&&DATA)route()});
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
