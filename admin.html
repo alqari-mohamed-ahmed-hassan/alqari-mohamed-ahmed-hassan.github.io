@@ -163,6 +163,7 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
+ bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ramadan">🌙 رمضان</a>');
  bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
  bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
@@ -229,7 +230,44 @@ function lDraw(){
  <button onclick="lSaveAll()">حفظ القوائم</button>`;
 }
 
-let CUR=lists;const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#lists'){CUR=()=>{};listsEditor();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
+let CUR=lists;/* ===== رمضان (اللوحة) ===== */
+async function rmPanel(){
+ const c=document.getElementById('c');
+ c.innerHTML='<div class="box"><h3>رمضان</h3><p class="sm">بيتحمّل…</p></div>';
+ let j={on:1,start:'2027-02-08',total:30,target:20,qadr:27,hijri:'١٤٤٨',lat:30.0444,lon:31.2357,days:{}},sha='';
+ try{const r=await gh('contents/ramadan.json?ref=main');sha=r.sha;j=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}catch(e){}
+ const days=j.days||{},total=+j.total||30;
+ let rows='';
+ for(let n=1;n<=total;n++){const d=days[n]||{};
+  rows+=`<div class="it" style="display:block"><b>ليلة ${n}</b>
+   <input id="rmm${n}" value="${esc(d.msg||'')}" placeholder="رسالة الليلة (اختياري)" style="width:100%;margin-top:4px">
+   <input id="rml${n}" value="${esc(d.link||'')}" placeholder="لينك المصحف لليلة دي (اختياري)" style="width:100%;margin-top:4px;direction:ltr"></div>`}
+ c.innerHTML=`<div class="box"><h3>🌙 رمضان</h3>
+  <label style="display:block;margin:6px 0"><input type="checkbox" id="rmon" style="width:auto" ${j.on?'checked':''}> قسم رمضان ظاهر في الموقع</label>
+  <p class="sm">أول يوم رمضان</p><input type="date" id="rmstart" value="${esc(j.start||'')}">
+  <p class="sm">عدد الأيام (٢٩ أو ٣٠)</p><input type="number" id="rmtotal" value="${total}" min="29" max="30">
+  <p class="sm">هدف الصفحات في اليوم</p><input type="number" id="rmtarget" value="${+j.target||20}" min="1">
+  <p class="sm">ليلة القدر (رقم الليلة)</p><input type="number" id="rmqadr" value="${+j.qadr||27}" min="1" max="30">
+  <p class="sm">السنة الهجرية (زي ما تحبي تظهر)</p><input id="rmhijri" value="${esc(j.hijri||'١٤٤٨')}">
+  <p class="sm">إحداثيات المواقيت (افتراضي القاهرة)</p>
+  <input id="rmlat" value="${j.lat||30.0444}" placeholder="خط العرض" style="direction:ltr">
+  <input id="rmlon" value="${j.lon||31.2357}" placeholder="خط الطول" style="direction:ltr">
+  <h4>الأيام</h4><p class="sm">سيبيه فاضي وهيتولّد تلقائي: «ليلة ن رمضان» + التاريخ + لينك مصحف على الصفحة اللي بعد هدف اليوم.</p>
+  ${rows}
+  <button onclick="rmSave('${sha}')">حفظ رمضان</button>
+  <button onclick="rmResetLocal()">تصفير عدّاد الصفحات على الجهاز ده</button>
+ </div>`}
+async function rmSave(sha){
+ const g=id=>document.getElementById(id),total=+g('rmtotal').value||30,days={};
+ for(let n=1;n<=total;n++){const m=(g('rmm'+n)||{}).value||'',l=(g('rml'+n)||{}).value||'';if(m||l)days[n]={msg:m,link:l}}
+ const j={on:g('rmon').checked?1:0,start:g('rmstart').value,total:total,target:+g('rmtarget').value||20,qadr:+g('rmqadr').value||27,hijri:g('rmhijri').value||'١٤٤٨',lat:+g('rmlat').value||30.0444,lon:+g('rmlon').value||31.2357,days:days};
+ const body={message:'تحديث رمضان',content:b64(new TextEncoder().encode(JSON.stringify(j,null,1))),branch:'main'};
+ if(sha)body.sha=sha;
+ try{await gh('ramadan.json',{method:'PUT',body:JSON.stringify(body)});say('اتحفظ ✔ يظهر في الموقع خلال دقيقة',1)}catch(e){say('مش اتحفظ: '+e.message,1)}
+}
+function rmResetLocal(){try{Object.keys(localStorage).filter(k=>k.indexOf('rmp_')===0).forEach(k=>localStorage.removeItem(k));say('اتصفّر على الجهاز ده ✔',1)}catch(e){}}
+
+const route=()=>{if(location.hash=='#links'){CUR=()=>{};linksPanel();return}if(location.hash=='#lists'){CUR=()=>{};listsEditor();return}if(location.hash=='#studio'){CUR=()=>{};designStudio();return}if(location.hash=='#design'){CUR=()=>{};designPanel();return}if(location.hash=='#def'){CUR=()=>{};defPanel();return}if(location.hash=='#bulk'){CUR=()=>{};bulkPanel();return}if(location.hash=='#home'){CUR=()=>{};homePanel();return}if(location.hash=='#ramadan'){CUR=()=>{};rmPanel();return}if(location.hash=='#texts'){CUR=()=>{};textsPanel();return}if(location.hash=='#repair'){CUR=()=>{};repairPanel();return}if(location.hash.startsWith('#s=')){secPanel(decodeURIComponent(location.hash.slice(3)));if(sessionStorage.addf){sessionStorage.removeItem('addf');setTimeout(()=>{const b=document.querySelectorAll('#c .box')[1]||document.querySelector('#c .box'),i=b&&b.querySelector('input,textarea');if(i){b.scrollIntoView();i.focus()}},300)}}else{CUR=lists;panel()}};
 async function wrap(f,m){try{await f();await save(m);CUR()}catch(e){say('حصل خطأ: '+e.message+' (حاولي تاني)',1);await load().catch(()=>{});CUR()}}
 addEventListener('hashchange',()=>{if(TOKEN&&DATA)route()});
 const addPost=()=>{const t=$('#pt').value.trim();if(!t)return;wrap(async()=>{DATA.posts.push({text:t,date:new Date().toLocaleDateString('ar-EG')});$('#pt').value=''},'new post')};
