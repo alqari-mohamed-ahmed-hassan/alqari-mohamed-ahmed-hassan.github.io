@@ -1,0 +1,184 @@
+/* ============ هوية المنصة: أخضر غامق، كريمي، ذهبي ============ */
+:root{
+  --green:#0f4a3d;
+  --green-deep:#0a352c;
+  --cream:#f4ecdc;
+  --paper:#fffdf6;
+  --ink:#1c2f29;
+  --ink-soft:#4d6159;
+  --ink-faint:#7b8a82;
+  --teal:#0f4a3d;
+  --teal-dark:#0a352c;
+  --teal-soft:#e2eee7;
+  --gold:#b8863b;
+  --gold-soft:#f7e9cd;
+  --line:#e2d5ba;
+  --line-soft:#eee4cf;
+  --display:'Amiri','Cairo',serif;
+  --radius:20px;
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23b8863b' stroke-width='1' stroke-opacity='.45'%3E%3Cpath d='M42 6 L52 32 L78 42 L52 52 L42 78 L32 52 L6 42 L32 32 Z'/%3E%3Ccircle cx='42' cy='42' r='5'/%3E%3Cpath d='M0 0 L14 14 M84 0 L70 14 M0 84 L14 70 M84 84 L70 70'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html{background:var(--cream)}
+body{
+  background-color:var(--cream);
+  background-image:var(--pattern);
+  background-size:84px 84px;
+  background-blend-mode:multiply;
+  position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(244,236,220,.55),rgba(244,236,220,.92) 42%,rgba(244,236,220,.96));
+}
+.topbar,main,footer.site,.navbar{position:relative;z-index:1}
+
+/* مسار الأطفال: أدفأ وأدور */
+body.theme-kids{
+  --cream:#fdf2e0;
+  --paper:#fffdf7;
+  --teal:#1d6b52;
+  --teal-dark:#14513f;
+  --teal-soft:#e6f2ea;
+  --gold:#c08f3e;
+  --line:#eeddbe;
+  --radius:26px;
+}
+/* مسار الكبار: أهدأ وأكثر رصانة */
+body.theme-adults{
+  --cream:#f3eee2;
+  --paper:#fffdf7;
+  --teal:#12453a;
+  --teal-dark:#0c332a;
+  --teal-soft:#e3ece7;
+  --gold:#a97c33;
+  --radius:18px;
+}
+
+/* ---------- العناوين بخط النسخ ---------- */
+h1,h2,h3,.display{font-family:var(--display);font-weight:700;letter-spacing:0}
+h1{line-height:1.45}
+h2{line-height:1.5}
+.brand{font-family:var(--display);font-size:19px;font-weight:700}
+.eyebrow{font-family:var(--ui);background:var(--gold-soft);color:#7d5a1f;border:1px solid #eeddbe}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{
+  background:linear-gradient(180deg,var(--green),var(--green-deep));
+  border-bottom:2px solid var(--gold);
+  backdrop-filter:none;
+}
+.topbar .wrap{min-height:60px}
+.brand{color:#fdf7ea}
+.brand small{color:#c8b993}
+.brand .mark{background:transparent;border:1px solid rgba(184,134,59,.75);color:#f0d9a7}
+.topbar .icon-btn{background:rgba(255,255,255,.08);border-color:rgba(240,217,167,.45);color:#f6ecd6}
+.topbar .icon-btn:hover{border-color:#f0d9a7;color:#fff}
+.topbar .icon-btn[aria-pressed="true"]{background:rgba(240,217,167,.2);border-color:#f0d9a7;color:#fff8e8}
+.progress-rail{height:5px;background:rgba(240,217,167,.22)}
+.progress-fill{background:linear-gradient(90deg,#d9a94f,#f6dfae)}
+.progress-meta{color:#cdbe9d}
+.progress-meta .stars{color:rgba(255,255,255,.35)}
+.progress-meta .stars .on{color:#f0cf8e}
+
+/* ---------- صفحة المصحف ---------- */
+.mushaf{
+  position:relative;background:var(--paper);
+  border:1px solid rgba(184,134,59,.6);
+  border-radius:16px;
+  padding:26px 18px 18px;
+  box-shadow:0 12px 30px rgba(28,47,41,.09), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.mushaf::before{
+  content:'';position:absolute;inset:7px;border:1px solid rgba(15,74,61,.16);border-radius:11px;pointer-events:none;
+}
+.mushaf .corner{
+  position:absolute;width:15px;height:15px;opacity:.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0 L10 6 L16 8 L10 10 L8 16 L6 10 L0 8 L6 6 Z' fill='%23b8863b'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.mushaf .corner.tl{top:6px;left:6px}
+.mushaf .corner.tr{top:6px;right:6px}
+.mushaf .corner.bl{bottom:6px;left:6px}
+.mushaf .corner.br{bottom:6px;right:6px}
+.mushaf .surah-name{
+  text-align:center;font-family:var(--display);font-size:19px;color:var(--green);
+  margin:0 0 2px;
+}
+.mushaf .rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 14px;color:var(--gold)}
+.mushaf .rule i{display:block;height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold))}
+.mushaf .rule i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.mushaf .rule svg{width:16px;height:16px}
+.verse-text{
+  font-family:var(--quran);font-size:clamp(28px,8vw,40px);line-height:2.25;color:var(--ink);
+  text-align:center;margin:0;word-spacing:.04em;
+}
+.ayah-mark{
+  display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 6px;
+  margin-inline-start:8px;border-radius:50%;border:1px solid rgba(184,134,59,.75);
+  background:radial-gradient(circle at 50% 35%,#fdf3dd,#f3e3c2);
+  font-family:var(--ui);font-size:14px;font-weight:700;color:#8a6420;vertical-align:middle;
+}
+.mushaf-foot{text-align:center;margin:14px 0 0;font-size:12.5px;color:var(--ink-faint)}
+.bismillah{font-family:var(--quran);font-size:clamp(19px,5vw,24px);color:var(--green);text-align:center;margin:0 0 10px}
+
+/* ---------- الرسم التوضيحي ---------- */
+.illo{display:flex;justify-content:center;margin:0 0 10px}
+.illo svg{width:104px;height:104px}
+body.theme-kids .illo svg{width:120px;height:120px}
+.illo .frame{fill:#fdf6e6;stroke:#e6d3ad}
+
+/* ---------- بطاقات الدرس ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(28,47,41,.07)}
+.lesson-card{background:var(--paper);border:1px solid var(--line)}
+.lesson-card .num{background:var(--gold-soft);color:#7d5a1f;border:1px solid #eeddbe}
+.lesson-card:hover,.lesson-card:focus-visible{border-color:var(--gold)}
+.lesson-card .go{color:var(--green)}
+.hero .quran-line{color:var(--green);position:relative}
+.hero .quran-line::after{
+  content:'';display:block;width:74px;height:10px;margin:8px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 10'%3E%3Cg fill='none' stroke='%23b8863b' stroke-width='1.2'%3E%3Cpath d='M2 5 H26 M48 5 H72'/%3E%3Cpath d='M37 1 L41 5 L37 9 L33 5 Z' fill='%23b8863b'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+.note{background:var(--gold-soft);border:1px solid #ecd9ae}
+.steps li{background:var(--paper);border-color:var(--line-soft)}
+.steps li::before{background:var(--teal-soft);color:var(--teal-dark)}
+
+/* أزرار */
+.btn-primary{background:var(--green);box-shadow:0 8px 18px rgba(15,74,61,.22)}
+.btn-primary:hover{background:var(--green-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink-soft)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--green)}
+.word-chip{background:var(--paper);border-color:var(--line)}
+.word-chip[aria-pressed="true"]{background:var(--teal-soft);border-color:#9dc4b6}
+.meaning{background:#f2f7f2;border-color:#cfe0d4}
+.meaning .w{color:var(--green)}
+.meaning .src{color:#4d7a68}
+.chunk-head .lbl{background:var(--gold-soft);color:#7d5a1f}
+.chunk-source{color:var(--ink-faint)}
+.option{background:var(--paper);border-color:var(--line)}
+.option:hover:not([disabled]){border-color:#c3d6cc;background:#fbfaf2}
+.sum-list li{border-right:3px solid var(--gold);background:var(--paper)}
+.practice{background:#eff5ef;border-color:#d3e2d6}
+.practice .tag{background:#dcecdf;color:#245c40}
+.end .big-stars .on{color:var(--gold)}
+.navbar{background:rgba(244,236,220,.97);border-top:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line-soft);color:var(--ink-faint)}
+footer.site a{color:var(--ink-soft)}
+
+/* مسار الأطفال: زوايا أنعم وأزرار أعرض */
+body.theme-kids .card{border-radius:26px}
+body.theme-kids .btn{border-radius:999px}
+body.theme-kids .word-chip{border-radius:20px}
+body.theme-kids .option{border-radius:18px}
+body.theme-kids .eyebrow{font-size:13px}
+body.theme-kids .steps li::before{background:var(--gold-soft);color:#7d5a1f}
+
+/* مسار الكبار: حدود أنحف */
+body.theme-adults .card{border-radius:16px;box-shadow:0 6px 18px rgba(28,47,41,.06)}
+body.theme-adults .btn{border-radius:12px}
+
+.hello{display:block}
+.hello h1{margin:0 0 4px}
+.hello-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+main{padding-bottom:18px}
+footer.site{padding-bottom:96px}
+.stage{min-height:calc(100vh - 285px)}

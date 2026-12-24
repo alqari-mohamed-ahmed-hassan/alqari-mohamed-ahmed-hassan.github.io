@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الألعاب — تعلّم التفسير</title>
+<meta name="description" content="لعبتان في التفسير: مطابقة الكلمة بمعناها، وترتيب آيات السورة، مع نقاط محفوظة على جهازك.">
+<meta name="theme-color" content="#0f4a3d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5A2.5 2.5 0 0 1 21 22V5.5Z"/></svg>
+      </span>
+      <span>الألعاب<small>تعلّم التفسير</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="index.html">رجوع</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">العب وتعلّم</span>
+    <h1>لعبتان من الدرس</h1>
+    <p class="muted">اختر السورة، ثم العب. النقاط تُحفظ على جهازك.</p>
+
+    <div class="pills" id="surah-pills"></div>
+
+    <section class="card" id="card-match" style="margin-top:16px">
+      <div class="game-head">
+        <h2 style="margin:0">مطابقة الكلمة بمعناها</h2>
+        <span class="badge-pts" id="score-match">—</span>
+      </div>
+      <p class="small">اضغط الكلمة، ثم اضغط معناها. النقطة تُحسب إن طابقت كل الكلمات من أول مرة.</p>
+      <button class="btn btn-primary" id="play-match" type="button" style="width:100%">العب</button>
+      <div id="host-match" style="margin-top:14px"></div>
+    </section>
+
+    <section class="card" id="card-order" style="margin-top:14px">
+      <div class="game-head">
+        <h2 style="margin:0">ترتيب الآيات</h2>
+        <span class="badge-pts" id="score-order">—</span>
+      </div>
+      <p class="small">اضغط الآيات بالترتيب من أول السورة إلى آخرها. النقطة تُحسب إن رتّبتها صحيحة من أول مرة.</p>
+      <button class="btn btn-primary" id="play-order" type="button" style="width:100%">العب</button>
+      <div id="host-order" style="margin-top:14px"></div>
+    </section>
+
+    <div class="note" style="margin-top:16px">
+      الألعاب تعمل بلا إنترنت بعد فتح الصفحة، ولا تُرسل شيئًا إلى أي مكان.
+    </div>
+  </div>
+  <footer class="site">
+    <div class="wrap">
+      النص القرآني من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>. معاني الكلمات من تفسير السعدي.
+    </div>
+  </footer>
+</main>
+
+<script src="assets/store.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/gamespage.js"></script>
+</body>
+</html>

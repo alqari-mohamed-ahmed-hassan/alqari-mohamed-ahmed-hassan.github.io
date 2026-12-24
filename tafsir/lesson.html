@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدرس — تعلّم التفسير</title>
+<meta name="description" content="درس تفاعلي في التفسير: الآية، معاني الكلمات، التفسير مقسّمًا، أسئلة وألعاب وخلاصة.">
+<meta name="theme-color" content="#0f4a3d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-lesson="lesson">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5A2.5 2.5 0 0 1 21 22V5.5Z"/></svg>
+      </span>
+      <span id="lesson-name">الدرس<small id="lesson-tafsir">تعلّم التفسير</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="btn-simple" type="button" aria-pressed="false">وضع مبسّط</button>
+  </div>
+  <div class="wrap">
+    <div class="progress-meta">
+      <span id="progress-pos">الخطوة ١</span>
+      <span id="pts" class="stars" aria-label="النقاط"></span>
+    </div>
+  </div>
+  <div class="progress-rail" role="presentation"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="app" class="stage"></div>
+  </div>
+  <footer class="site">
+    <div class="wrap">
+      التفسير منقول كما هو من تفسير السعدي «تيسير الكريم الرحمن»، أو من تفسير ابن كثير، أو من جامع البيان للطبري — بحسب ما اخترت. النص القرآني من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>.
+    </div>
+  </footer>
+</main>
+
+<nav class="navbar" aria-label="التنقل في الدرس">
+  <div class="wrap">
+    <button class="btn btn-ghost" id="btn-prev" type="button" aria-label="السابق">→ السابق</button>
+    <button class="btn btn-primary" id="btn-next" type="button">التالي</button>
+  </div>
+</nav>
+
+<script src="assets/store.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/illo.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>
