@@ -146,8 +146,9 @@ body.simple .reading p{font-size:18px}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:3}
 .confetti span{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(560px) rotate(360deg);opacity:0}}
-.streak{display:flex;align-items:center;gap:10px;background:var(--gold-soft);border:1px solid #ecd9ae;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#6d5320}
+.streak{display:block;background:var(--gold-soft);border:1px solid #ecd9ae;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#6d5320}
 .streak b{font-size:16px;color:#57411a}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.streak b{display:inline}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:#eef5f0;border:1px solid #d3e2d6;color:#2c5f45;border-radius:999px;padding:5px 11px}
 .badge.off{background:#f3f0e8;border-color:#e6e0d2;color:#9aa39d}
