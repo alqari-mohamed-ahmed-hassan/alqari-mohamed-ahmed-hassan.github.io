@@ -884,10 +884,10 @@ function rmDayCard(n,big){
  const d=rmInfo(n),pg=rmPages(n);
  const q=+((RMD||{}).qadr||27);
  const isQ=rmQadrNight()&&rmQadrNight()===n;
- const title=isQ?'❖ ليلة القدر ❖':'ليلة '+n+' رمضان';
+ const title=isQ?'❖ ليلة القدر ❖':'ليلة '+n.toLocaleString('ar-EG')+' رمضان';
  return `<div class="rmc${big?' big':''}${isQ?' qadr':''}">
   <div class="rmh">${title}</div>
-  <div class="rmd">${n} رمضان ${(RMD||{}).hijri||'١٤٤٨'} هـ · ${rmDate(n)}</div>
+  <div class="rmd">${n.toLocaleString('ar-EG')} رمضان ${(RMD||{}).hijri||'١٤٤٨'} هـ · ${rmDate(n)}</div>
   ${big?rmCdHTML():''}
   ${d.msg?`<p class="rmm">${esc(d.msg)}</p>`:''}
   <div class="rmpg"><span>قرأت <b>${pg.toLocaleString('ar-EG')}</b> من ${d.tgt.toLocaleString('ar-EG')} صفحة</span>
@@ -903,14 +903,14 @@ function rmCard(){
  if(!n){const b=rmBefore();if(!b||b>7)return '';
   return `<div class="ocmem rmc home"><div class="rmh">☾ رمضان</div><div class="rmd">فاضل ${b.toLocaleString('ar-EG')} ${b===1?'يوم':'أيام'} على أول رمضان</div></div>`}
  const s=rmState();
- return `<div class="ocmem rmc home" onclick="location.hash='ramadan'"><div class="rmh">☾ ${n} رمضان</div><div class="rmd">${rmDate(n)}</div>${rmCdHTML()}</div>`
+ return `<div class="ocmem rmc home" onclick="location.hash='ramadan'"><div class="rmh">☾ ${n.toLocaleString('ar-EG')} رمضان</div><div class="rmd">${rmDate(n)}</div>${rmCdHTML()}</div>`
 }
 views.ramadan=()=>{
  let h=head('رَمَضَان',1,'ramadan');
  if(!RMD){rmLoad();return h+'<p class="note">بيحمّل…</p>'}
  if(!RMD.on){return h+'<p class="note">قسم رمضان متوقف من اللوحة.</p>'}
  const n=rmDayNum(),m=/^ramadan\/(\d+)$/.exec(location.hash.slice(1));
- if(m){const d=+m[1];return h+`<button class="ib" onclick="location.hash='ramadan'" style="margin:6px 0">← رجوع</button>`+rmDayCard(d,true)}
+ if(m){const d=+m[1];return h+rmDayCard(d,true)}
  if(!n){const b=rmBefore();return h+`<div class="rmc big"><div class="rmh">☾ رمضان</div><div class="rmd">${b?('فاضل '+b.toLocaleString('ar-EG')+' يوم على أول رمضان'):'خلّص رمضان — تقبّل الله'}</div><p class="rmm">${b?'هنا هتلاقي كل يوم كارت فيه العد التنازلي للإفطار والسحور، ومصحف تقرأي منه وتحسبي صفحاتك.':'تقبّل الله صيامك وقيامك.'}</p></div>`+rmList()}
  let x=rmDayCard(n,true);
  const q=rmQadrNight();
@@ -921,7 +921,7 @@ function rmList(){
  const n=rmDayNum()||0;let h='<h3 class="osec">أيام رمضان</h3><div class="list">';
  for(let i=1;i<=rmTotal();i++){
   const pg=rmPages(i),q=(+((RMD||{}).qadr||27))===i;
-  h+=`<div class="row" onclick="location.hash='ramadan/${i}'"><div class="n">${i}</div><span>${q?'ليلة القدر':'ليلة '+i+' رمضان'} · ${rmDate(i)}</span><span class="hint" style="margin-inline-start:auto">${pg.toLocaleString('ar-EG')} صفحة</span></div>`
+  h+=`<div class="row" onclick="location.hash='ramadan/${i}'"><div class="n">${i.toLocaleString('ar-EG')}</div><span>${q?'ليلة القدر':'ليلة '+i.toLocaleString('ar-EG')+' رمضان'} · ${rmDate(i)}</span><span class="hint" style="margin-inline-start:auto">${pg.toLocaleString('ar-EG')} صفحة</span></div>`
  }
  return h+'</div>'
 }
