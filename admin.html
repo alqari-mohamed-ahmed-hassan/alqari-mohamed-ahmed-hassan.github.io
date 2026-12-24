@@ -249,6 +249,9 @@ async function rmPanel(){
   <p class="sm">هدف الصفحات في اليوم</p><input type="number" id="rmtarget" value="${+j.target||20}" min="1">
   <p class="sm">ليلة القدر (رقم الليلة)</p><input type="number" id="rmqadr" value="${+j.qadr||27}" min="1" max="30">
   <p class="sm">السنة الهجرية (زي ما تحبي تظهر)</p><input id="rmhijri" value="${esc(j.hijri||'١٤٤٨')}">
+  <p class="sm">صوت اليوم (مسار الملف أو لينك — يشتغل تلقائي أول ما الموقع يفتح)</p>
+  <input id="rmaud" value="${esc((j.audio||{}).u||'')}" placeholder="media1/media/xxx.mp3" style="direction:ltr">
+  <input id="rmaudt" value="${esc((j.audio||{}).t||'')}" placeholder="اسم الصوت (اختياري)">
   <p class="sm">إحداثيات المواقيت (افتراضي القاهرة)</p>
   <input id="rmlat" value="${j.lat||30.0444}" placeholder="خط العرض" style="direction:ltr">
   <input id="rmlon" value="${j.lon||31.2357}" placeholder="خط الطول" style="direction:ltr">
@@ -260,7 +263,7 @@ async function rmPanel(){
 async function rmSave(sha){
  const g=id=>document.getElementById(id),total=+g('rmtotal').value||30,days={};
  for(let n=1;n<=total;n++){const m=(g('rmm'+n)||{}).value||'',l=(g('rml'+n)||{}).value||'';if(m||l)days[n]={msg:m,link:l}}
- const j={on:g('rmon').checked?1:0,start:g('rmstart').value,total:total,target:+g('rmtarget').value||20,qadr:+g('rmqadr').value||27,hijri:g('rmhijri').value||'١٤٤٨',lat:+g('rmlat').value||30.0444,lon:+g('rmlon').value||31.2357,days:days};
+ const j={on:g('rmon').checked?1:0,start:g('rmstart').value,total:total,target:+g('rmtarget').value||20,qadr:+g('rmqadr').value||27,hijri:g('rmhijri').value||'١٤٤٨',lat:+g('rmlat').value||30.0444,lon:+g('rmlon').value||31.2357,audio:{u:(g('rmaud')||{}).value||'',t:(g('rmaudt')||{}).value||''},days:days};
  const body={message:'تحديث رمضان',content:b64(new TextEncoder().encode(JSON.stringify(j,null,1))),branch:'main'};
  if(sha)body.sha=sha;
  try{await gh('ramadan.json',{method:'PUT',body:JSON.stringify(body)});say('اتحفظ ✔ يظهر في الموقع خلال دقيقة',1)}catch(e){say('مش اتحفظ: '+e.message,1)}

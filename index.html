@@ -198,6 +198,9 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 .rmtot{text-align:center;color:var(--muted);font-size:14px;margin:10px 0}
 .rmtot b{color:var(--gold2);font-size:18px}
 .rmc .rmnote{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.rmc .rmcd.one{display:block;background:var(--card2);border:1px solid var(--gold);border-radius:14px;padding:12px 8px;margin:10px 0 6px}
+.rmc .rmcd.one b{font-size:30px;color:var(--gold2);unicode-bidi:isolate;direction:ltr;display:block;letter-spacing:1px}
+.rmc .rmcd.one span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -216,6 +219,7 @@ let theme=location.search.includes('light')?'light':(localStorage.theme||'dark')
 const PALS=[{"id":"l1","n":"أخضر هادئ","m":"light","v":{"bg":"#e3ebdf","bg2":"#d3dfcf","card":"#f2f6ef","card2":"#dfe8da","gold":"#5f7f5a","gold2":"#3f5d3b","text":"#24331f","muted":"#61735c","shadow":"rgba(0,0,0,.22)"}},{"id":"l2","n":"رمادي فاتح","m":"light","v":{"bg":"#e9e7e4","bg2":"#dad7d2","card":"#f5f4f2","card2":"#e4e1dc","gold":"#7b7468","gold2":"#4f4a42","text":"#2b2925","muted":"#6f6a62","shadow":"rgba(0,0,0,.22)"}},{"id":"l3","n":"أزرق فاتح","m":"light","v":{"bg":"#e1e8ee","bg2":"#d0dae3","card":"#f1f5f8","card2":"#dde6ed","gold":"#5b7a94","gold2":"#3a566e","text":"#1f2d3a","muted":"#5f7384","shadow":"rgba(0,0,0,.22)"}},{"id":"l4","n":"تركواز ناعم","m":"light","v":{"bg":"#dcebea","bg2":"#c9dedc","card":"#eef6f5","card2":"#d6e7e5","gold":"#3f8583","gold2":"#276361","text":"#173532","muted":"#527170","shadow":"rgba(0,0,0,.22)"}},{"id":"l5","n":"بنفسجي رمادي","m":"light","v":{"bg":"#e8e5ee","bg2":"#d9d4e3","card":"#f4f2f8","card2":"#e2deea","gold":"#7a6b9a","gold2":"#54477a","text":"#2a2438","muted":"#675f7a","shadow":"rgba(0,0,0,.22)"}},{"id":"d1","n":"أخضر داكن","m":"dark","v":{"bg":"#0c1f16","bg2":"#143023","card":"#1a3d2c","card2":"#102a1e","gold":"#d9b25f","gold2":"#f3d98e","text":"#eef3e8","muted":"#a9c2b0","shadow":"rgba(0,0,0,.5)"}},{"id":"d2","n":"أسود","m":"dark","v":{"bg":"#0a0a0a","bg2":"#1a1a1a","card":"#2a2a2a","card2":"#141414","gold":"#d9b25f","gold2":"#f3d98e","text":"#f7f1de","muted":"#b5b5b5","shadow":"rgba(0,0,0,.5)"}},{"id":"d3","n":"كحلي","m":"dark","v":{"bg":"#0b1d4a","bg2":"#12306e","card":"#173a85","card2":"#0e2a66","gold":"#d9b25f","gold2":"#f3d98e","text":"#f7f1de","muted":"#b9c4e4","shadow":"rgba(0,0,0,.5)"}},{"id":"d4","n":"أزرق داكن","m":"dark","v":{"bg":"#0d2234","bg2":"#15364f","card":"#1b4563","card2":"#112c42","gold":"#7fc4e8","gold2":"#b9e2f7","text":"#eaf4fa","muted":"#9fbed1","shadow":"rgba(0,0,0,.5)"}},{"id":"d5","n":"بنفسجي داكن","m":"dark","v":{"bg":"#1a1226","bg2":"#27193a","card":"#34224c","card2":"#20152f","gold":"#d9b25f","gold2":"#f3d98e","text":"#f3eefa","muted":"#bdb0d4","shadow":"rgba(0,0,0,.5)"}}];
 document.addEventListener('DOMContentLoaded',function(){try{apply()}catch(e){}});
 window.addEventListener('load',function(){try{(D.photos||[]).slice(1).forEach(function(u){const im=new Image();im.loading='eager';im.src=u})}catch(_){}},{once:true});
+setTimeout(function(){try{tryAutoAudio()}catch(_){}},1500);
 window.addEventListener('load',function(){try{apply()}catch(e){}});
 setTimeout(function(){try{apply()}catch(e){}},300);
 function curPal(){try{return PALS.find(p=>p.id==(localStorage.pal||(D&&D.defaultPal)||'d8'))}catch(e){}}
@@ -862,7 +866,7 @@ function rmPray(y,m,d){
 }
 function rmT(){const p=occTD().split('-').map(Number);return rmPray(p[0],p[1],p[2])}
 function rmClock(ms){return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms))}
-function rmLeft(ms){const s=Math.round((ms-Date.now())/1000);if(s<=0)return '';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function rmLeft(ms){const s=Math.max(0,Math.round((ms-Date.now())/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 function rmNextFajr(){const p=occTD().split('-').map(Number);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+1));return rmPray(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()).fajr}
 function rmState(){const t=rmT(),now=Date.now();const mag=t.maghrib,faj=t.fajr,nf=rmNextFajr();
  let iftar=mag>now?{t:mag,l:'الإفطار بعد'}:{t:0,l:'أفطرتم'};
@@ -875,14 +879,19 @@ function rmStaticCD(n){const t=rmTimesFor(n),g=rmGap(n);let note='';if(g>0)note=
  return `<div class="rmcd"><div><b>${rmClock(t.mag)}</b><span>الإفطار</span></div><div><b>${rmClock(t.fajr)}</b><span>السحور</span></div></div>${note?`<div class="rmnote">${note}</div>`:''}`}
 function rmCdHTML(){
  const s=rmState();
- const far=(s.iftar.t&&(s.iftar.t-Date.now())>26*3600*1000);
- if(far)return rmStaticCD(rmDayNum());
- const a=s.iftar.t?rmLeft(s.iftar.t):'';
- const b=s.suhur.t?rmLeft(s.suhur.t):'';
- return `<div class="rmcd" id="rmcd"><div><b id="rmift">${a||'—'}</b><span>${s.iftar.l}${s.iftar.t?' · '+rmClock(s.iftar.t):' · '+rmClock(s.mag)}</span></div><div><b id="rmsuh">${b||'—'}</b><span>${s.suhur.l}${s.suhur.t?' · '+rmClock(s.suhur.t):''}</span></div></div>`
+ const mag=s.mag,faj=s.faj,now=Date.now();
+ const toMag=mag-now, toFaj=(now<faj?faj:rmNextFajr())-now;
+ let t,label,clock;
+ if(toMag>0&&toMag<=24*3600*1000){t=toMag;label='الإفطار بعد';clock=rmClock(mag)}
+ else if(toFaj>0&&toFaj<=24*3600*1000){t=toFaj;label='السحور بعد';clock=rmClock(now<faj?faj:rmNextFajr())}
+ else return rmStaticCD(rmDayNum());
+ return `<div class="rmcd one" id="rmcd"><b id="rmbig" dir="ltr">${rmLeft(now+t)}</b><span id="rmlbl">${label} · ${clock}</span></div>`
 }
 var rmTi=null;
-function rmTick(){clearInterval(rmTi);rmTi=setInterval(()=>{const i=document.getElementById('rmift'),u=document.getElementById('rmsuh');if(!i&&!u){clearInterval(rmTi);return}const s=rmState();if(i)i.textContent=s.iftar.t?rmLeft(s.iftar.t):'—';if(u)u.textContent=s.suhur.t?rmLeft(s.suhur.t):'—'},1000)}
+function rmTick(){clearInterval(rmTi);rmTi=setInterval(()=>{const b=document.getElementById('rmbig'),l=document.getElementById('rmlbl');if(!b){clearInterval(rmTi);return}const s=rmState(),now=Date.now();const toMag=s.mag-now,toFaj=(now<s.faj?s.faj:rmNextFajr())-now;
+ if(toMag>0&&toMag<=24*3600*1000){b.textContent=rmLeft(s.mag);if(l)l.textContent='الإفطار بعد · '+rmClock(s.mag)}
+ else if(toFaj>0&&toFaj<=24*3600*1000){const f=now<s.faj?s.faj:rmNextFajr();b.textContent=rmLeft(f);if(l)l.textContent='السحور بعد · '+rmClock(f)}
+ else{b.textContent='—';if(l)l.textContent='خلص وقت النهاردة'}},1000)}
 function rmQadrNight(){const q=+((RMD||{}).qadr||27);const t=rmT(),now=Date.now();const n=rmDayNum();if(!n)return 0;
  /* ليلة القدر: من مغرب اليوم السابق لفجر يوم القدر */
  if(n===q&&now<t.fajr)return n;
@@ -913,6 +922,21 @@ function rmCard(){
  const s=rmState();
  return `<div class="ocmem rmc home" onclick="location.hash='ramadan'"><div class="rmh">☾ ${n.toLocaleString('ar-EG')} رمضان</div><div class="rmd">${rmDate(n)}</div>${rmCdHTML()}</div>`
 }
+/* صوت اليوم — بيحاول يشتغل أول ما الموقع يفتح، ولو المتصفح منع يكمل مع أول لمسة */
+function rmAudSrc(){try{if(RMD&&RMD.on&&rmDayNum()&&(RMD.audio||{}).u)return {u:RMD.audio.u,t:RMD.audio.t||''};
+ const tt=occTD();const e=occAll().filter(function(x){return x.nd===tt})[0];const a=e&&((e.e0||{}).b||{}).au;
+ if(a&&a.u)return {u:a.u,t:a.t||''}}catch(_){}return null}
+function tryAutoAudio(){var a=rmAudSrc();if(!a||!a.u)return;var day=occTD();
+ try{if(localStorage.getItem('aud_'+day)==='1')return}catch(_){}
+ var el=new Audio(a.u);el.preload='auto';
+ var evs=['pointerdown','touchstart','click','keydown','scroll'];
+ var on=function(){try{var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(_){}};
+ var off=function(){evs.forEach(function(e){document.removeEventListener(e,on,true)})};
+ el.addEventListener('playing',function(){try{localStorage.setItem('aud_'+day,'1')}catch(_){}off()},{once:true});
+ el.addEventListener('error',off,{once:true});
+ on();
+ evs.forEach(function(e){document.addEventListener(e,on,{capture:true,passive:true})});
+ setTimeout(off,120000)}
 views.ramadan=()=>{
  let h=head('رَمَضَان',1,'ramadan');
  if(!RMD){rmLoad();return h+'<p class="note">بيحمّل…</p>'}
