@@ -78,6 +78,7 @@
         status.innerHTML = mistakes === 0
           ? '<b>مطابقة كاملة من أول مرة.</b> لك نقطة.'
           : '<b>تمّت المطابقة.</b> بلا نقطة هذه المرة — أعد المحاولة لتأخذها.';
+        if (window.SND) { window.SND.play(pts ? 'correct' : 'wrong'); if (pts) setTimeout(function () { window.SND.play('star'); }, 260); }
         if (onDone) onDone({ points: pts, mistakes: mistakes });
       }
     }
@@ -146,6 +147,7 @@
       if (ok) {
         finished = true;
         status.innerHTML = mistakes === 0 ? '<b>ترتيب صحيح من أول مرة.</b> لك نقطة.' : '<b>ترتيب صحيح.</b> بلا نقطة هذه المرة.';
+        if (window.SND) { window.SND.play(mistakes === 0 ? 'correct' : 'wrong'); if (mistakes === 0) setTimeout(function () { window.SND.play('star'); }, 260); }
         if (onDone) onDone({ points: mistakes === 0 ? 1 : 0, mistakes: mistakes });
         return;
       }
@@ -158,6 +160,9 @@
     }
     paint();
   }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (window.SND) window.SND.preload(); });
+  else if (window.SND) window.SND.preload();
 
   window.GAMES = { match: match, order: order, shuffle: shuffle, ar: ar };
 })();

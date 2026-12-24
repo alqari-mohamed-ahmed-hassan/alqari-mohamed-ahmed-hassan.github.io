@@ -139,6 +139,24 @@
       view.appendChild(el('p', 'small', 'مسار الأطفال: شرح مبسّط من كلام السعدي، ورسوم، وألعاب، وخط أكبر.'));
     }
 
+    /* السلسلة والشارات */
+    var visit = S.visit();
+    var doneCount = ['fatiha','nas'].filter(function (sid) { var pr = S.progress(sid); return pr && pr.done; }).length;
+    var best = Math.max((S.progress('fatiha') || {}).points || 0, (S.progress('nas') || {}).points || 0);
+    var gamesPlayed = ['fatiha','nas'].some(function (sid) { return S.game(sid, 'match') || S.game(sid, 'order'); });
+    var badges = [
+      { on: doneCount > 0, t: 'أول درس' },
+      { on: best >= 4, t: '٤ من ٤' },
+      { on: gamesPlayed, t: 'لعبتان' },
+      { on: visit.streak >= 3, t: '٣ أيام متتالية' }
+    ];
+    var streak = el('div', 'streak');
+    streak.innerHTML = '<b>' + ar(visit.streak) + ' ' + (visit.streak === 1 ? 'يوم' : 'أيام') + '</b> متتالية — واصل، والنجوم تُجمع كل يوم.' +
+      '<div class="badges">' + badges.map(function (b) {
+        return '<span class="badge' + (b.on ? '' : ' off') + '">' + (b.on ? '★ ' : '☆ ') + esc(b.t) + '</span>';
+      }).join('') + '</div>';
+    view.appendChild(streak);
+
     /* أكمل من حيث توقفت */
     var resume = null;
     ['fatiha', 'nas'].forEach(function (sid) {

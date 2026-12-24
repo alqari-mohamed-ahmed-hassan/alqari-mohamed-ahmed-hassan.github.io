@@ -121,3 +121,33 @@ body.simple .reading p{font-size:18px}
   background:var(--paper);font-family:var(--ui);font-size:14.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
 }
 .pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ============ الصوت ============ */
+.audio-row{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
+.listen-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--teal);background:var(--teal-soft);color:var(--teal-dark);font-family:var(--ui);font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.listen-btn svg{width:20px;height:20px;flex:0 0 20px}
+.listen-btn:hover{background:#d5e9e1}
+.listen-btn.playing{background:var(--teal);color:#fff;animation:pulse 1.3s infinite}
+.listen-btn.small{min-height:44px;font-size:14px;padding:0 14px}
+.listen-state{font-size:13.5px;color:var(--teal-dark);font-weight:600}
+.mushaf.playing{box-shadow:0 0 0 3px rgba(31,111,99,.16),0 12px 30px rgba(28,47,41,.09)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,111,99,.35)}50%{box-shadow:0 0 0 9px rgba(31,111,99,0)}}
+.more-btn{margin-top:10px;background:none;border:0;color:var(--teal);font-family:var(--ui);font-size:14.5px;font-weight:700;cursor:pointer;padding:8px 2px;text-decoration:underline;text-underline-offset:4px}
+.chunk-more p{font-size:16.5px;line-height:2;margin:10px 0 0;color:var(--ink)}
+.reading-more{margin-top:10px}
+.small-row{justify-content:flex-start;margin-top:10px}
+
+/* ============ حركة ومكافأة ============ */
+.card{animation:cardIn .3s cubic-bezier(.2,.7,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stars .on{animation:starPop .45s ease}
+@keyframes starPop{0%{transform:scale(.5)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+.end{position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:3}
+.confetti span{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(360deg);opacity:0}}
+.streak{display:flex;align-items:center;gap:10px;background:var(--gold-soft);border:1px solid #ecd9ae;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#6d5320}
+.streak b{font-size:16px;color:#57411a}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:#eef5f0;border:1px solid #d3e2d6;color:#2c5f45;border-radius:999px;padding:5px 11px}
+.badge.off{background:#f3f0e8;border-color:#e6e0d2;color:#9aa39d}

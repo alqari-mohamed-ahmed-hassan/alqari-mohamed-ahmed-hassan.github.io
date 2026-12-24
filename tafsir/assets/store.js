@@ -39,6 +39,20 @@
     saveProgress: function (surah, obj) { setJSON(this.progKey(surah), obj); },
     resetProgress: function (surah) { try { localStorage.removeItem(this.progKey(surah)); } catch (e) {} },
 
+    visit: function () {
+      var now = new Date();
+      var key = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+      var v = getJSON('tafsir.visit') || { last: null, streak: 0, total: 0 };
+      if (v.last === key) return v;
+      var y = new Date(now.getTime() - 86400000);
+      var ykey = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+      v.streak = (v.last === ykey) ? (v.streak || 0) + 1 : 1;
+      v.total = (v.total || 0) + 1;
+      v.last = key;
+      setJSON('tafsir.visit', v);
+      return v;
+    },
+
     gameKey: function (surah, kind) { return 'tafsir.game.' + surah + '.' + kind; },
     game: function (surah, kind) { return getJSON(this.gameKey(surah, kind)); },
     saveGame: function (surah, kind, obj) { setJSON(this.gameKey(surah, kind), obj); }
