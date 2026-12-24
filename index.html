@@ -197,6 +197,7 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 .rmc.qadr .rmcd b{color:#e6d4ff}
 .rmtot{text-align:center;color:var(--muted);font-size:14px;margin:10px 0}
 .rmtot b{color:var(--gold2);font-size:18px}
+.rmc .rmnote{font-size:12px;color:var(--muted);margin:2px 0 6px}
 </style>
 </head>
 <body>
@@ -867,8 +868,15 @@ function rmState(){const t=rmT(),now=Date.now();const mag=t.maghrib,faj=t.fajr,n
  let iftar=mag>now?{t:mag,l:'الإفطار بعد'}:{t:0,l:'أفطرتم'};
  let suh=now<faj?{t:faj,l:'السحور بعد'}:{t:nf,l:'السحور بعد'};
  return {iftar:iftar,suhur:suh,mag:mag,faj:faj}}
+function rmTimesFor(n){const p=rmISO(n).split('-').map(Number);const a=rmPray(p[0],p[1],p[2]);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+1));const f=rmPray(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());return {mag:a.maghrib,fajr:f.fajr}}
+function rmDays(d){d=+d;if(d===1)return 'يوم';if(d===2)return 'يومان';if(d<=10)return d.toLocaleString('ar-EG')+' أيام';return d.toLocaleString('ar-EG')+' يومًا'}
+function rmGap(n){const a=Date.parse(rmISO(n)+'T00:00:00Z'),b=Date.parse(occTD()+'T00:00:00Z');if(isNaN(a)||isNaN(b))return 0;return Math.round((a-b)/864e5)}
+function rmStaticCD(n){const t=rmTimesFor(n),g=rmGap(n);let note='';if(g>0)note='فاضل '+rmDays(g);else if(g<0)note='مضت '+rmDays(-g);
+ return `<div class="rmcd"><div><b>${rmClock(t.mag)}</b><span>الإفطار</span></div><div><b>${rmClock(t.fajr)}</b><span>السحور</span></div></div>${note?`<div class="rmnote">${note}</div>`:''}`}
 function rmCdHTML(){
  const s=rmState();
+ const far=(s.iftar.t&&(s.iftar.t-Date.now())>26*3600*1000);
+ if(far)return rmStaticCD(rmDayNum());
  const a=s.iftar.t?rmLeft(s.iftar.t):'';
  const b=s.suhur.t?rmLeft(s.suhur.t):'';
  return `<div class="rmcd" id="rmcd"><div><b id="rmift">${a||'—'}</b><span>${s.iftar.l}${s.iftar.t?' · '+rmClock(s.iftar.t):' · '+rmClock(s.mag)}</span></div><div><b id="rmsuh">${b||'—'}</b><span>${s.suhur.l}${s.suhur.t?' · '+rmClock(s.suhur.t):''}</span></div></div>`
@@ -888,7 +896,7 @@ function rmDayCard(n,big){
  return `<div class="rmc${big?' big':''}${isQ?' qadr':''}">
   <div class="rmh">${title}</div>
   <div class="rmd">${n.toLocaleString('ar-EG')} رمضان ${(RMD||{}).hijri||'١٤٤٨'} هـ · ${rmDate(n)}</div>
-  ${big?rmCdHTML():''}
+  ${big?(n===rmDayNum()?rmCdHTML():rmStaticCD(n)):''}
   ${d.msg?`<p class="rmm">${esc(d.msg)}</p>`:''}
   <div class="rmpg"><span>قرأت <b>${pg.toLocaleString('ar-EG')}</b> من ${d.tgt.toLocaleString('ar-EG')} صفحة</span>
    <button class="ocmb" onclick="event.stopPropagation();rmAddR(${n},1)">+ صفحة</button>
