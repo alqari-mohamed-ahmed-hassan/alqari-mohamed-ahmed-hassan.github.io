@@ -338,6 +338,10 @@
     }).filter(Boolean);
     var first = sents.slice(0, 1).join(' ');
     var rest = sents.slice(1);
+    if (first.length > 70) {
+      var cut = first.indexOf('،');
+      if (cut > 28) { rest.unshift(first.slice(cut + 1).trim()); first = first.slice(0, cut + 1); }
+    }
 
     var p = el('p', 'chunk-text');
     p.innerHTML = quranize(first);
