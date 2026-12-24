@@ -67,21 +67,44 @@
   }
 
   /* شرح مسجّل: يُجرَّب mp3 ثم wav؛ إن لم يوجد يُخفى الزر. cb(src|null) */
+  function filesFor(surahId, ayahNo) {
+    if (surahId === 'nas') return ['nas-1.mp3'];
+    if (ayahNo === 5) return ['fatiha-5.mp3', 'fatiha-5-2.mp3'];
+    return ['fatiha-' + ayahNo + '.mp3'];
+  }
+
   function narration(surahId, ayahNo, cb) {
     var key = surahId + '-' + ayahNo;
     if (narrCache[key] !== undefined) { cb(narrCache[key]); return; }
-    var candidates = [BASE + surahId + '-' + ayahNo + '.mp3', BASE + surahId + '-' + ayahNo + '.wav'];
-    var i = 0;
-    function next() {
-      if (i >= candidates.length) { narrCache[key] = null; cb(null); return; }
-      var url = candidates[i++];
-      fetch(url, { method: 'HEAD' }).then(function (r) {
-        if (r && r.ok) { narrCache[key] = url; cb(url); }
-        else next();
-      }).catch(next);
-    }
-    next();
+    var list = filesFor(surahId, ayahNo);
+    var urls = list.map(function (f) { return BASE + f; });
+    fetch(urls[0], { method: 'HEAD' }).then(function (r) {
+      if (r && r.ok) { narrCache[key] = urls; cb(urls); }
+      else { narrCache[key] = null; cb(null); }
+    }).catch(function () { narrCache[key] = null; cb(null); });
   }
+
+  /* تشغيل قائمة ملفات متتابعة */
+  var listToken = 0;
+  function playList(urls, onState) {
+    var token = ++listToken;
+    stop();
+    function step(i) {
+      if (token !== listToken) return;
+      if (i >= urls.length) { if (onState) onState('ended'); return; }
+      var a = new Audio(urls[i]);
+      current = a;
+      currentSrc = urls[i];
+      a.addEventListener('ended', function () { if (token === listToken) step(i + 1); });
+      a.addEventListener('error', function () { if (onState) onState('error'); });
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (onState) onState('error'); });
+      if (onState) onState('playing');
+    }
+    step(0);
+  }
+
+  function stopList() { listToken++; stop(); }
 
   function playUrl(url, onState) {
     stop();
@@ -97,6 +120,7 @@
 
   window.SND = {
     preload: preload, play: play, ayah: ayah, isPlaying: isPlaying, stop: stop,
-    narration: narration, playUrl: playUrl, recitationSrc: recitationSrc
+    narration: narration, playUrl: playUrl, playList: playList, stopList: stopList,
+    recitationSrc: recitationSrc
   };
 })();

@@ -360,15 +360,23 @@
 
     var narrRow = el('div', 'audio-row small-row');
     c.appendChild(narrRow);
-    window.SND.narration(surahId, v.n, function (url) {
-      if (!url) return;
+    window.SND.narration(surahId, v.n, function (urls) {
+      if (!urls || !urls.length) return;
+      var label = surahId === 'nas' ? 'اسمع شرح السورة' : 'اسمع الشرح';
       var b = el('button', 'listen-btn small');
       b.type = 'button';
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg><span>اسمع الشرح</span>';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg><span>' + label + '</span>';
       b.addEventListener('click', function () {
-        window.SND.playUrl(url, function (st) {
+        var playing = b.classList.contains('playing');
+        if (playing) {
+          window.SND.stopList();
+          b.classList.remove('playing');
+          b.querySelector('span').textContent = label;
+          return;
+        }
+        window.SND.playList(urls, function (st) {
           b.classList.toggle('playing', st === 'playing');
-          b.querySelector('span').textContent = st === 'playing' ? 'أوقف الشرح' : 'اسمع الشرح';
+          b.querySelector('span').textContent = st === 'playing' ? 'أوقف الشرح' : label;
         });
       });
       narrRow.appendChild(b);
