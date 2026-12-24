@@ -236,7 +236,7 @@ async function rmPanel(){
  const c=document.getElementById('c');
  c.innerHTML='<div class="box"><h3>رمضان</h3><p class="sm">بيتحمّل…</p></div>';
  let j={on:1,start:'2027-02-08',total:30,target:20,qadr:27,hijri:'١٤٤٨',lat:30.0444,lon:31.2357,days:{}},sha='';
- try{const r=await gh('contents/ramadan.json?ref=main');sha=r.sha;j=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}catch(e){}
+ try{const r=await gh('ramadan.json?ref=main');sha=r.sha;j=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}catch(e){}
  const days=j.days||{},total=+j.total||30;
  let rows='';
  for(let n=1;n<=total;n++){const d=days[n]||{};
@@ -276,7 +276,7 @@ var OCJ=null,OCSHA='',OCSEL=0;
 async function occPanel(){
  const c=document.getElementById('c');
  c.innerHTML='<div class="box"><h3>🎴 كارت المناسبات</h3><p class="sm">بيتحمّل…</p></div>';
- try{const r=await gh('contents/occasions.json?ref=main');OCSHA=r.sha;OCJ=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}
+ try{const r=await gh('occasions.json?ref=main');OCSHA=r.sha;OCJ=JSON.parse(new TextDecoder().decode(unb64(r.content.replace(/\n/g,''))))}
  catch(e){c.innerHTML='<div class="box"><h3>🎴 كارت المناسبات</h3><p class="sm">مش قادر أحمّل المناسبات ('+esc(e.message)+'). لازم تكوني داخلة بالتوكن.</p></div>';return}
  ocRender();
 }
