@@ -175,6 +175,9 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--gold);background
 .nbar .ntfm span{font-size:13px;color:var(--muted,#9a9a9a);line-height:1.6;white-space:normal;overflow-wrap:anywhere;display:block;max-width:100%}
 .nbar .ntfb{padding:9px 14px;border-radius:12px;border:1.5px solid var(--gold,#d9b25f);background:var(--card2,#141414);color:var(--gold2,#d9b25f);font-family:inherit;font-size:15px;cursor:pointer;white-space:nowrap;justify-self:center}
 .nbar.den{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.vth .vld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;pointer-events:none;z-index:4}
+.vth .vld i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vlds .8s linear infinite;display:block}
+@keyframes vlds{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -350,6 +353,9 @@ function vPlay(k,i,x,ev){const card=document.querySelector(`.vcard[data-k="${k}"
  try{gpStop()}catch(_){}hit('p-'+h32(x.url));card.dataset.bg=card.style.backgroundImage||'';card.classList.add('pl');
  const v=document.createElement('video');v.controls=true;v.setAttribute('playsinline','');v.playsInline=true;v.preload='metadata';if(x.th)v.poster=x.th;v.style.cssText='width:100%;height:100%;display:block;background:#000';
  card.innerHTML='';card.appendChild(v);
+ const ld=document.createElement('div');ld.className='vld';ld.innerHTML='<i></i><span>بيتحمّل…</span>';card.appendChild(ld);
+ v.addEventListener('playing',()=>{try{ld.remove()}catch(_){}},{once:true});
+ v.addEventListener('error',()=>{try{ld.innerHTML='<span>تعذر التحميل</span>'}catch(_){}},{once:true});
  if(x.parts>1&&stU(x)){v.src=stU(x);v.play().catch(()=>{})}else if(x.parts>1){const m=document.createElement('div');m.style.cssText='position:absolute;inset:auto 0 8px 0;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000';card.style.position='relative';card.appendChild(m);let dn=0;
   Promise.all(Array.from({length:x.parts},(_,p)=>fetch(x.url+'.p'+p).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{dn++;m.textContent='جاري التحميل '+Math.round(dn/x.parts*100)+'%';return b}))).then(bs=>{m.remove();v.src=URL.createObjectURL(new Blob(bs,{type:x.mime||'video/mp4'}));v.play().catch(()=>{})}).catch(()=>{m.textContent='تعذر التحميل'})}
  else{v.src=x.url;v.play().catch(()=>{});iaFix(v,x.url,card)}}
@@ -465,8 +471,8 @@ function occTick(){const el=document.getElementById('ocLive');if(!el||el.dataset
  el.addEventListener('click',function(ev){clearTimeout(t);occClose(ev)},{once:true})}
 function occMem(){const t=occTD(),T=Date.parse(t+'T00:00:00Z'),y0=+t.slice(0,4),C=[];
  OCCB.forEach(function(x){if(x.c!='d')return;
-  if(x.k=='g'&&x.m&&x.d){[y0-1,y0,y0+1].forEach(function(y){const nd=y+'-'+String(x.m).padStart(2,'0')+'-'+String(x.d).padStart(2,'0'),df=Math.round((Date.parse(nd+'T00:00:00Z')-T)/864e5);if(df>=-2&&df<=2)C.push({x:{title:'ذكرى وفاة '+x.t,nd:nd,c:'d',n:x.y?y-(+x.y):0,e0:x},df:df})})}
-  else{const e=occAll().filter(function(o){return o.e0===x})[0];if(!e)return;const df=Math.round((Date.parse(e.nd+'T00:00:00Z')-T)/864e5);if(df>=-2&&df<=2)C.push({x:e,df:df})}});
+  if(x.k=='g'&&x.m&&x.d){[y0-1,y0,y0+1].forEach(function(y){const nd=y+'-'+String(x.m).padStart(2,'0')+'-'+String(x.d).padStart(2,'0'),df=Math.round((Date.parse(nd+'T00:00:00Z')-T)/864e5);if(df>=0&&df<=1)C.push({x:{title:'ذكرى وفاة '+x.t,nd:nd,c:'d',n:x.y?y-(+x.y):0,e0:x},df:df})})}
+  else{const e=occAll().filter(function(o){return o.e0===x})[0];if(!e)return;const df=Math.round((Date.parse(e.nd+'T00:00:00Z')-T)/864e5);if(df>=0&&df<=1)C.push({x:e,df:df})}});
  if(!C.length)return '';
  C.sort(function(a,b){return Math.abs(a.df)-Math.abs(b.df)||b.df-a.df});
  const e=C[0].x,df=C[0].df;
@@ -474,7 +480,7 @@ function occMem(){const t=occTD(),T=Date.parse(t+'T00:00:00Z'),y0=+t.slice(0,4),
   const inner=m?occMsgHTML(e,m):('<div class="ocm">'+au+'</div>');
   return '<div class="ocmem" id="ocMem"><div class="ocmh">❖ ذكرى اليوم ❖</div>'+inner+'</div>'}
  const n=e.n||0,au=ocAuHTML(e),nm=(e.e0||{}).t||e.title;
- const w=df>0?(df===1?'بعد يوم':'بعد يومين'):(df===-1?'مضى يوم':'مضى يومان');
+ const w='بعد يوم';
  const hd=df>0?'❖ ذكرى الوفاة '+w+' ❖':'❖ '+w+' على الذكرى ❖';
  const inner='<div class="ocm"><div class="ocmt">'+esc(nm)+(n>0?'\nالذكرى '+n.toLocaleString('ar-EG'):'')+'\n'+fdt(e.nd)+'</div>'+au+'</div>';
  return '<div class="ocmem" id="ocMem"><div class="ocmh">'+hd+'</div>'+inner+'</div>'}
@@ -491,7 +497,7 @@ function geo(){try{if(!D.geo||localStorage.seeng||OWN()||!/github\.io$/.test(loc
 function dayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function showOcc(){try{if(document.getElementById('sp')||document.getElementById('oc')||localStorage.occd==dayStr())return;const t0=new Date(new Date().toDateString());const L=occAll().map(e=>({e,nd:e.nd})).map(x=>({...x,df:Math.round((new Date(x.nd+'T00:00:00')-t0)/864e5)})).filter(x=>x.df>=0&&x.df<=2).sort((a,b)=>a.df-b.df);if(!L.length)return;localStorage.occd=dayStr();const W=['اليوم','غدًا','بعد غد'];const h=L.map(x=>{const n=x.e.n||0;return `<p class="ot"><b>${W[x.df]}</b><br>${esc(x.e.title)}${n>0?`<br><span class="os">الذكرى ${n.toLocaleString('ar-EG')}</span>`:''}</p>`}).join('');const o=document.createElement('div');o.id='oc';o.className='ov';o.onclick=()=>o.remove();o.innerHTML=`<div class="ocd"><div class="orn">❖ ✦ ❖</div>${h}<div class="orn">❖ ✦ ❖</div></div>`;document.body.appendChild(o)}catch(e){}}
 (function(){const s=document.getElementById('sp');if(!s)return;if(sessionStorage.sp){s.remove();return}sessionStorage.sp=1;let c=null;try{c=JSON.parse(localStorage.spl||'null')}catch(_){}const d=(c&&+c.sec>0)?+c.sec*1000:1600;setTimeout(()=>{s.style.opacity=0;setTimeout(()=>{s.remove();showOcc()},500)},d)})();
-const VER=168;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
+const VER=169;setTimeout(()=>{try{fetch('index.html?c='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER=(\d+)/);if(m&&+m[1]>VER&&!sessionStorage.vr){sessionStorage.vr=1;(window.caches?caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.replace(location.pathname+'?v='+m[1]+location.hash))}}).catch(()=>{})}catch(e){}},2500);let TK=sessionStorage.t||localStorage.t||'',DS=null,SH=null;
 const GAPI=`https://api.github.com/repos/${location.hostname.split('.')[0]}/${location.hostname}/contents/`;
 const RT=p=>{const m=/^(media[12])\/(.*)$/s.exec(p);return m?GAPI.replace(/repos\/([^/]+)\/[^/]+\/contents\//,(a,o)=>'repos/'+o+'/'+m[1]+'/contents/')+m[2]:GAPI+p};const b64=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s)},unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
