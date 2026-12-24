@@ -481,8 +481,8 @@ window.TAFSIR_DATA = {
    "video": {
     "src": "assets/video/fatiha-sample.mp4",
     "poster": "assets/video/fatiha-poster.jpg",
-    "title": "درس الفاتحة في نصف دقيقة",
-    "caption": "نموذج قصير من مادة الدرس نفسه: الآية، ومعنى الكلمة، والخلاصة."
+    "title": "درس الفاتحة في نصف دقيقة — بصوت",
+    "caption": "نموذج قصير من مادة الدرس نفسه بصوت يشرح: الآية، ومعنى الكلمة، والخلاصة (٢٩ ثانية)."
    }
   },
   "nas": {
