@@ -32,6 +32,15 @@ input[type=checkbox]{width:auto;margin:0 4px}.it input[data-t]{width:70%}input[t
 #tabs .tb{flex:0 0 calc((100% - 16px)/3);max-width:calc((100% - 16px)/3);box-sizing:border-box;font-size:13px;line-height:1.3;padding:10px 6px;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;white-space:normal;word-break:break-word}
 #tabs .tb.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 @media (max-width:430px){#tabs .tb{font-size:12px;padding:9px 4px;min-height:56px}}
+.sec{border:1.5px solid rgba(212,160,23,.55);border-radius:14px;padding:10px;margin:10px 0;background:rgba(255,255,255,.02)}
+.sec h4{margin:0 0 8px;font-size:15px;color:var(--ac,#d4a017)}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.tbl th{font-weight:600;color:var(--ac,#d4a017);font-size:12px;padding:6px 4px;border-bottom:1px solid rgba(212,160,23,.35);text-align:right}
+table.tbl td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+table.tbl tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+table.tbl td:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+.bar{display:block;height:8px;border-radius:4px;background:rgba(212,160,23,.25);overflow:hidden}
+.bar i{display:block;height:8px;background:#d4a017}
 </style></head><body><div id="w">
 <h2>لوحة التحكم</h2><div id="m" class="msg"></div><div id="c"></div>
 </div>
@@ -75,14 +84,31 @@ async function loadStats(){const el=$('#stt');el.innerHTML='<p class="sm">جار
  const rows=(arr)=>arr.length?arr.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join(''):'<p class="sm">لسه مفيش بيانات.</p>';
  const sr=secs.map((k,i)=>[TITLES[k],sv[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
  const pr=items.map((x,i)=>[x.t+' ('+(TITLES[x.k]||x.k)+')',pv[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,15);
- el.innerHTML=`<div style="display:flex;gap:8px;margin:8px 0">${card(td.u,'زوار اليوم')}${card(td.v,'مشاهدات اليوم')}</div>
- <h4>آخر 7 أيام (مشاهدات · زوار)</h4>${SD.map(d=>`<div class="it" style="gap:8px"><span style="min-width:90px" dir="ltr">${d.d.slice(5)}</span><span style="flex:1;background:#a8782a33;border-radius:6px;height:12px"><span style="display:block;height:12px;border-radius:6px;background:#a8782a;width:${Math.round((d.v||0)/wmx*100)}%"></span></span><b>${d.v||0}</b><b class="sm" style="min-width:34px;text-align:center">${d.u||0}</b></div>`).join('')}
- <h4>مصادر الزيارة</h4><div class="it" style="gap:8px"><span style="flex:1"></span><b class="sm">زوار</b><b class="sm">مشاهدات</b></div>${srcRows.length?srcRows.map(r=>`<div class="it"><span>${esc(SRCNAME(r[0]))}</span><b>${r[1].u}</b><b>${r[1].v}</b></div>`).join(''):'<p class="sm">لسه مفيش زوار بعد الفلتر. الرقم بيظهر أول ما حد حقيقي يفتح الموقع.</p>'}
- <h4>أجهزة الزوار</h4><div class="it" style="gap:8px"><span style="flex:1"></span><b class="sm">زوار</b><b class="sm">مشاهدات</b></div>${devRows.length?devRows.map(r=>`<div class="it"><span>${esc(r[0])}</span><b>${r[1].u}</b><b>${r[1].v}</b></div>`).join(''):'<p class="sm">لسه مفيش أجهزة مسجلة بعد الفلتر.</p>'}
- <p class="sm" style="border:1.5px solid #d4a01755;border-radius:10px;padding:8px;margin:8px 0">الأرقام فوق <b>زوار ومشاهدات حقيقية</b>: البوتات ومحركات البحث وأجهزة المالك مستبعدة، والزائر بيتعد مرة واحدة في اليوم. الفلتر شغال من ${esc(ST.since||'2026-12-13')}. الأرقام القديمة (إجمالي الزيارات وعدد المستخدمين) كانت قبل الفلتر وفيها بوتات، فمش دقيقة. المصدر بيتحدد بدقة لما الرابط فيه <span dir="ltr">?src=</span>؛ غير كده بيعتمد على اللي المتصفح بيبعته، وواتساب وتيك توك غالبًا بيخفوا المصدر فبيتسجلوا "مباشر".</p>
- <h4>أكتر الأقسام فتحًا</h4>${rows(sr)}<h4>أكتر الإذاعات والتلاوات تشغيلًا</h4>${rows(pr)}
- <p class="sm">أرقام الأقسام والتشغيل من أول ما الموقع اتعمل، وبتتعد لأول 8 تسجيلات.</p>
- <p class="sm">آخر تحديث: ${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</p>`}
+ const fmt=n=>(+n||0).toLocaleString('ar-EG');
+ const tbl=(title,cols,rows_,empty)=>`<div class="sec"><h4>${title}</h4>${rows_.length?`<table class="tbl"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows_.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="sm">${empty||'لسه مفيش بيانات.'}</p>`}</div>`;
+ const dayRows=SD.map(d=>[`<span dir="ltr">${d.d.slice(5)}</span>`,`<span class="bar"><i style="width:${Math.round((d.v||0)/wmx*100)}%"></i></span>`,fmt(d.v),fmt(d.u)]);
+ el.innerHTML=`
+ <div class="sec"><h4>نظرة عامة</h4>
+  <div style="display:flex;gap:8px">
+   ${card(fmt(td.u),'زوار اليوم')}${card(fmt(td.v),'مشاهدات اليوم')}
+  </div>
+  <table class="tbl" style="margin-top:10px"><tbody>
+   <tr><td>إجمالي الزوار (بعد الفلتر)</td><td>${fmt(u)}</td></tr>
+   <tr><td>إجمالي المشاهدات (بعد الفلتر)</td><td>${fmt(v)}</td></tr>
+   <tr><td>الفلتر شغال من</td><td dir="ltr">${esc(ST.since||'2026-12-13')}</td></tr>
+  </tbody></table>
+ </div>
+ ${tbl('آخر ٧ أيام',['اليوم','','مشاهدات','زوار'],dayRows,'لسه مفيش بيانات للأيام دي.')}
+ ${tbl('مصادر الزيارة',['المصدر','زوار','مشاهدات'],srcRows.map(r=>[esc(SRCNAME(r[0])),fmt(r[1].u),fmt(r[1].v)]),'لسه مفيش زوار بعد الفلتر — الرقم بيظهر أول ما حد حقيقي يفتح الموقع.')}
+ ${tbl('أجهزة الزوار',['الجهاز','زوار','مشاهدات'],devRows.map(r=>[esc(r[0]),fmt(r[1].u),fmt(r[1].v)]),'لسه مفيش أجهزة مسجلة بعد الفلتر.')}
+ ${tbl('أكتر الأقسام فتحًا',['القسم','مشاهدات'],sr.map(r=>[esc(r[0]),fmt(r[1])]),'لسه مفيش أقسام اتفتحت.')}
+ ${tbl('أكتر الإذاعات والتلاوات تشغيلًا',['الصفحة','مشاهدات'],pr.map(r=>[esc(r[0]),fmt(r[1])]),'لسه مفيش تشغيل.')}
+ <div class="sec"><h4>ملاحظات</h4>
+  <p class="sm">الأرقام فوق <b>زوار ومشاهدات حقيقية</b>: البوتات ومحركات البحث وأجهزة المالك مستبعدة، والزائر بيتعد مرة واحدة في اليوم.</p>
+  <p class="sm">المصدر بيتحدد بدقة لما الرابط فيه <span dir="ltr">?src=</span>؛ غير كده بيعتمد على اللي المتصفح بيبعته، وواتساب وتيك توك غالبًا بيخفوا المصدر فبيتسجلوا «مباشر».</p>
+  <p class="sm">أرقام الأقسام والتشغيل من أول ما الموقع اتعمل، وبتتعد لأول ٨ تسجيلات.</p>
+  <p class="sm">آخر تحديث: ${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</p>
+ </div>`}
 const GOV=[['cairo','القاهرة','cairo'],['giza','الجيزة','giza|jiza'],['alex','الإسكندرية','alexandria|iskandar'],['qalyubia','القليوبية','qalyub|kalyub|qaliub'],['sharqia','الشرقية','sharq|sharkia|sharki'],['dakahlia','الدقهلية','dakahl|daqahl|dakahli'],['gharbia','الغربية','gharb'],['monufia','المنوفية','monuf|minuf|menuf|menof'],['beheira','البحيرة','behei|buhay|behera|bohe'],['kafr','كفر الشيخ','kafr|kafar'],['damietta','دمياط','damiet|dumyat'],['portsaid','بورسعيد','port said|bur said|portsaid'],['ismailia','الإسماعيلية','ismail'],['suez','السويس','suez'],['nsinai','شمال سيناء','north sinai|shamal sina'],['ssinai','جنوب سيناء','south sinai|janub sina'],['faiyum','الفيوم','faiyum|fayoum|fayyum|el fayum'],['benisuef','بني سويف','beni suef|bani suwayf|beni sweif|beni sueif|bani suef'],['minya','المنيا','minya|minia'],['asyut','أسيوط','asyut|assiut|asyout|asiut'],['sohag','سوهاج','sohag|suhaj|souhag'],['qena','قنا','qena|qina'],['luxor','الأقصر','luxor|uqsur'],['aswan','أسوان','aswan|assuan'],['redsea','البحر الأحمر','red sea|bahr al ahmar|hurghada'],['newvalley','الوادي الجديد','new valley|wadi'],['matrouh','مطروح','matrou|matruh|marsa']];
 async function loadGov(){const el=$('#gvt');el.innerHTML='<p class="sm">جاري التحميل (حوالي 15 ثانية)...</p>';const ks=[...GOV.map(g=>[g[0],g[1]]),['other','مصر (محافظة غير معروفة)'],['abroad','خارج مصر']],vals=[];for(let i=0;i<ks.length;i+=5){vals.push(...await Promise.all(ks.slice(i,i+5).map(k=>gv('g-'+k[0]))));await new Promise(r=>setTimeout(r,2500))}
  const rows=ks.map((k,i)=>[k[1],vals[i]||0]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((s,r)=>s+r[1],0);
@@ -159,13 +185,16 @@ function tabsUI(){const n=+(sessionStorage.tab||0),bx=[...document.querySelector
  _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#ec4899;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#studio">🎛 استوديو التصميم</a>');
  _ch[5].insertAdjacentHTML('beforebegin','<a class="tb" style="--ac:#22c55e;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#home">🏠 الشاشة الرئيسية</a>');
  bar.insertBefore(_H('الأرقام'),_ch[5]);
- bar.insertAdjacentHTML('beforeend','<div class="tgh">الإدارة</div>');bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#d4a017;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#lists">🗂 القوائم</a>');
- bar.insertAdjacentHTML('beforeend',"<a class=\"tb\" style=\"--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)\" href=\"#s=quranradio\">◎ إدارة الإذاعة</a>");
- bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
- bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
- bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ramadan">🌙 رمضان</a>');
- bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#f0b45c;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ocfmt">🎴 كارت المناسبات</a>');
- bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
+ bar.insertAdjacentHTML('beforeend','<div class="tgh">المحتوى</div>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#e08a2b;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#texts">✎ النصوص والترتيب</a>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#d4a017;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#lists">🗂 القوائم</a>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#3b82f6;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#s=quranradio">◎ إدارة الإذاعة</a>');
+bar.insertAdjacentHTML('beforeend','<div class="tgh">المناسبات</div>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#f0b45c;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ocfmt">🎴 كارت المناسبات</a>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#ramadan">🌙 رمضان</a>');
+bar.insertAdjacentHTML('beforeend','<div class="tgh">الإدارة</div>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#1fa7b8;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#repair">🛠 صيانة وأمان</a>');
+bar.insertAdjacentHTML('beforeend','<a class="tb" style="--ac:#c084fc;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="#links">🔗 الروابط</a>');
  bx.forEach(b=>b.style.display=+b.dataset.tab==n?'':'none')}
 function colorUI(){const g=(m)=>Object.keys(CN).map(k=>`<label class="cl">${CN[k]}<input type="color" data-m="${m}" data-k="${k}" value="${(DATA.theme[m]||{})[k]||DEF[m][k]}"></label>`).join('');
  $('#cd').innerHTML=g('dark');$('#cl').innerHTML=g('light');$('#dm').value=DATA.defaultTheme||'';
