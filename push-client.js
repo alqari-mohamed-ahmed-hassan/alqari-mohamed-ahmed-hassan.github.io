@@ -181,11 +181,6 @@
                    '<button class="bw" style="width:auto;margin:0;padding:6px 12px">تفعيل</button></div>');
       list.appendChild(row);
     }
-    if (CFG.wa){
-      var wr = el('<div class="row" id="warow"><div class="n">💬</div>قناة واتساب<span class="hint">كل جديد على واتساب</span>' +
-                  '<a class="bw" style="width:auto;margin:0;padding:6px 12px;text-decoration:none" href="'+CFG.wa+'" target="_blank" rel="noopener">افتح</a></div>');
-      list.appendChild(wr);
-    }
     renderRow();
   }
 

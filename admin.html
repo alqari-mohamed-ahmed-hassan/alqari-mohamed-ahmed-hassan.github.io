@@ -56,7 +56,7 @@ function showUpd(v){if(document.getElementById("upd"))return;const b=document.cr
 async function checkVer(){try{const r=await fetch("admin.html?cb="+Date.now(),{cache:"no-store"});if(!r.ok)return;const x=await r.text();const m=x.match(/نسخة لوحة التحكم (\d+)/);if(m&&+m[1]>AV)showUpd(+m[1])}catch(e){}}
 addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});setInterval(checkVer,300000);setTimeout(checkVer,1500);
 const SECS={surahs:'سور كاملة',picks:'تلاوات مختارة',anasheed:'ترانيم',azhar:'الأزهر الشريف',taraweeh:'تراويح رمضان',studio:'تسجيلات الاستوديو',streams:'تسجيلات البث'};
-const TITLES={surahs:'سور كاملة',picks:'تلاوات مختارة',anasheed:'ترانيم',azhar:'الأزهر الشريف',taraweeh:'تراويح رمضان',studio:'تسجيلات الاستوديو',posts:'المنشورات',streams:'تسجيلات البث',quranradio:'إذاعة القرآن الكريم',occasions:'المناسبات'};
+const TITLES={surahs:'سور كاملة',picks:'تلاوات مختارة',anasheed:'ترانيم',azhar:'الأزهر الشريف',taraweeh:'تراويح رمضان',studio:'تسجيلات الاستوديو',posts:'المنشورات',streams:'تسجيلات البث',occasions:'المناسبات'};
 const CN={bg:'الخلفية',bg2:'الخلفية الثانية',card:'الأزرار والبطاقات',card2:'الأزرار (الظل)',gold:'لون الإطار',gold2:'لون العناوين',text:'لون الكتابة',muted:'كتابة ثانوية'};
 const DEF={dark:{bg:'#0b1d4a',bg2:'#12306e',card:'#173a85',card2:'#0e2a66',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b9c4e4'},light:{bg:'#e3ebdf',bg2:'#d3dfcf',card:'#f2f6ef',card2:'#dfe8da',gold:'#5f7f5a',gold2:'#3f5d3b',text:'#24331f',muted:'#61735c'}};
 const PRE={'ملكي أزرق':DEF.dark,'أخضر':{bg:'#06281c',bg2:'#0d4030',card:'#12573f',card2:'#0a3a2a',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b8d8c8'},'أسود وذهبي':{bg:'#0a0a0a',bg2:'#1a1a1a',card:'#2a2a2a',card2:'#141414',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#b5b5b5'},'بني':{bg:'#2a1608',bg2:'#4a2a12',card:'#5e3a1a',card2:'#3d2210',gold:'#d9b25f',gold2:'#f3d98e',text:'#f7f1de',muted:'#d8c2a4'},'بنفسجي':{bg:'#1f0f3d',bg2:'#34195f',card:'#4a2688',card2:'#2d1658',gold:'#e0b45f',gold2:'#f6dc98',text:'#f7f1de',muted:'#cdbfe6'}};
@@ -152,7 +152,7 @@ function azMove(i,d){var j=i+d;if(j<0||j>=AZK.length)return;var x=AZK[i];AZK[i]=
 function azAdd(){var a=document.getElementById('azt'),b=document.getElementById('azs');var t=(a.value||'').trim();if(!t){say('اكتبي الذكر الأول',1);return}var n=parseFloat(b.value);if(!(n>=1))n=5;if(n>60)n=60;if(!AZK)AZK=[];AZK.push({t:t,s:n});a.value='';azSave();azDraw()}
 setInterval(function(){var el=document.getElementById('azl');if(el&&!el.getAttribute('data-ld')){el.setAttribute('data-ld','1');azLoad()}},1000);
 function liveTest(i){var x=(DATA.sections.quranradio||[])[i];if(!x||!x.url)return say('مفيش رابط للمحطة',1);say('جاري اختبار المحطة ...',0,1);var a=new Audio();var done=0;var fin=function(ok,m){if(done)return;done=1;try{a.pause();a.removeAttribute('src')}catch(e){}say(m,ok?0:1)};a.addEventListener('playing',function(){fin(1,'المحطة شغالة ✔')});a.addEventListener('canplay',function(){fin(1,'المحطة شغالة ✔')});a.addEventListener('error',function(){fin(0,'المحطة مش شغالة ✖ جربي رابط تاني')});a.muted=true;a.preload='auto';a.src=x.url;try{a.load();var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){fin(0,'المحطة مش شغالة ✖')}setTimeout(function(){fin(0,'المحطة مردّتش في 10 ثواني ✖')},10000)}
-const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',studio:'#c2185b',streams:'#7a8f1e',posts:'#2ea36b',quranradio:'#3b82f6',occasions:'#d4a017'};
+const SC={surahs:'#2ea36b',picks:'#e0524d',anasheed:'#e08a2b',azhar:'#9b5de5',taraweeh:'#1fa7b8',studio:'#c2185b',streams:'#7a8f1e',posts:'#2ea36b',occasions:'#d4a017'};
 function secPanel(k){if(!TITLES[k]){location.hash='';return}const isP=k=='posts',isO=k=='occasions',isR=k=='quranradio';
  $('#c').innerHTML=`<div id="tabs"><a class="tb on" style="--ac:${SC[k]||'#2ea36b'};text-decoration:none;text-align:center;display:block;padding:10px" href="index.html#${k}">⬅ رجوع للموقع</a><a class="tb" style="--ac:#888;text-decoration:none;text-align:center;display:block;padding:10px;color:var(--text)" href="admin.html" onclick="location.hash='';return false">كل الإعدادات</a></div>
 <div class="box" data-tab="1" style="--ac:${SC[k]||'#2ea36b'}"><h3>اسم القسم: ${TITLES[k]}</h3><input id="stl" value="${esc(DATA.titles[k]||TITLES[k])}"><label class="sm"><input type="checkbox" id="sshow" ${DATA.hidden.includes(k)?'':'checked'}> يظهر في الصفحة الرئيسية</label><button onclick="saveSec('${k}')">حفظ</button></div>
@@ -603,9 +603,9 @@ const AZDEF=[{"t": "اللهم صلِّ وسلِّم على سيدنا محمد 
 async function resetAzkar(){if(!confirm('ترجعي الأذكار للقائمة الأصلية؟ (تقدري تتراجعي من "تراجع")'))return;try{await putFile2('azkar.json',JSON.stringify(AZDEF,null,1),'edit azkar');say('تم')}catch(e){say('حصل خطأ: '+e.message,1)}}
 async function forceRefresh(){if(!confirm('ترفعي رقم نسخة الموقع عشان كل الزوار يحمّلوا الجديد؟'))return;try{say('جاري...',0,1);const ix=await readFile2('index.html');const m=ix.text.match(/const VER=(\d+);/);if(!m)throw new Error('رقم النسخة مش لاقياه');const n=+m[1]+1;await putFile2('index.html',ix.text.replace(m[0],'const VER='+n+';'),'bump version');const sw=await readFile2('sw.js');if(sw){const s=sw.text.match(/const C='qari-v(\d+)'/);if(s)await putFile2('sw.js',sw.text.replace(s[0],"const C='qari-v"+(+s[1]+1)+"'"),'bump cache')}say('تم. رقم النسخة بقى '+n+' وهيظهر للزوار بعد ما النشر يخلص.')}catch(e){say('حصل خطأ: '+e.message,1)}}
 
-const SKEYS=['surahs','picks','anasheed','azhar','taraweeh','studio','gallery','posts','streams','quranradio','occasions'];
+const SKEYS=['surahs','picks','anasheed','azhar','taraweeh','studio','gallery','posts','streams','occasions'];
 const TT2=Object.assign({},TITLES,{gallery:'معرض الصور'});
-let TXM={},TXC=[],ORD=[],ST={},SH={},SI={};const IC0={surahs:'♪',picks:'▶',anasheed:'❖',azhar:'☪',taraweeh:'☾',studio:'◉',gallery:'❀',posts:'✎',streams:'●',quranradio:'◎',occasions:'✦'};
+let TXM={},TXC=[],ORD=[],ST={},SH={},SI={};const IC0={surahs:'♪',picks:'▶',anasheed:'❖',azhar:'☪',taraweeh:'☾',studio:'◉',gallery:'❀',posts:'✎',streams:'●',occasions:'✦'};
 function tileUI(){const t=DATA.tiles||{};$('#tc').value=t.cols||'2';$('#ts').value=t.size||'m';$('#tr').value=t.rad||'rd';$('#ti').value=t.ic||'m'}
 function tileSave(){wrap(async()=>{DATA.tiles={cols:$('#tc').value,size:$('#ts').value,rad:$('#tr').value,ic:$('#ti').value}},'tiles').then(()=>say('تم الحفظ. يظهر في الموقع خلال دقيقة تقريبًا.'))}
 function tileReset(){wrap(async()=>{delete DATA.tiles},'tiles').then(()=>{tileUI();say('رجعت للشكل الأصلي')})}
@@ -675,7 +675,7 @@ function txShow(){txRead();const q=($('#tsq').value||'').trim(),ks=Object.keys(T
 async function txSave(){try{txRead();say('جاري الحفظ...',0,1);await putFile2('texts.json',JSON.stringify(TXM,null,1),'save texts');say('تم الحفظ ('+Object.keys(TXM).length+' نص متغيّر). يظهر في الموقع خلال دقيقة تقريبًا.')}catch(e){say('حصل خطأ: '+e.message,1)}}
 
 
-const GRIDK=['surahs','picks','anasheed','azhar','taraweeh','studio','gallery','posts','streams','quranradio','occasions'];const GLUB={taraweeh:'تراويح رمضان',gallery:'معرض الصور',posts:'المنشورات',streams:'تسجيلات البث',quranradio:'إذاعة القرآن',occasions:'المناسبات'};
+const GRIDK=['surahs','picks','anasheed','azhar','taraweeh','studio','gallery','posts','streams','occasions'];const GLUB={taraweeh:'تراويح رمضان',gallery:'معرض الصور',posts:'المنشورات',streams:'تسجيلات البث',occasions:'المناسبات'};
 function he(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function hcfg(){const H=DATA.home=DATA.home||{};H.splash=H.splash||{};H.qr=H.qr||{};H.occ=H.occ||{};H.grid=H.grid||{};H.hide=H.hide||{};return H}
 let HQ=[];
