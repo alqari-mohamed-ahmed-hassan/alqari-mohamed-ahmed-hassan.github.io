@@ -734,7 +734,12 @@ window.TAFSIR_DATA = {
      "الوسواس يكون من الجن ومن الإنس"
     ]
    ],
-   "video": null
+   "video": {
+    "src": "assets/video/nas-sample.mp4",
+    "poster": "assets/video/nas-poster.jpg",
+    "title": "درس سورة الناس في دقيقة — بصوت",
+    "caption": "فيديو الدرس نفسه بصوت يشرح: الآية، ومعناها من كلام السعدي، والخلاصة (٦٣ ثانية)."
+   }
   }
  }
 };
