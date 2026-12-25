@@ -183,12 +183,6 @@
         'متصفحك لا يشغّل الفيديو؛ يمكنك متابعة الدرس نصًّا.</video>' +
         '<div class="video-meta"><b>' + esc(surah.video.title) + '</b><span>' + esc(surah.video.caption) + '</span></div>';
       c.appendChild(vc);
-    } else {
-      var slot = el('div', 'video-slot');
-      slot.style.marginTop = '16px';
-      slot.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6.5v11l9-5.5Z"/><circle cx="12" cy="12" r="9"/></svg></span>' +
-        '<div><b>فيديو الدرس: قيد الإعداد</b><span>لكل درس فيديو قصير (٢٠–٣٠ ثانية): الآية، ومعنى كلمة، والخلاصة. شاهد النموذج الجاهز في درس الفاتحة.</span></div>';
-      c.appendChild(slot);
     }
 
     var p = S.progress(surahId);

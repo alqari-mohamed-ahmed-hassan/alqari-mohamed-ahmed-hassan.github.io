@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدرس — تعلّم التفسير</title>
+<meta name="description" content="درس تفاعلي في التفسير: الآية، معاني الكلمات، التفسير مقسّمًا، أسئلة وألعاب وخلاصة.">
+<meta name="theme-color" content="#0f4a3d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css?v=2">
+<link rel="stylesheet" href="assets/theme.css?v=2">
+</head>
+<body data-lesson="lesson">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22V5.5Z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5A2.5 2.5 0 0 1 21 22V5.5Z"/></svg>
+      </span>
+      <span id="lesson-name">الدرس<small id="lesson-tafsir">تعلّم التفسير</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="btn-simple" type="button" aria-pressed="false">وضع مبسّط</button>
+  </div>
+  <div class="wrap">
+    <div class="progress-meta">
+      <span id="progress-pos">الخطوة ١</span>
+      <span id="pts" class="stars" aria-label="النقاط"></span>
+    </div>
+  </div>
+  <div class="progress-rail" role="presentation"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="app" class="stage"></div>
+  </div>
+  <footer class="site">
+    <div class="wrap">
+      التفسير منقول كما هو من تفسير السعدي «تيسير الكريم الرحمن»، أو من تفسير ابن كثير، أو من جامع البيان للطبري — بحسب ما اخترت. النص القرآني من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a>.
+    </div>
+  </footer>
+</main>
+
+<nav class="navbar" aria-label="التنقل في الدرس">
+  <div class="wrap">
+    <button class="btn btn-ghost" id="btn-prev" type="button" aria-label="السابق">→ السابق</button>
+    <button class="btn btn-primary" id="btn-next" type="button">التالي</button>
+  </div>
+</nav>
+
+
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var track = p.get('track') || 'kids';
+  var taf = p.get('tafsir') || 'saadi';
+  try{
+    localStorage.setItem('tafsir.profile', JSON.stringify({name:'تجربة', age: track==='kids'?10:30, track: track, since: Date.now()}));
+    localStorage.setItem('tafsir.choice', taf);
+    localStorage.setItem('tafsir.simple', track==='kids'?'1':'0');
+  }catch(e){}
+})();
+</script>
+<script src="assets/store.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/illo.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/lesson.js"></script>
+
+<script>
+(function(){
+  var errors=[]; window.addEventListener('error',function(e){errors.push(e.message);});
+  var params=new URLSearchParams(location.search);
+  var target=params.has('n')?parseInt(params.get('n'),10):-1;
+  var act=params.get('act')||'';
+  var pick=parseInt(params.get('pick')||'0',10);
+  var sid=params.get('s')==='nas'?'nas':'fatiha';
+  var su=window.TAFSIR_DATA.surahs[sid];
+  var map={};
+  su.match.forEach(function(p){map[p[0]]=p[1];});
+  var visited=0, guard=0, points0='';
+  function q(sel){return document.querySelector(sel);}
+  function qa(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+  function next(){return document.getElementById('btn-next');}
+  function finish(status){
+    var d=document.createElement('div'); d.id='test-result';
+    d.textContent=status+' visited='+visited+' pts='+(document.getElementById('pts').textContent||'')+
+      ' aria='+document.getElementById('pts').getAttribute('aria-label')+
+      ' errors='+(errors.join(' | ')||'none');
+    document.body.appendChild(d); document.title='READY '+status;
+  }
+  function filledSlots(){return qa('.slot.filled').length;}
+  function tick(){
+    if(guard++>500){finish('GUARD');return;}
+    if(target>=0 && visited>=target){
+      if(act==='words' && q('.word-chip')){ var ch=qa('.word-chip'); ch[ch.length-1].click(); }
+      if(act==='wrong' && q('.option')){ var op=qa('.option'); (op[1]||op[0]).click(); }
+      if(act==='match' && q('.match-btn')){ var ls=qa('.match-btn.side-a'); ls[0].click(); }
+      if(act==='order' && q('.pool-item')){ qa('.pool-item')[0].click(); }
+      var sy=parseInt(params.get('scroll')||'0',10); if(sy) window.scrollTo(0,sy);
+      setTimeout(function(){finish('STOPPED');},120); return;
+    }
+    if(q('.end')){finish('END');return;}
+    if(q('.word-chip') && next().disabled){ qa('.word-chip').forEach(function(c){c.click();}); setTimeout(tick,30); return; }
+    if(q('.option') && next().disabled){ var o=qa('.option'); (o[pick]||o[0]).click(); setTimeout(tick,30); return; }
+    if(q('.match-btn') && next().disabled){
+      var lefts=qa('.match-btn.side-a'), rights=qa('.match-btn:not(.side-a)');
+      for(var i=0;i<lefts.length;i++){
+        if(lefts[i].classList.contains('done')) continue;
+        lefts[i].click();
+        var want=map[lefts[i].textContent.trim()];
+        for(var j=0;j<rights.length;j++){
+          if(rights[j].classList.contains('done')) continue;
+          if(rights[j].textContent.trim()===want){ rights[j].click(); break; }
+        }
+      }
+      setTimeout(tick,40); return;
+    }
+    if(q('.pool-item') && next().disabled){
+      var idx=filledSlots();
+      var wantText=su.verses[idx]?su.verses[idx].text:'';
+      var items=qa('.pool-item'), clicked=false;
+      for(var k=0;k<items.length;k++){
+        if(items[k].textContent.trim()===wantText.trim()){ items[k].click(); clicked=true; break; }
+      }
+      if(!clicked && items.length){ items[0].click(); }
+      setTimeout(tick,40); return;
+    }
+    if(!next().disabled){ visited++; next().click(); setTimeout(tick,30); return; }
+    finish('STUCK');
+  }
+  setTimeout(tick,150);
+})();
+</script>
+</body>
+</html>
