@@ -185,9 +185,53 @@
   }
 
 
+  /* ---------- install (PWA) row, same shape as the notifications row ---------- */
+  window.__ip = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); window.__ip = e; try { mountInstallRow(); } catch(_){}
+  });
+  window.addEventListener('appinstalled', function(){ window.__ip = null; try { mountInstallRow(); } catch(_){} });
+  window.__installed = function(){
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (navigator.standalone === true) return true;
+    } catch(_){}
+    return false;
+  };
+  window.__doInstall = function(btn){
+    var row = btn && btn.parentNode;
+    if (window.__ip){
+      try { window.__ip.prompt(); } catch(_){}
+      var pr = window.__ip.userChoice;
+      window.__ip = null;
+      if (pr && pr.then) pr.then(function(){ try { mountInstallRow(); } catch(_){} });
+      else { try { mountInstallRow(); } catch(_){} }
+      return;
+    }
+    var h = row && row.querySelector ? row.querySelector('.hint') : null;
+    if (h) h.textContent = 'من قايمة المتصفح ⋮ ← تثبيت التطبيق';
+  };
+  function mountInstallRow(){
+    var old = document.getElementById('instrow');
+    if (!location.hash || location.hash.indexOf('settings') < 0){ if (old) old.remove(); return; }
+    var list = document.querySelector('#app .list');
+    if (!list) return;
+    var done = window.__installed();
+    if (old && old.dataset.st === (done ? 'd' : 'n')) return;
+    if (old) old.remove();
+    var row = el('<div class="row" id="instrow"><div class="n">📲</div>تثبيت الموقع<span class="hint">' +
+                 (done ? 'مثبّت على الجهاز' : 'زي تطبيق على الشاشة') + '</span>' +
+                 (done ? '' : '<button class="bw" style="width:auto;margin:0;padding:6px 12px">تثبيت</button>') + '</div>');
+    row.dataset.st = done ? 'd' : 'n';
+    var ib = row.querySelector('button');
+    if (ib) ib.addEventListener('click', function(){ window.__doInstall(ib); });
+    list.appendChild(row);
+  }
+
   function afterDraw(){
     try { mountCard(); } catch(e){}
     try { mountSettingsRow(); } catch(e){}
+    try { mountInstallRow(); } catch(e){}
   }
 
   /* ---------- boot ---------- */
