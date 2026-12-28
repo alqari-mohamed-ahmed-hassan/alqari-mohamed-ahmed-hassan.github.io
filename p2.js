@@ -309,11 +309,11 @@
 
   /* ---------- sheets ---------- */
   function closeSheet() { var o = G('p2ov'); if (o) o.remove(); }
-  function sheet(title, html) {
+  function sheet(title, html, white) {
     closeSheet();
     var o = document.createElement('div');
     o.id = 'p2ov'; o.className = 'p2ov';
-    o.innerHTML = '<div class="p2mb" role="dialog" aria-modal="true" aria-label="' + E(title) + '">' +
+    o.innerHTML = '<div class="p2mb' + (white ? ' p2w' : '') + '" role="dialog" aria-modal="true" aria-label="' + E(title) + '">' +
       '<div class="p2mh"><h3>' + E(title) + '</h3><button type="button" class="p2mx" aria-label="إغلاق">✕</button></div>' +
       '<div class="p2mc">' + html + '</div></div>';
     o.addEventListener('click', function (e) { if (e.target === o) closeSheet(); });
@@ -392,7 +392,7 @@
     if (!cur) return;
     var m = surahOf(cur.x.title);
     if (!m) { say('مفيش نص متاح للتلاوة دي'); return; }
-    sheet('نص السورة', '<p class="p2hint">جاري تحميل النص…</p>');
+    sheet('نص السورة', '<p class="p2hint">جاري تحميل النص…</p>', true);
     quran().then(function () {
       var o = G('p2ov'); if (!o) return;
       if (m.juz) { textSheet(m.n, 1, 0, true); } else { textSheet(m.n, m.from, m.to, false); }
