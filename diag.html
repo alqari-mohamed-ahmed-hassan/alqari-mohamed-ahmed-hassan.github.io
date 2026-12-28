@@ -68,22 +68,21 @@ function card(t){
 function setS(id,txt,cls){ var e=document.getElementById('s_'+id); if(e){ e.textContent=txt; e.className='rs '+(cls||''); } }
 function audioTest(t){
   return new Promise(function(res){
-    var a=new Audio(); a.preload='auto'; a.crossOrigin=null; a.src=t.d;
-    var done=false, t0=Date.now(), first=null;
-    function fin(txt,cls,extra){
+    var a=new Audio(); a.preload='auto'; a.src=t.d;
+    var done=false, t0=Date.now(), first=null, played=false;
+    function fin(txt,cls){
       if(done) return; done=true;
+      var snap={err:a.error?('code='+a.error.code+' name='+errName(a.error.code)+' msg='+(a.error.message||'')):'no error',
+                rs:a.readyState,ns:a.networkState,dur:a.duration,ct:a.currentTime,src:a.currentSrc||a.src};
       try{a.pause();a.removeAttribute('src');a.load();}catch(e){}
-      var err=a.error;
-      var o={id:t.id,ok:cls==='ok',msg:txt,err:err?('code='+err.code+' name='+errName(err.code)+' msg='+(err.message||'')):null,
-             rs:a.readyState,ns:a.networkState,src:a.currentSrc||a.src,first:first,dur:a.duration};
-      setS(t.id, txt+(err?(' — '+o.err):''), cls);
-      log('AUDIO '+t.id+' :: '+txt+' | '+(o.err||'no error')+' | readyState='+o.rs+' networkState='+o.ns+' firstEvent='+first+'ms duration='+o.dur+' src='+o.src);
-      res(o);
+      setS(t.id, txt+(snap.err!=='no error'?(' — '+snap.err):''), cls);
+      log('AUDIO '+t.id+' :: '+txt+' | '+snap.err+' | readyState='+snap.rs+' networkState='+snap.ns+' currentTime='+(Math.round(snap.ct*10)/10)+' duration='+(isFinite(snap.dur)?Math.round(snap.dur):snap.dur)+' firstEvent='+first+'ms src='+snap.src);
+      res({id:t.id,ok:cls==='ok',msg:txt,snap:snap,first:first});
     }
-    a.addEventListener('playing',function(){ if(first===null) first=Date.now()-t0; });
-    a.addEventListener('timeupdate',function(){ if(a.currentTime>0.25) fin('شغالة ✔ ('+Math.round(a.currentTime)+' ثانية)','ok'); });
-    a.addEventListener('error',function(){ var e=a.error; fin('مش شغالة ✖',(e&&e.code===2)?'warn':'bad'); });
-    setTimeout(function(){ fin('مفيش صوت في ٦ ثواني (لا تشغيل ولا خطأ)','warn'); },6000);
+    a.addEventListener('playing',function(){ played=true; if(first===null) first=Date.now()-t0; });
+    a.addEventListener('timeupdate',function(){ if(a.currentTime>0.25) fin('شغالة ✔ — اتقدمت '+(Math.round(a.currentTime*10)/10)+' ثانية','ok'); });
+    a.addEventListener('error',function(){ fin('مش شغالة ✖ خطأ من المتصفح',(a.error&&a.error.code===2)?'warn':'bad'); });
+    setTimeout(function(){ if(played) fin('المتصفح قال «شغالة» بس الصوت واقف عند ٠','warn'); else fin('مفيش صوت ولا خطأ في ٧ ثواني','warn'); },7000);
     var p=a.play();
     if(p&&p.catch) p.catch(function(e){ fin('المتصفح رفض التشغيل: '+e.name,'bad'); });
   });
