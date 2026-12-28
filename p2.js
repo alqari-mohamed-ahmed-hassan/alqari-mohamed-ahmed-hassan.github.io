@@ -281,6 +281,7 @@
       var p = posGet(cur);
       if (p && p.t > 5 && p.t < d - 5) target = p.t;
     }
+    window.__p2restore = { t: target, fromLink: fromLink, at: Date.now(), d: Math.round(d) };
     if (target > 0) {
       try { A.currentTime = target; } catch (e) {}
       if (!fromLink) {
@@ -556,15 +557,16 @@
   A.addEventListener('seeked', function () { msPos(); paintTime(); });
   A.addEventListener('durationchange', function () { restore(); paintTime(); msPos(); });
   A.addEventListener('ended', function () {
-    if (cur) { posDel(cur); }
+    var it = cur || item();
+    if (it) posDel(it);
     if (slp.mode === 'end') { sleepClear(); say('خلصت التلاوة — المؤقت وقف'); return; }
-    if (cur) {
-      var m = surahOf(cur.x.title || '');
+    try {
+      var m = it ? surahOf(it.x.title || '') : null;
       if (m && !m.juz && (!m.from || m.from <= 1) && !m.to) {
         var o = khAll();
-        if (!o[m.n]) { o[m.n] = Date.now(); ss('p2kh', JSON.stringify(o)); }
+        if (!o[m.n]) { o[m.n] = Date.now(); ss('p2kh', JSON.stringify(o)); window.__p2lastMark = m.n; }
       }
-    }
+    } catch (e) {}
     msState();
   });
   window.addEventListener('pagehide', function () { if (cur) posSet(cur, A.currentTime, A.duration); });
@@ -604,6 +606,7 @@
 
   /* ?t= deep link: the site's own deep link starts playback, restore() seeks. */
   window.p2Surah = surahOf;
+  window.p2State = function () { return { cur: cur && { k: cur.k, i: cur.i, title: cur.x && cur.x.title }, restoredFor: restoredFor, ab: ab, slp: { mode: slp.mode, at: slp.at }, khatma: khAll(), speed: spd(), rate: A.playbackRate, t: A.currentTime, paused: A.paused, restore: window.__p2restore || null, lastMark: window.__p2lastMark || null }; };
   window.p2Sleep = sleepSet;
   window.p2Share = shareAt;
   window.p2Text = openText;
