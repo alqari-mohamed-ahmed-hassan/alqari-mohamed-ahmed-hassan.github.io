@@ -127,7 +127,6 @@ function sqTitleFrom(text,cb){
   });
  });
 }
-window.sqTitleFrom=function(t,cb){sqTitleFrom(t,cb)};
 window.sqSuggest=function(tid,sid){
  var src=document.getElementById(sid),dst=document.getElementById(tid);if(!dst)return;
  var v=(src&&src.value||dst.value||'').trim();
