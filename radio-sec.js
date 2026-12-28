@@ -153,12 +153,13 @@
     addCSS();
     hook();
     try { Radio.onChange(status); } catch (e) {}
+    if (location.hash === '#quranradio') { try { draw(); } catch (e) {} }
     fetch('radio.json?v=1', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         RD = j;
         try { rMark(); } catch (e) {}
-        if (!location.hash || location.hash === '#') { try { draw(); } catch (e) {} }
+        if (!location.hash || location.hash === '#' || location.hash === '#quranradio') { try { draw(); } catch (e) {} }
       })
       .catch(function () {});
   }
