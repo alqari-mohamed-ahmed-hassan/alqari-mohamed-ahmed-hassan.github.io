@@ -148,6 +148,8 @@
       if ((A.currentTime || 0) <= ab.a + 2) { say('لازم تكون بعد نقطة البداية بثانيتين على الأقل'); return; }
       ab.b = Math.floor(A.currentTime || 0);
       ab.count = 0; ab.done = 0;
+      ab.lock = 1; setTimeout(function () { ab.lock = 0; }, 600);
+      try { A.currentTime = ab.a; } catch (e) {}
       abPaint();
       abSheet();
       return;
