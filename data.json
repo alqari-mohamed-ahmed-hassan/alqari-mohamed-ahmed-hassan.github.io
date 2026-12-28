@@ -1157,7 +1157,7 @@
    "img": "",
    "text": "القارئ محمد أحمد حسن",
    "sub": "❖ ✦ ❖",
-   "sec": 1.6,
+   "sec": 1,
    "off": 0
   },
   "occ": {
@@ -1192,7 +1192,11 @@
    "tiktok": 0
   },
   "note": "",
-  "tiktok": "https://www.tiktok.com/@mohamed51127"
+  "tiktok": "https://www.tiktok.com/@mohamed51127",
+  "qr": {
+   "title": "",
+   "order": []
+  }
  },
  "defaultPal": "d2",
  "lists": [
