@@ -47,3 +47,16 @@ body.p2-hc .pl2{background:#000!important}
 body.p2-hc a{text-decoration:underline!important}
 body.p2-hc .p2q{color:#fff}
 body.p2-rm *,body.p2-rm *::before,body.p2-rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* white reading sheet */
+.p2mb.p2w{background:#fff;color:#141414;border-color:#d9b25f;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+.p2w .p2mh{border-bottom:1px solid rgba(0,0,0,.12);background:#faf7ef;border-radius:18px 18px 0 0}
+.p2w .p2mh h3{color:#3a2a08}
+.p2w .p2mx{color:#3a2a08}
+.p2w .p2hint{color:#5b5347}
+.p2w .p2bis{color:#7a5a12}
+.p2w .p2q{color:#111;font-size:21px;line-height:2.15}
+.p2w .p2q.big{font-size:27px;line-height:2.2}
+.p2w .p2an{color:#8a6414;font-size:13px}
+.p2w .bw{background:#fff;color:#3a2a08;border:1.5px solid #d9b25f}
+.p2w select{background:#fff!important;color:#141414!important;border-color:#d9b25f!important}
