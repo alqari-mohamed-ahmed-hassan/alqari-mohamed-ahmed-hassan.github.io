@@ -389,8 +389,9 @@
     return h;
   }
   function openText() {
-    if (!cur) return;
-    var m = surahOf(cur.x.title);
+    var it = cur || item();
+    if (!it) { say('اختاري تلاوة الأول'); return; }
+    var m = surahOf(it.x.title);
     if (!m) { say('مفيش نص متاح للتلاوة دي'); return; }
     sheet('نص السورة', '<p class="p2hint">جاري تحميل النص…</p>', true);
     quran().then(function () {
