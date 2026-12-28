@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>فحص كل الإذاعات</title>
+<style>
+:root{--bg:#0a0a0a;--card:#151515;--gold:#d9b25f;--gold2:#f3d98e;--text:#f7f1de;--muted:#9a9a9a;--ok:#4fd18b;--bad:#ff8a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic',serif;display:flex;justify-content:center}
+#w{width:100%;max-width:480px;padding:16px 14px}
+h1{font-size:19px;color:var(--gold2);margin:4px 0 10px}
+.card{background:linear-gradient(180deg,var(--card),#0f0f0f);border:1.5px solid var(--gold);border-radius:16px;padding:14px;margin-bottom:12px}
+.t{font-size:17px;color:var(--gold2);margin-bottom:6px}
+.u{font-size:11px;color:var(--muted);direction:ltr;text-align:left;word-break:break-all;margin-bottom:10px}
+button{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--gold);background:var(--gold);color:#111;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px}
+button.alt{background:transparent;color:var(--gold2);font-weight:400}
+.s{font-size:13.5px;line-height:1.7;color:var(--muted)}
+.s.ok{color:var(--ok)}.s.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="w">
+<h1>فحص كل الإذاعات (MediaSource)</h1>
+<div class="card"><div class="t">فحص كل المحطات</div><button id="all">افحصي كل الإذاعات (١٠ ثواني لكل واحدة)</button><div class="s" id="res">—</div></div><div id="rows"></div></div><script src="radio.js?v=1"></script>
+<script>
+var URL1='https://backup.qurango.net/radio/mustafa_ismail';
+document.getElementById('url').textContent=URL1;
+var stEl=document.getElementById('st');
+function paint(s){
+  stEl.textContent='وضع='+(s.mode||'-')+' | شغال='+(s.playing?'نعم':'لأ')+' | ك.ب='+Math.round(s.bytes/1024)+' | أجزاء='+s.chunks+(s.err?(' | خطأ='+s.err):'');
+  stEl.className='s '+(s.playing?'ok':(s.err?'bad':''));
+}
+Radio.onChange(paint);
+document.getElementById('go').addEventListener('click',function(){ Radio.play({url:URL1}); });
+document.getElementById('stop').addEventListener('click',function(){ Radio.stop(); });
+document.getElementById('auto').addEventListener('click',async function(){
+  var el=document.getElementById('au'); el.className='s'; el.textContent='بدأنا…';
+  Radio.play({url:URL1});
+  var t0=Date.now(), secs=60, marks=[];
+  for(var i=0;i<secs;i++){
+    await new Promise(function(r){setTimeout(r,1000);});
+    var s=Radio.state();
+    if(i%10===9) marks.push((i+1)+'ث: '+Math.round(s.bytes/1024)+'ك.ب '+(s.playing?'شغال':'واقف'));
+  }
+  var s=Radio.state();
+  var ok=s.playing && s.bytes>200000;
+  el.textContent=(ok?'استمر ✔ ':'فشل ✖ ')+'| '+marks.join(' — ')+(s.err?(' | '+s.err):'');
+  el.className='s '+(ok?'ok':'bad');
+  document.title=JSON.stringify({ok:ok,mode:s.mode,bytes:s.bytes,playing:s.playing,err:s.err});
+});
+</script>
+
+<script>
+var LIST=[];
+fetch('radio.json?x='+Date.now()).then(function(r){return r.json()}).then(function(j){ LIST=j.stations||[]; document.getElementById('res').textContent='عدد المحطات: '+LIST.length; }).catch(function(e){ document.getElementById('res').textContent='تعذر تحميل radio.json'; });
+document.getElementById('all').addEventListener('click',async function(){
+  var out=[], box=document.getElementById('rows'); box.innerHTML='';
+  for(var i=0;i<LIST.length;i++){
+    var st=LIST[i];
+    var d=document.createElement('div'); d.className='card'; d.innerHTML='<div class="t">'+(i+1)+') '+st.name+'</div><div class="s" id="x'+i+'">بيفحص…</div>'; box.appendChild(d);
+    Radio.play({url:st.url});
+    await new Promise(function(r){setTimeout(r,10000);});
+    var s=Radio.state();
+    var ok=s.playing && s.bytes>60000;
+    var el=document.getElementById('x'+i);
+    el.textContent=(ok?'شغالة ✔':'مش شغالة ✖')+' | ك.ب='+Math.round(s.bytes/1024)+' | وضع='+s.mode+(s.err?(' | '+s.err):'');
+    el.className='s '+(ok?'ok':'bad');
+    out.push({i:i+1,name:st.name,ok:ok,kb:Math.round(s.bytes/1024),mode:s.mode,err:s.err});
+    Radio.stop();
+    await new Promise(function(r){setTimeout(r,1500);});
+  }
+  window.__res=out;
+  document.getElementById('res').textContent='خلص — '+out.filter(function(x){return x.ok}).length+' من '+out.length+' شغالة';
+  document.title=JSON.stringify(out.map(function(x){return (x.ok?'OK ':'FAIL ')+x.i+':'+x.kb+'kb'+(x.err?'('+x.err+')':'')}));
+});
+</script>
+</body>
+</html>
