@@ -8,9 +8,9 @@
 
   var CSS = [
     '.rlist{display:flex;flex-direction:column;gap:6px}',
-    '.rr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--gold);border-radius:12px;background:linear-gradient(180deg,var(--card),var(--card2));cursor:pointer;font-size:15px}',
+    '.rr{display:flex;align-items:center;gap:8px;padding:5px 10px;border:1.5px solid var(--gold);border-radius:10px;background:linear-gradient(180deg,var(--card),var(--card2));cursor:pointer;font-size:14px;line-height:1.35}',
     '.rr.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset}',
-    '.rr .rn{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold2);color:var(--gold2);font-size:13px}',
+    '.rr .rn{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold2);color:var(--gold2);font-size:12px}',
     '.rr .rt{flex:1;min-width:0;line-height:1.5}',
     '.rmsg{min-height:18px;font-size:12.5px;color:var(--muted);padding:6px 4px 0;line-height:1.4}',
     '.qct{color:var(--gold);font-weight:700;padding:2px 4px 8px;font-size:15px}',
