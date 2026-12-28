@@ -104,7 +104,7 @@
   }
 
   /* ---------- A-B repeat ---------- */
-  var ab = { a: null, b: null, count: 0, done: 0 };
+  var ab = { a: null, b: null, count: 0, done: 0, lock: 0 };
   function abPaint() {
     var b = G('pl2ab');
     if (!b) return;
@@ -117,7 +117,7 @@
     }
   }
   function abReset(msg) {
-    ab.a = null; ab.b = null; ab.count = 0; ab.done = 0;
+    ab.a = null; ab.b = null; ab.count = 0; ab.done = 0; ab.lock = 0;
     abPaint();
     if (msg) say(msg);
   }
@@ -578,7 +578,8 @@
   });
   A.addEventListener('timeupdate', function () {
     paintTime();
-    if (ab.b != null && (A.currentTime || 0) >= ab.b) {
+    if (ab.b != null && !ab.lock && (A.currentTime || 0) >= ab.b) {
+      ab.lock = 1; setTimeout(function () { ab.lock = 0; }, 800);
       ab.done++;
       if (ab.count && ab.done >= ab.count) {
         try { A.pause(); } catch (e) {}
