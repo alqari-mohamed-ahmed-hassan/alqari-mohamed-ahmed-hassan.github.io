@@ -104,27 +104,55 @@
   }
 
   /* ---------- A-B repeat ---------- */
-  var ab = { a: null, b: null };
+  var ab = { a: null, b: null, count: 0, done: 0 };
   function abPaint() {
     var b = G('pl2ab');
     if (!b) return;
     if (ab.a == null) { b.classList.remove('on'); b.textContent = 'أ‑ب'; b.title = 'تكرار مقطع'; }
     else if (ab.b == null) { b.classList.add('on'); b.textContent = 'أ ' + fmt(ab.a); b.title = 'دوس عند آخر المقطع'; }
-    else { b.classList.add('on'); b.textContent = fmt(ab.a) + '‑' + fmt(ab.b); b.title = 'تكرار شغال — دوس تلغي'; }
+    else {
+      b.classList.add('on');
+      b.textContent = fmt(ab.a) + '‑' + fmt(ab.b) + ' ×' + (ab.count ? ab.count : '∞');
+      b.title = 'تكرار شغال — دوس تغيّري العدد';
+    }
   }
+  function abReset(msg) {
+    ab.a = null; ab.b = null; ab.count = 0; ab.done = 0;
+    abPaint();
+    if (msg) say(msg);
+  }
+  function abSheet() {
+    var h = '<p class="p2hint">المقطع من ' + fmt(ab.a) + ' لـ ' + fmt(ab.b) + ' — يتكرر كام مرة؟</p>' +
+      '<div class="p2row">' +
+      [2, 3, 5, 10].map(function (n) { return '<button class="bw" onclick="p2AbCount(' + n + ')">' + n + ' مرات</button>'; }).join('') +
+      '</div><div class="p2row">' +
+      '<button class="bw" onclick="p2AbCount(0)">بلا نهاية</button>' +
+      '<button class="bw" onclick="p2AbClear()">إلغاء التكرار</button>' +
+      '</div><p class="p2hint">دوس «أ‑ب» في المشغل في أي وقت تغيّر العدد أو تلغي.</p>';
+    sheet('تكرار المقطع', h);
+  }
+  window.p2AbCount = function (n) {
+    ab.count = n || 0; ab.done = 0;
+    closeSheet(); abPaint();
+    say(n ? ('هيتكرر ' + n + ' مرات') : 'هيتكرر بلا نهاية');
+  };
+  window.p2AbClear = function () { closeSheet(); abReset('تكرار المقطع اتلغى'); };
   function abTap() {
     if (ab.a == null) {
       ab.a = Math.floor(A.currentTime || 0);
       say('أ = ' + fmt(ab.a) + '. شغّل لحد آخر المقطع وبعدها اضغط أ‑ب تاني');
-    } else if (ab.b == null) {
+      abPaint();
+      return;
+    }
+    if (ab.b == null) {
       if ((A.currentTime || 0) <= ab.a + 2) { say('لازم تكون بعد نقطة البداية بثانيتين على الأقل'); return; }
       ab.b = Math.floor(A.currentTime || 0);
-      say('التكرار شغال من ' + fmt(ab.a) + ' لـ ' + fmt(ab.b));
-    } else {
-      ab.a = null; ab.b = null;
-      say('تكرار المقطع اتلغى');
+      ab.count = 0; ab.done = 0;
+      abPaint();
+      abSheet();
+      return;
     }
-    abPaint();
+    abSheet();
   }
 
   /* ---------- MediaSession ---------- */
@@ -550,7 +578,19 @@
   });
   A.addEventListener('timeupdate', function () {
     paintTime();
-    if (ab.b != null && (A.currentTime || 0) >= ab.b) { try { A.currentTime = ab.a; } catch (e) {} }
+    if (ab.b != null && (A.currentTime || 0) >= ab.b) {
+      ab.done++;
+      if (ab.count && ab.done >= ab.count) {
+        try { A.pause(); } catch (e) {}
+        try { A.currentTime = ab.a; } catch (e) {}
+        var n = ab.count;
+        abReset('خلصت الـ' + n + ' مرات');
+      } else {
+        try { A.currentTime = ab.a; } catch (e) {}
+        var b2 = G('pl2ab');
+        if (b2) b2.textContent = fmt(ab.a) + '‑' + fmt(ab.b) + ' ×' + (ab.count ? (ab.count - ab.done) : '∞');
+      }
+    }
     if (cur && Date.now() - (cur._s || 0) > 5000) { cur._s = Date.now(); posSet(cur, A.currentTime, A.duration); }
     msPos();
   });
