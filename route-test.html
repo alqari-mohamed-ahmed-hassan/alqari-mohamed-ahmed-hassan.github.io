@@ -142,7 +142,10 @@ async function r5_webaudio(sec){
   }
   function tryDecode(u8){
     return new Promise(function(res){
-      ac.decodeAudioData(u8.slice(0), function(b){ res(b); }, function(){ res(null); });
+      var ab=u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength);
+      try{
+        ac.decodeAudioData(ab, function(b){ res(b); }, function(e){ res(null); });
+      }catch(e){ res(null); }
     });
   }
   (async function(){
@@ -154,7 +157,7 @@ async function r5_webaudio(sec){
         var x=await rd.read(); if(x.done) break;
         bytes+=x.value.length;
         var nb=new Uint8Array(buf.length+x.value.length); nb.set(buf); nb.set(x.value,buf.length); buf=nb;
-        if(buf.length>=65536){
+        if(buf.length>=131072){
           var b=await tryDecode(buf);
           if(b){ sched(b); buf=new Uint8Array(0); } else { fails++; if(buf.length>1500000) buf=new Uint8Array(0); }
         }
