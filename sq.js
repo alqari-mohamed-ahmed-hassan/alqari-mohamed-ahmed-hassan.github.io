@@ -90,7 +90,12 @@ function sqAyahSearch(nq,box,out,seen){
 function sqGo(k,i){sqClose();
  try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}
  setTimeout(function(){try{if(typeof draw==='function')draw()}catch(e){}
-  setTimeout(function(){try{gpPlay(k,i,{target:document.body,currentTarget:document.body,preventDefault:function(){},stopPropagation:function(){}})}catch(e){}},180)},60)}
+  setTimeout(function(){
+   var sel='[data-k="'+k+'"][data-i="'+i+'"]';
+   var row=document.querySelector('.row'+sel)||document.querySelector('.vcard'+sel)||document.querySelector(sel);
+   if(row){try{row.click();return}catch(e){}}
+   try{gpPlay(k,i,{target:document.body,currentTarget:document.body,preventDefault:function(){},stopPropagation:function(){}})}catch(e){}
+  },220)},60)}
 
 function sqText(n){sqClose();try{if(window.p2TextFor){p2TextFor(n);return}}catch(e){}
  try{location.hash='surahs'}catch(e){}}
