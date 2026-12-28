@@ -1072,7 +1072,7 @@
   "posts",
   "streams"
  ],
- "defaultTheme": "dark",
+ "defaultTheme": "",
  "events": [
   {
    "title": "رمضان 1448 (متوقع)",
@@ -1143,7 +1143,7 @@
  "note": "",
  "bio": "",
  "design": {
-  "tpl": "royal"
+  "tpl": "marble"
  },
  "studio": {
   "hn": "1",
@@ -1198,7 +1198,7 @@
    "order": []
   }
  },
- "defaultPal": "d2",
+ "defaultPal": "",
  "lists": [
   {
    "title": "القنوات والصفحات",
