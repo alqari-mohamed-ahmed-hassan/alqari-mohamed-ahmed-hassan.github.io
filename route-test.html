@@ -191,8 +191,13 @@ async function runAll(){
     log('ROUTE '+R.id+' :: '+(r.ok?'OK':'FAIL')+' :: '+r.msg);
     if(r.ok) okCount++;
     if(r.ok && !winner && R.id!=='r0') winner=R;
-    await sleep(400);
+    await sleep(R.id==='r0'?800:3500);
   }
+  card('recheck','إعادة فحص الطريقة العادية في الآخر (للتأكد إن الخادم مش قافل الاتصالات)');
+  setS('recheck','بيجرّب…','');
+  var rc=await r1_plain(6);
+  setS('recheck', rc.ok?'شغالة ✔ — يبقى النتايج فوق موثوقة':'مش شغالة ✖ — يمكن الخادم قفل الاتصالات بعد كام محاولة، جرّبي الصفحة تاني بعد دقيقة', rc.ok?'ok':'warn');
+  log('RECHECK r1 :: '+(rc.ok?'OK':'FAIL')+' :: '+rc.msg);
   if(winner){
     card('stable','اختبار الاستمرار — '+winner.t+' لمدة ٤٠ ثانية');
     setS('stable','بيشتغل… استني ٤٠ ثانية','');
