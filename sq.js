@@ -100,5 +100,42 @@ function sqGo(k,i){sqClose();
 function sqText(n){sqClose();try{if(window.p2TextFor){p2TextFor(n);return}}catch(e){}
  try{location.hash='surahs'}catch(e){}}
 
+
+/* ---------- title helper: «سورة X (opening words) N» ---------- */
+var SQQ2=null,SQQ2P=null;
+function sqPlain(cb){if(SQQ2)return cb();if(!SQQ2P)SQQ2P=fetch('quran-plain.json').then(function(r){return r.json()}).then(function(j){SQQ2=(j&&j.s)||[]}).catch(function(){SQQ2=[]});SQQ2P.then(cb)}
+function sqSkel(t){t=String(t||'').replace(/[اوياهء]/g,'');t=t.replace(/(.)\1+/g,'$1');return t.replace(/\s+/g,' ').trim()}
+function sqCleanW(t){return String(t||'').replace(/[\u0670\u06DE\u06E9\u06E1\u06E2\u06D6-\u06ED]/g,'').replace(/\ufeff/g,'').replace(/\s+/g,' ').trim()}
+function sqMake(sn,a){
+ var L=sqNames(),nm='';for(var i=0;i<L.length;i++)if(L[i].n===sn){nm=L[i].nm;break}
+ var ay=((SQQ2||[])[sn-1]||[])[a-1];if(!ay)return null;
+ var w=sqCleanW(ay).split(' ').slice(0,4).join(' ');
+ return 'سورة '+nm+' ('+w+') '+a;}
+function sqAyahNum(nq){var m=/(?:الايه|ايه)\s*(\d+)/.exec(nq);return m?+m[1]:0}
+function sqTitleFrom(text,cb){
+ var nq=sqN(text||'');if(!nq){cb(null);return}
+ sqMap(function(){
+  var sn=sqFindSurah(nq);
+  sqPlain(function(){
+   if(sn){cb(sqMake(sn,sqAyahNum(nq)||1));return}
+   var sk=sqSkel(nq);if(sk.length<6){cb(null);return}
+   var best=null,bl=0;
+   for(var s=0;s<SQQ2.length;s++){var arr=SQQ2[s]||[];
+    for(var i=0;i<arr.length;i++){var sa=sqSkel(sqN(arr[i]));
+     if(sa.indexOf(sk)>=0&&sk.length>bl){best={s:s+1,a:i+1};bl=sk.length}}}
+   cb(best?sqMake(best.s,best.a):null);
+  });
+ });
+}
+window.sqTitleFrom=function(t,cb){sqTitleFrom(t,cb)};
+window.sqSuggest=function(tid,sid){
+ var src=document.getElementById(sid),dst=document.getElementById(tid);if(!dst)return;
+ var v=(src&&src.value||dst.value||'').trim();
+ if(!v){try{say('الصقي آية أو اكتبي اسم السورة الأول')}catch(e){}return}
+ sqTitleFrom(v,function(res){
+  if(res){dst.value=res;try{say('العنوان المقترح: '+res+' — عدّليه لو مش مظبوط')}catch(e){}}
+  else{try{say('مش قادر أحدد السورة من الكلام ده — اكتبي العنوان بنفسك')}catch(e){}}});
+};
+
 function sqInit(){sqBuild();sqMount();sqMap(function(){});var a=document.getElementById('app');if(a&&window.MutationObserver){try{new MutationObserver(function(){sqMount()}).observe(a,{childList:true})}catch(e){}}setTimeout(sqMount,400);setTimeout(sqMount,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sqInit);else sqInit();
