@@ -21,12 +21,12 @@
     '.qib{flex:0 0 26px;width:26px;height:38px;border-radius:9px;border:1.5px solid var(--gold);background:var(--card);color:var(--gold2);font-size:18px;font-family:inherit;padding:0;cursor:pointer}',
     '.qcn{text-align:center;font-size:11px;color:var(--muted);margin-top:4px}',
     'html body #app #qr#qr#qr{padding:7px 8px !important}',
-    'html body #app #qr#qr#qr::before{margin:0 0 4px !important;font-size:10px !important;letter-spacing:3px !important}',
-    'html body #app #qr#qr#qr::after{margin:4px 0 0 !important;font-size:10px !important;letter-spacing:3px !important}',
-    '#qr .qct{padding:0 2px 3px}',
+    'html body #app #qr#qr#qr::before{margin:0 0 2px !important;font-size:9px !important;letter-spacing:3px !important}',
+    'html body #app #qr#qr#qr::after{margin:2px 0 0 !important;font-size:9px !important;letter-spacing:3px !important}',
+    '#qr .qct{padding:0 2px 2px;font-size:13px}',
     '#qr .qcw{gap:4px}',
     '#qr .qcn{margin-top:2px}',
-    '#qr .rmsg{padding:3px 2px 0}',
+    '#qr .rmsg{padding:2px 2px 0;min-height:15px}',
   ].join('');
 
   function addCSS() {
