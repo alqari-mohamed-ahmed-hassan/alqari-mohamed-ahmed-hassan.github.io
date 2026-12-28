@@ -1,0 +1,57 @@
+{
+ "title": "الإذاعات",
+ "stations": [
+  {
+   "name": "إذاعة القرآن الكريم من القاهرة",
+   "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
+  },
+  {
+   "name": "راديو الشيخ مصطفى إسماعيل - مجود",
+   "url": "https://backup.qurango.net/radio/mustafa_ismail"
+  },
+  {
+   "name": "راديو الشيخ محمد صديق المنشاوي - مجود",
+   "url": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad"
+  },
+  {
+   "name": "راديو الشيخ محمود خليل الحصري - مجود",
+   "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad"
+  },
+  {
+   "name": "راديو الشيخ عبد الباسط عبد الصمد - مجود",
+   "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad"
+  },
+  {
+   "name": "راديو الشيخ محمود علي البنا - مجود",
+   "url": "https://backup.qurango.net/radio/mahmoud_ali__albanna_mojawwad"
+  },
+  {
+   "name": "راديو الشيخ محمد الطبلاوي",
+   "url": "https://backup.qurango.net/radio/mohammad_altablaway"
+  },
+  {
+   "name": "راديو قناة المجد",
+   "url": "https://r1.tarat.com:8196/stream"
+  },
+  {
+   "name": "راديو الشيخ محمد صديق المنشاوي - مرتل",
+   "url": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi"
+  },
+  {
+   "name": "راديو الشيخ محمود خليل الحصري - مرتل",
+   "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary"
+  },
+  {
+   "name": "راديو الشيخ عبد الباسط عبد الصمد - مرتل",
+   "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad"
+  },
+  {
+   "name": "راديو الشيخ محمود علي البنا - مرتل",
+   "url": "https://backup.qurango.net/radio/mahmoud_ali__albanna"
+  },
+  {
+   "name": "تلاوات منوعة على مدار الساعة",
+   "url": "https://qurango.net/radio/mix"
+  }
+ ]
+}
