@@ -45,7 +45,7 @@ function sqItemRow(it,label){var d=D.sections[it.k]||[],x=d[it.i]||{};var t=x.ti
  return '<div class="sqit" onclick="sqGo(\''+it.k+'\','+it.i+')">'+esc(t)+(label?'<div class="sqsub">'+label+'</div>':'')+'</div>'}
 function sqSecName(k){return (SQM&&SQM.secs&&SQM.secs[k])||k}
 function sqAyahLabel(it){var L=sqNames(),nm='';for(var i=0;i<L.length;i++)if(L[i].n===it.s){nm=L[i].nm;break}
- if(it.h==='juz30')return 'جزء عم — من سورة النبأ';
+ if(it.h==='juz30'){var jn='';for(var k=0;k<L.length;k++)if(L[k].n===it.nm)jn=L[k].nm;return 'جزء عمّ — فيه '+(jn||'سورة النبأ')}
  return 'سورة '+nm+' — من الآية '+sqAR(it.a||1)}
 
 function sqRun(){
@@ -61,12 +61,12 @@ function sqRun(){
    (SQM.items||[]).forEach(function(it){
     if(it.s===sn){if(it.h==='title'||it.h==='title+ayah')full.push(it);else clip.push(it)}
     else if(it.h==='juz30'&&sn>=78&&sn<=114)full.push(it)});
-   if(full.length){out.push('<div class="sqg">تلاوات السورة</div>');full.forEach(function(it){seen[it.k+'/'+it.i]=1;out.push(sqItemRow(it,sqAyahLabel(it)+' · '+sqSecName(it.k)))})}
+   if(full.length){out.push('<div class="sqg">تلاوات السورة</div>');full.forEach(function(it){seen[it.k+'/'+it.i]=1;if(it.h==='juz30')it.nm=sn;out.push(sqItemRow(it,sqAyahLabel(it)+' · '+sqSecName(it.k)))})}
    if(clip.length){out.push('<div class="sqg">مقاطع فيها آيات من السورة</div>');clip.forEach(function(it){seen[it.k+'/'+it.i]=1;out.push(sqItemRow(it,sqAyahLabel(it)+' · '+sqSecName(it.k)))})}
   }
   var idx=[];for(var k in D.sections){(D.sections[k]||[]).forEach(function(x,i){var t=(x&&x.title)||'';if(t)idx.push({k:k,i:i,t:t,n:sqN(t)})})}
   var hits=idx.filter(function(x){return x.n.indexOf(nq)>=0&&!seen[x.k+'/'+x.i]}).slice(0,20);
-  if(hits.length){out.push('<div class="sqg">'+(sn?'عناوين فيها «'+esc(raw)+'»':'العناوين')+'</div>');hits.forEach(function(x){out.push('<div class="sqit" onclick="sqGo(\''+x.k+'\','+x.i+')">'+esc(x.t)+'</div>')})}
+  if(hits.length){out.push('<div class="sqg">'+(sn?'عناوين فيها «'+esc(raw)+'»':'العناوين')+'</div>');hits.forEach(function(x){seen[x.k+'/'+x.i]=1;out.push('<div class="sqit" onclick="sqGo(\''+x.k+'\','+x.i+')">'+esc(x.t)+'</div>')})}
   if(!sn&&nq.length>=4){sqQuran(function(){sqAyahSearch(nq,box,out,seen)})}
   else if(!out.length)box.innerHTML='<div class="sqh">مفيش نتيجة</div>';
   else box.innerHTML=out.join('');
