@@ -654,4 +654,13 @@
   window.p2Sleep = sleepSet;
   window.p2Share = shareAt;
   window.p2Text = openText;
+  window.p2TextFor = function (n) {
+    sheet('نص السورة', '<p class="p2hint">جاري تحميل النص…</p>', true);
+    quran().then(function () {
+      if (G('p2ov')) textSheet(n, 1, 0, false);
+    }).catch(function () {
+      var o = G('p2ov'); if (!o) return;
+      var mc = o.querySelector('.p2mc'); if (mc) mc.innerHTML = '<p class="p2hint">تعذر تحميل النص. اتأكدي من الاتصال وجربي تاني.</p>';
+    });
+  };
 })();
